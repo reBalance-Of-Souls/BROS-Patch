@@ -1332,8 +1332,14 @@ try:
                             "   without the run-time mode; rebuild it from HEAD's\n"
                             "   Files/Matchmaking/dinput8_proxy.c.\n")
         except Exception as e:
-            print(f"[matchmaking] could not install dinput8.dll: {e}")
-            return
+            # 2026-11-28: this used to print and return, and the launch went on WITHOUT the plugins below: a game
+            # still running (or a frozen one in the background) locks dinput8.dll, the copy raised, and the player
+            # started the OLD build, alone in the old pool. Same refusal as a stale plugin: nothing is started.
+            raise SystemExit(
+                "\n!! dinput8.dll could not be installed -- the game was NOT started.\n"
+                "   %s\n"
+                "   The game is probably still running (check the Task Manager for\n"
+                "   BLEACH_Rebirth_of_Souls.exe): close it completely and launch again.\n" % e)
 
         # ---- PLUGINS (added 2026-09-06) -------------------------------------------
         # dinput8.dll is the MASTER now: character mods live in their own DLLs under
