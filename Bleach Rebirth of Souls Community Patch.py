@@ -136,6 +136,14 @@ try:
         from launcher import komamura_rework as _komamura_rework
     except Exception:
         _komamura_rework = None
+    # NOT IN THE PUBLIC LAUNCHER (Berg, 2026-11-29: "the Komamura Rework toggle from the advanced settings public
+    # launcher removed as it is not supposed to be there"): no card on the Advanced settings page, and the rework is
+    # OFF at every launch whatever Json/komamura_rework.json says -- launch()'s install_data and launch_step then take
+    # their OFF branch, so a player who switched it on before gets Komamura as the version ships him again (the
+    # rework's files, ReBalanceOfSouls\komamura_rework.txt and pl023rework.dll removed). launcher/komamura_rework.py
+    # stays the Dev repo's file byte for byte: the Dev launcher keeps its switch.
+    if _komamura_rework is not None:
+        _komamura_rework.load_choice = lambda base_dir: False
 
     # The "Starrk rework (beta)" switch (launcher/starrk_rework.py, 2026-11-15) was retired on 2026-11-22: the rework
     # is a character of its own now, the reborn Coyote Starrk (Primera), id 54 -- his files in the version
@@ -1696,7 +1704,7 @@ try:
                      json.dumps(g.get("config"), sort_keys=True, default=str),
                      json.dumps(g.get("admin_config"), sort_keys=True, default=str),
                      [g.get(n) for n in ("gameMode", "reworks", "netcodeOn", "diagnosticsOn", "fulldiagOn",
-                                         "zangetsuManualOn", "rapidReverseOn", "komamuraOn", "devStudioOn",
+                                         "zangetsuManualOn", "rapidReverseOn", "devStudioOn",
                                          "devF9On")]))
 
     def _warm_wanted(gameVersion):
@@ -3104,49 +3112,8 @@ try:
         rapidReverseOuter.pack(fill=X, pady=(0,5))
     set_toggle_visual(rapidReverseButton, rapidReverseOn)
 
-    # The Komamura rework (launcher/komamura_rework.py, pass kr 2026-11-14; Berg: "removing the giant form/current evo
-    # from komamura, changing his base form's moveset and everything to that of his rev form, and his evo form gets the
-    # base form moveset and everything ... Turn this new rework off by default in the launcher's advanced settings, so
-    # it can be toggled on"). OFF unless switched on; kept in Json/komamura_rework.json. A click only keeps the choice:
-    # his files, his tables and pl023rework.dll's switch change together at the next launch, never apart.
-    komamuraOuter, komamuraInner = make_card(advancedPage, "Komamura rework")
-    komamuraOn = _komamura_rework.load_choice(BASE_DIR) if _komamura_rework else False
-
-    def actualiseKomamuraButton():
-        komamuraButton.config(text=f'Komamura rework : (Currently {"ON" if komamuraOn else "OFF"})')
-        set_toggle_visual(komamuraButton, komamuraOn)
-
-    def komamuraFunc():
-        global komamuraOn
-        if not _komamura_rework:
-            return
-        try:
-            _komamura_rework.save_choice(BASE_DIR, not komamuraOn)
-        except _komamura_rework.KomamuraReworkError as e:
-            messagebox.showerror("Komamura rework", f"The switch could not be saved:\n\n{e}")
-            return
-        komamuraOn = not komamuraOn
-        actualiseKomamuraButton()
-        print("[komamura] the switch is saved %s: it takes effect at the next launch"
-              % ("ON" if komamuraOn else "OFF"))
-
-    komamuraButton = mkbutton(
-        komamuraInner,
-        text=f'Komamura rework : (Currently {"ON" if komamuraOn else "OFF"})',
-        command=komamuraFunc,
-        tooltip="OFF (the default): Komamura as this version ships him. ON: Komamura has two forms -- his base "
-                "form is the vanilla game's Reawakened Komamura (its moves, combos, stats and CPU) and his Awakened "
-                "form is the vanilla game's base Komamura, with the giant as a stand behind him that copies his "
-                "moves (it vanishes while he is hit, thrown or knocked down). He awakens with the vanilla cutscene, "
-                "has spirit drive like the characters without a Reawakened form, and his sublimation kikon is the "
-                "vanilla giant's. Base 10000 HP, Awakened 11500. Online you only meet players with the same "
-                "setting. It takes effect at the next launch from this launcher."
-    )
-    komamuraButton.pack(pady=(paddingYvalue,0), fill=X)
-    if not _komamura_rework:
-        komamuraButton.config(state=DISABLED)
-    komamuraOuter.pack(fill=X, pady=(0,5))
-    set_toggle_visual(komamuraButton, komamuraOn)
+    # (The "Komamura rework" card stood here, 2026-11-14 .. 2026-11-29. Not in the public launcher (Berg,
+    # 2026-11-29): the switch is OFF here at every launch -- see the import of launcher/komamura_rework.py.)
 
     # (The "Starrk rework (beta)" card stood here, 2026-11-15 .. 2026-11-22. The switch is retired: the rework is the
     # reborn Coyote Starrk (Primera), 54, in the version for everyone -- launcher/starrk_rework.py.)
