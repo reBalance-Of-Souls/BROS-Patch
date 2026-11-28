@@ -62,6 +62,7 @@ import json
 import os
 import re
 import shutil
+import stat
 import struct
 import sys
 import time
@@ -779,6 +780,37 @@ def _same_as_any(hasher, rel, game_path, sources):
 
 
 # ---------------------------------------------------------------------------------------- the actions
+def _writable(path):
+    """Clear a file's read-only attribute (Windows' read-only is the S_IWRITE bit). Never raises.
+    2026-11-28: a player's read-only game files failed every launch with "Permission denied": os.replace and os.remove
+    cannot replace or delete a read-only file on Windows, and copystat copies the source's read-only attribute."""
+    try:
+        st = os.stat(path)
+        if stat.S_ISREG(st.st_mode) and not st.st_mode & stat.S_IWRITE:
+            os.chmod(path, stat.S_IMODE(st.st_mode) | stat.S_IWRITE)
+    except OSError:
+        pass
+
+
+def _rm_readonly(func, path, _exc):
+    """shutil.rmtree's error handler: a read-only file or folder is made writable and removed again."""
+    try:
+        for p in (os.path.dirname(path), path):           # the folder too: on Linux it is what blocks a delete
+            if os.path.exists(p):
+                os.chmod(p, stat.S_IWRITE | stat.S_IREAD | (stat.S_IEXEC if os.path.isdir(p) else 0))
+        func(path)
+    except OSError:
+        pass
+
+
+def _rmtree(path):
+    """shutil.rmtree that also removes read-only files (onexc from Python 3.12, onerror before it)."""
+    if sys.version_info >= (3, 12):
+        shutil.rmtree(path, onexc=_rm_readonly)          # novermin (3.12+, guarded above)
+    else:
+        shutil.rmtree(path, onerror=_rm_readonly)
+
+
 def _copy_in(src, dst):
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     tmp = dst + TMP_SUFFIX
@@ -787,6 +819,8 @@ def _copy_in(src, dst):
         shutil.copystat(src, tmp)
     except OSError:
         pass
+    _writable(tmp)          # never a read-only file in the game folder (copystat copies the source's attribute)
+    _writable(dst)          # and a read-only one is replaced too
     os.replace(tmp, dst)
 
 
@@ -854,6 +888,7 @@ def apply(base_dir, game_path, steam, pl, hasher, clear_root, progress=None, log
         try:
             if rescue and _rescue(game_path, rel):
                 res["rescued"].append(rel)
+            _writable(p)
             os.remove(p)
             res["removed"].append(rel)
         except FileNotFoundError:
@@ -963,6 +998,7 @@ def revert(base_dir, game_path, progress=None, log=print, cache_path=None, clear
             p = os.path.join(game_path, f)
             if os.path.exists(p):
                 try:
+                    _writable(p)
                     os.remove(p)
                     removed_state.append(f)
                 except OSError:
@@ -971,7 +1007,7 @@ def revert(base_dir, game_path, progress=None, log=print, cache_path=None, clear
             p = os.path.join(game_path, d)
             if os.path.isdir(p):
                 try:
-                    shutil.rmtree(p)
+                    _rmtree(p)
                     removed_state.append(d + "/")
                 except OSError:
                     pass

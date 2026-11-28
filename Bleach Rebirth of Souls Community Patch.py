@@ -962,10 +962,16 @@ try:
             dst = os.path.join(game_path, *rel.split("/"))
             bak = os.path.join(_backup_root(), *rel.split("/"))
             try:
+                # 2026-11-28: a read-only file (a backup or a game file) is replaced or removed too (install_guard's
+                # copy_over / writable; a player's read-only files failed every launch with "Permission denied").
                 if os.path.exists(bak):
-                    shutil.copy2(bak, dst)
+                    (_install_guard.copy_over if _install_guard else shutil.copy2)(bak, dst)
+                    if _install_guard:
+                        _install_guard.writable(bak)
                     os.remove(bak)
                 elif os.path.exists(dst) and rel in _OVERLAY_ALWAYS_REMOVE:
+                    if _install_guard:
+                        _install_guard.writable(dst)
                     os.remove(dst)
                 elif os.path.exists(dst):
                     orphans.append(rel)

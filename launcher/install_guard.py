@@ -439,6 +439,49 @@ def save_record():
         _cur.errors.append("content pool cache retime: %s" % e)
 
 
+def writable(path):
+    """Clear the read-only attribute of an existing file. True when it was set and is now cleared. Never raises.
+    (Windows' read-only attribute is the S_IWRITE bit Python reports and os.chmod sets.)"""
+    try:
+        st = os.stat(path)
+        if not stat.S_ISREG(st.st_mode) or st.st_mode & stat.S_IWRITE:
+            return False
+        os.chmod(path, stat.S_IMODE(st.st_mode) | stat.S_IWRITE)
+        return True
+    except OSError:
+        return False
+
+
+COPY_TRIES = 3          # copy_over: a lock an antivirus scan or an indexer holds for a moment is waited out
+COPY_WAIT = 0.5         # seconds between tries
+
+
+def copy_over(src, dst):
+    """shutil.copy2(src, dst) that also replaces a READ-ONLY dst, waits out a brief lock, and never leaves a read-only
+    copy in the game folder.
+
+    2026-11-28 (a player's report: "01MIDDLE/Model/chara/pl000_wep03_00_00.lds (could not copy (Permission denied))",
+    and its .tmd2, at every launch): copy2 cannot open a read-only file for writing on Windows, and copy2 itself copies
+    the SOURCE's read-only attribute onto the copy -- a repo folder unpacked read-only by an archiver makes every
+    installed file read-only, and the next update that changes one of them then fails on it. Here a read-only dst is
+    made writable and copied again at once, and the copy's own read-only attribute is cleared afterwards. A file
+    another program keeps open still fails after COPY_TRIES, with an error that says so."""
+    last = None
+    for n in range(COPY_TRIES):
+        try:
+            shutil.copy2(src, dst)
+            writable(dst)                                 # never leave the source's read-only attribute on the copy
+            return
+        except PermissionError as e:
+            last = e
+            if writable(dst):
+                continue                                  # the read-only attribute was the reason: again at once
+            if n + 1 < COPY_TRIES:
+                time.sleep(COPY_WAIT)
+    raise PermissionError(last.errno, "in use by another program, or this Windows user may not change it",
+                          dst) from None
+
+
 def copy_if_changed(src, dst):
     """shutil.copy2(src, dst), skipped when dst is a file of src's size and EXACT modification time -- what copy2 left
     there last launch (robocopy's own skip rule). 2026-11-19: every launch re-copied the 4.3 GB V2.0 Overlay, 3856 of
@@ -454,7 +497,7 @@ def copy_if_changed(src, dst):
         pass
     if _retime_if_same(src, dst):
         return
-    shutil.copy2(src, dst)
+    copy_over(src, dst)
     if _cur is not None:
         _put_rec(dst, _src_id(src))
 
@@ -588,7 +631,7 @@ def verify_and_repair():
             continue
         try:
             os.makedirs(os.path.dirname(dst), exist_ok=True)
-            shutil.copy2(src, dst)
+            copy_over(src, dst)
             again = _same(src, dst)
         except OSError as e:
             again = "could not copy (%s)" % (e.strerror or e)
