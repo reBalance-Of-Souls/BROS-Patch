@@ -47,6 +47,13 @@ try:
         from launcher import update_window as _update_window
         # A start with arguments (a right-click Quick Launch, a tool's --prepare) hides only a console made for it:
         # a terminal or a tool's console (BalanceInit's) stays, with its output and prompts (MATCHFIND 2026-11-06).
+        # Started from the shortcut, python.exe's console is on screen -- on Windows 11 Windows Terminal's, which no
+        # program can hide (microsoft/terminal#12464). The launcher runs again without a console window and this
+        # process ends here, so that console closes (update_window.start_windowless, 2026-11-28).
+        try:
+            _update_window.start_windowless(__file__)
+        except Exception:
+            pass
         _update_window.hide_console(force=len(sys.argv) <= 1)
     except Exception:
         _update_window = None
@@ -1753,6 +1760,9 @@ try:
         try:
             _pull = pulling_from_git() if pull and (_QUICK is None or _QUICK["pull"]) else None
         except Exception as e:
+            _uw = globals().get("_update_window")
+            if _uw is not None and getattr(_uw, "failure_shown", lambda: False)():
+                return          # the update window said what went wrong, and the player closed it (2026-11-28)
             detail = (getattr(e, "stderr", "") or "").strip()
             messagebox.showerror(
                 "Launch Error",
@@ -3456,6 +3466,17 @@ try:
     _threading.Thread(target=lambda: print(_quick_menu_apply()), daemon=True).start()
     window.mainloop()
 except Exception as e:
+    if globals().get("_update_window") is not None and getattr(_update_window, "windowless_child", lambda: False)():
+        # No console to show: this launcher was started without one (update_window.start_windowless, 2026-11-28),
+        # and input() would wait unseen. The traceback goes to its log, the error into a window.
+        import traceback as _traceback
+        _traceback.print_exc()
+        _log_file = _update_window.log_path()
+        _update_window.show_error(
+            "Bleach Community Patch",
+            "The launcher stopped on an error:\n\n%s\n\nPlease ping the error to Nilsix%s." % (
+                e, (" -- the launcher's log: %s" % _update_window.mask(_log_file)) if _log_file else ""))
+        sys.exit(1)
     try :
         ctypes.windll.user32.ShowWindow(ctypes.windll.kernel32.GetConsoleWindow(), 1)
     except:
