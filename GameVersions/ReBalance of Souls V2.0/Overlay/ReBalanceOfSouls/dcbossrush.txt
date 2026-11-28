@@ -204,7 +204,8 @@ ex_stages 1 2 3 4 7 10 13 16 18 19 22 28 36 39 44 46
 # Seireitei, 44-48 Fake Karakura, 49 the Inner World, 50-53 test rooms / Schatten aliases)
 ex_world karakura  0 1 2 3 4 5 6 7 10 11 12 13 44 45 46 47 48
 ex_world hueco     15 16 17 18 19 21 22 23 24 25 26 27
-ex_world seireitei 28 29 30 31 32 33 35 36 37 38 39 40 41 42 43
+# 2026-11-28: 30 (bg002_02) is [???] Beach - Morning since 11-26, no longer a Seireitei pathway -- out of this list
+ex_world seireitei 28 29 31 32 33 35 36 37 38 39 40 41 42 43
 # the Schatten Bereich's stages are not in the Missions stage table, so two of its unused
 # test-room rows (50 demo space, 51 giant chara space) are pointed at them for EX fights
 ex_stage_alias 50 bg005_02   # [Schatten Bereich] Imaginary Arena
@@ -220,13 +221,17 @@ ex_world inner     0 1 2 3 4 5 6 7 10 11 12 13 44 45 46 47 48
 ex_foe_stages 60 1 3 25 46
 # Cirucci Sanderwicci needs her own room from Story mode: 20 Las Noches, Tiled Arena (bg001_05)
 ex_foe_stages 71 20
+# 2026-11-28 (Joe: "Jidanbo also struggled to kill Yhwach normally"): the gate's giant, size class 2 like the other
+# bound bosses, only at his Story gate: 28 (bg002_00, nd_01_000_0020_01), where Boss Rush already fights him
+ex_foe_stages 84 28
 # Kaname Tosen (Resurreccion) fights only on his Story map: 44 Fake Karakura, Tenkaiketchu Pillar (bg003_00)
 ex_foe_stages 80 44
 # 0.18.25 (the user, 2026-11-21: Barragan "disappeared into the ceiling"): Barragan only on his Story
-# map, 46 Fake Karakura (bg003_02, nd_04_000_0070_01) or the Menos arena, 25 Hueco Mundo Desert
-# (bg001_10) -- the Resurreccion (91) and the roster Barragan (30); also as a group foe or an ally
-ex_foe_stages 91 46 25
-ex_foe_stages 30 46 25
+# map, 46 Fake Karakura (bg003_02, nd_04_000_0070_01) -- the Resurreccion (91) and the roster Barragan (30);
+# also as a group foe or an ally. 2026-11-28 (Joe: "Barragan still causes issues. Make sure he's only on his
+# map"): the Menos arena (25 Hueco Mundo Desert, bg001_10) is no longer one of his
+ex_foe_stages 91 46
+ex_foe_stages 30 46
 # 0.18.25: Sosuke Aizen (Transcended), a Story-only boss, on his Story map: 48 Fake Karakura,
 # the decisive battlefield (bg003_04, nd_04_000_0340_01), as Boss Rush fights him
 ex_foe_stages 21 48

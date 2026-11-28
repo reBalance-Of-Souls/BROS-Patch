@@ -7,12 +7,17 @@
 # Saturation is applied after the modulate, so 0 turns the ash grey and a
 # modulate above 1 lifts it toward snow white.
 tint 40 0 1.80 1.80 1.80 0.0 P012_com_ash P012_com_evo_haineko P012_cs_sp1_00 P012_cs_sp1_01 P012_cs_sp2_evo_00
+# 2026-11-28: the Reborn recolours take their base's rules (Isane Shihakusho TQ place 3, Aaroniero LV places 3/4, Ryuken TN place 2: tint, tintown, tintkick, rsubtitle), and Isane's Swimwear (place 2) her silver ash. 19 tint rules: needs dcreborn 0.35.9 (0.35.8 keeps 16).
+tint 40 1 1.80 1.80 1.80 0.0 P012_com_ash P012_com_evo_haineko P012_cs_sp1_00 P012_cs_sp1_01 P012_cs_sp2_evo_00
+tint 40 2 1.80 1.80 1.80 0.0 P012_com_ash P012_com_evo_haineko P012_cs_sp1_00 P012_cs_sp1_01 P012_cs_sp2_evo_00
 #
 # tintown <chara> <visible index> <r> <g> <b> <saturation> <effect...>
 # A SHARED effect every fighter uses, tinted only when it was spawned by an
 # object that also spawned this costume's own effects (the fighter, or its
 # cutscene). The Awakening's common aura and its transformation burst:
 tintown 40 0 1.80 1.80 1.80 0.0 COM_tm_EvolveAura00 COM_sp_CsTrnEvo_00
+tintown 40 1 1.80 1.80 1.80 0.0 COM_tm_EvolveAura00 COM_sp_CsTrnEvo_00
+tintown 40 2 1.80 1.80 1.80 0.0 COM_tm_EvolveAura00 COM_sp_CsTrnEvo_00
 #
 # tintkick <chara> <visible index> <r> <g> <b> <saturation> <effect> <trigger...>
 # One TIMELINE's look: applied when the game kicks one of these triggers on
@@ -35,6 +40,8 @@ tintown 40 0 1.80 1.80 1.80 0.0 COM_tm_EvolveAura00 COM_sp_CsTrnEvo_00
 # recolour can, and that would change every Kaien costume.
 tint 41 0 1.70 0.55 1.10 1.25 P031_com_wep P031_com_wep_matoi P031_Attack00 P031_cs_sp1_00 P031_cs_sp2_evo_00 P031_cs_trn_evo_00 P031_cs_app_01
 tint 41 1 1.70 0.55 1.10 1.25 P031_com_wep P031_com_wep_matoi P031_Attack00 P031_cs_sp1_00 P031_cs_sp2_evo_00 P031_cs_trn_evo_00 P031_cs_app_01
+tint 41 2 1.70 0.55 1.10 1.25 P031_com_wep P031_com_wep_matoi P031_Attack00 P031_cs_sp1_00 P031_cs_sp2_evo_00 P031_cs_trn_evo_00 P031_cs_app_01
+tint 41 3 1.70 0.55 1.10 1.25 P031_com_wep P031_com_wep_matoi P031_Attack00 P031_cs_sp1_00 P031_cs_sp2_evo_00 P031_cs_trn_evo_00 P031_cs_app_01
 #
 # soundkey <chara> <visible index> <match> <key>
 # While this costume's fighter loads, a model part whose name contains <match>
@@ -52,12 +59,16 @@ soundkey 41 1 en037_cos00 dcrb_pl031_05
 # lifted, so the white-hot core stays bright and the flame reads as red.
 tintown 41 0 1.80 0.35 0.30 1.40 COM_sp_Atk_lb
 tintown 41 1 1.80 0.35 0.30 1.40 COM_sp_Atk_lb
+tintown 41 2 1.80 0.35 0.30 1.40 COM_sp_Atk_lb
+tintown 41 3 1.80 0.35 0.30 1.40 COM_sp_Atk_lb
 #
 # ...and the SLASHES that set it off, in PURPLE. They are white layers of
 # P031_com_wep (rotating slashes 1/2, the Spiritual Pressure slash 15), and the
 # water rule above turns white pink-red; this maps white to violet instead.
 tintkick 41 0 0.85 0.40 1.30 1.20 P031_com_wep 1 2 15
 tintkick 41 1 0.85 0.40 1.30 1.20 P031_com_wep 1 2 15
+tintkick 41 2 0.85 0.40 1.30 1.20 P031_com_wep 1 2 15
+tintkick 41 3 0.85 0.40 1.30 1.20 P031_com_wep 1 2 15
 # Rangiku Halloween (visible costume 5): her ash cycles the colour wheel every 2 s (dcreborn 0.33.3)
 tintrainbow 12 5 2.0 1.60 1.30 P012_com_ash P012_com_evo_haineko P012_cs_sp1_00 P012_cs_sp1_01 P012_cs_sp2_evo_00
 # --- Ryuken Ishida on Uryu Ishida (pl003): cos_05, visible rank 4 (cos_04 is
@@ -767,109 +778,194 @@ subtitle pl052sys00209_act 2.58 Yhwach|Godspeed, weakling.
 # rsubtitle <chara> <picker position> <voice event> <seconds> <speaker>|<text or ->
 rsubtitle 40 0 pl012_ct_sp_break01_1_vo 0.69 Isane Kotetsu|Hold on!
 rsubtitle 40 1 pl012_ct_sp_break01_1_vo 0.69 Isane Kotetsu|Hold on!
+rsubtitle 40 2 pl012_ct_sp_break01_1_vo 0.69 Isane Kotetsu|Hold on!
 rsubtitle 40 0 pl012_ct_sp_break01_2_vo 0.60 Isane Kotetsu|Rush out!
 rsubtitle 40 1 pl012_ct_sp_break01_2_vo 0.60 Isane Kotetsu|Rush out!
+rsubtitle 40 2 pl012_ct_sp_break01_2_vo 0.60 Isane Kotetsu|Rush out!
 rsubtitle 40 0 pl012_ct_sp_break01_3_vo 1.95 Isane Kotetsu|That's enough!
 rsubtitle 40 1 pl012_ct_sp_break01_3_vo 1.95 Isane Kotetsu|That's enough!
+rsubtitle 40 2 pl012_ct_sp_break01_3_vo 1.95 Isane Kotetsu|That's enough!
 rsubtitle 40 0 pl012_ct_sp_break01_vo_1 0.78 Isane Kotetsu|Itegumo!
 rsubtitle 40 1 pl012_ct_sp_break01_vo_1 0.78 Isane Kotetsu|Itegumo!
+rsubtitle 40 2 pl012_ct_sp_break01_vo_1 0.78 Isane Kotetsu|Itegumo!
 rsubtitle 40 0 pl012_ct_sp_break02_2_vo_1 1.95 Isane Kotetsu|That's enough!
 rsubtitle 40 1 pl012_ct_sp_break02_2_vo_1 1.95 Isane Kotetsu|That's enough!
+rsubtitle 40 2 pl012_ct_sp_break02_2_vo_1 1.95 Isane Kotetsu|That's enough!
 rsubtitle 40 0 pl012act00271 2.27 Isane Kotetsu|Ah, I can still fight though.
 rsubtitle 40 1 pl012act00271 2.27 Isane Kotetsu|Ah, I can still fight though.
+rsubtitle 40 2 pl012act00271 2.27 Isane Kotetsu|Ah, I can still fight though.
 rsubtitle 40 0 pl012act00272 1.46 Isane Kotetsu|Rush out, Itegumo!
 rsubtitle 40 1 pl012act00272 1.46 Isane Kotetsu|Rush out, Itegumo!
+rsubtitle 40 2 pl012act00272 1.46 Isane Kotetsu|Rush out, Itegumo!
 rsubtitle 40 0 pl012act00282_1 0.78 Isane Kotetsu|Itegumo!
 rsubtitle 40 1 pl012act00282_1 0.78 Isane Kotetsu|Itegumo!
+rsubtitle 40 2 pl012act00282_1 0.78 Isane Kotetsu|Itegumo!
 rsubtitle 40 0 pl012act00293_1 0.78 Isane Kotetsu|Itegumo!
 rsubtitle 40 1 pl012act00293_1 0.78 Isane Kotetsu|Itegumo!
+rsubtitle 40 2 pl012act00293_1 0.78 Isane Kotetsu|Itegumo!
 rsubtitle 40 0 pl012act00296_1 1.95 Isane Kotetsu|That's enough!
 rsubtitle 40 1 pl012act00296_1 1.95 Isane Kotetsu|That's enough!
+rsubtitle 40 2 pl012act00296_1 1.95 Isane Kotetsu|That's enough!
 rsubtitle 40 0 pl012fev00100 1.46 Isane Kotetsu|Rush out, Itegumo!
 rsubtitle 40 1 pl012fev00100 1.46 Isane Kotetsu|Rush out, Itegumo!
+rsubtitle 40 2 pl012fev00100 1.46 Isane Kotetsu|Rush out, Itegumo!
 rsubtitle 40 0 pl012fev00101 2.27 Isane Kotetsu|Ah, I can still fight though.
 rsubtitle 40 1 pl012fev00101 2.27 Isane Kotetsu|Ah, I can still fight though.
+rsubtitle 40 2 pl012fev00101 2.27 Isane Kotetsu|Ah, I can still fight though.
 rsubtitle 40 0 pl012fev00102 0.69 Isane Kotetsu|Hold on!
 rsubtitle 40 1 pl012fev00102 0.69 Isane Kotetsu|Hold on!
+rsubtitle 40 2 pl012fev00102 0.69 Isane Kotetsu|Hold on!
 rsubtitle 40 0 pl012fev00103 1.95 Isane Kotetsu|That's enough!
 rsubtitle 40 1 pl012fev00103 1.95 Isane Kotetsu|That's enough!
+rsubtitle 40 2 pl012fev00103 1.95 Isane Kotetsu|That's enough!
 rsubtitle 40 0 pl012fev00104 0.67 Isane Kotetsu|Okay!
 rsubtitle 40 1 pl012fev00104 0.67 Isane Kotetsu|Okay!
+rsubtitle 40 2 pl012fev00104 0.67 Isane Kotetsu|Okay!
 rsubtitle 40 0 pl012fev00200 0.78 Isane Kotetsu|Itegumo!
 rsubtitle 40 1 pl012fev00200 0.78 Isane Kotetsu|Itegumo!
+rsubtitle 40 2 pl012fev00200 0.78 Isane Kotetsu|Itegumo!
 rsubtitle 40 0 pl012fev00201 2.27 Isane Kotetsu|Ah, I can still fight though.
 rsubtitle 40 1 pl012fev00201 2.27 Isane Kotetsu|Ah, I can still fight though.
+rsubtitle 40 2 pl012fev00201 2.27 Isane Kotetsu|Ah, I can still fight though.
 rsubtitle 40 0 pl012fev00202 1.95 Isane Kotetsu|That's enough!
 rsubtitle 40 1 pl012fev00202 1.95 Isane Kotetsu|That's enough!
+rsubtitle 40 2 pl012fev00202 1.95 Isane Kotetsu|That's enough!
 rsubtitle 40 0 pl012fev00203 3.13 Isane Kotetsu|The honor is mine. All right.
 rsubtitle 40 1 pl012fev00203 3.13 Isane Kotetsu|The honor is mine. All right.
+rsubtitle 40 2 pl012fev00203 3.13 Isane Kotetsu|The honor is mine. All right.
 rsubtitle 40 0 pl012fev00204 0.65 Isane Kotetsu|Yes, ma'am.
 rsubtitle 40 1 pl012fev00204 0.65 Isane Kotetsu|Yes, ma'am.
+rsubtitle 40 2 pl012fev00204 0.65 Isane Kotetsu|Yes, ma'am.
 rsubtitle 41 0 pl031_ct_sp_break01_vo_1 2.19 Aaroniero Aaruruerie|Devour... Glotoneria!
 rsubtitle 41 1 pl031_ct_sp_break01_vo_1 2.19 Aaroniero Aaruruerie|Devour... Glotoneria!
+rsubtitle 41 2 pl031_ct_sp_break01_vo_1 2.19 Aaroniero Aaruruerie|Devour... Glotoneria!
+rsubtitle 41 3 pl031_ct_sp_break01_vo_1 2.19 Aaroniero Aaruruerie|Devour... Glotoneria!
 rsubtitle 41 0 pl031act00270 3.57 Aaroniero Aaruruerie|Now let me take my mask off and introduce myself.
 rsubtitle 41 1 pl031act00270 3.57 Aaroniero Aaruruerie|Now let me take my mask off and introduce myself.
+rsubtitle 41 2 pl031act00270 3.57 Aaroniero Aaruruerie|Now let me take my mask off and introduce myself.
+rsubtitle 41 3 pl031act00270 3.57 Aaroniero Aaruruerie|Now let me take my mask off and introduce myself.
 rsubtitle 41 0 pl031act00271 1.33 Aaroniero Aaruruerie|Don't make us laugh.
 rsubtitle 41 1 pl031act00271 1.33 Aaroniero Aaruruerie|Don't make us laugh.
+rsubtitle 41 2 pl031act00271 1.33 Aaroniero Aaruruerie|Don't make us laugh.
+rsubtitle 41 3 pl031act00271 1.33 Aaroniero Aaruruerie|Don't make us laugh.
 rsubtitle 41 0 pl031act00272 2.19 Aaroniero Aaruruerie|Devour... Glotoneria!
 rsubtitle 41 1 pl031act00272 2.19 Aaroniero Aaruruerie|Devour... Glotoneria!
+rsubtitle 41 2 pl031act00272 2.19 Aaroniero Aaruruerie|Devour... Glotoneria!
+rsubtitle 41 3 pl031act00272 2.19 Aaroniero Aaruruerie|Devour... Glotoneria!
 rsubtitle 41 0 pl031act00273 4.80 Aaroniero Aaruruerie|I'm the Noveno Espada, Aaroniero Arruruerie.
 rsubtitle 41 1 pl031act00273 4.80 Aaroniero Aaruruerie|I'm the Noveno Espada, Aaroniero Arruruerie.
+rsubtitle 41 2 pl031act00273 4.80 Aaroniero Aaruruerie|I'm the Noveno Espada, Aaroniero Arruruerie.
+rsubtitle 41 3 pl031act00273 4.80 Aaroniero Aaruruerie|I'm the Noveno Espada, Aaroniero Arruruerie.
 rsubtitle 41 0 pl031act00284_1 0.73 Aaroniero Aaruruerie|What?
 rsubtitle 41 1 pl031act00284_1 0.73 Aaroniero Aaruruerie|What?
+rsubtitle 41 2 pl031act00284_1 0.73 Aaroniero Aaruruerie|What?
+rsubtitle 41 3 pl031act00284_1 0.73 Aaroniero Aaruruerie|What?
 rsubtitle 41 0 pl031act00285 1.33 Aaroniero Aaruruerie|Don't make us laugh.
 rsubtitle 41 1 pl031act00285 1.33 Aaroniero Aaruruerie|Don't make us laugh.
+rsubtitle 41 2 pl031act00285 1.33 Aaroniero Aaruruerie|Don't make us laugh.
+rsubtitle 41 3 pl031act00285 1.33 Aaroniero Aaruruerie|Don't make us laugh.
 rsubtitle 41 0 pl031act00285_1 1.33 Aaroniero Aaruruerie|Don't make us laugh.
 rsubtitle 41 1 pl031act00285_1 1.33 Aaroniero Aaruruerie|Don't make us laugh.
+rsubtitle 41 2 pl031act00285_1 1.33 Aaroniero Aaruruerie|Don't make us laugh.
+rsubtitle 41 3 pl031act00285_1 1.33 Aaroniero Aaruruerie|Don't make us laugh.
 rsubtitle 41 0 pl031act00286 2.00 Aaroniero Aaruruerie|That was foolish of you.
 rsubtitle 41 1 pl031act00286 2.00 Aaroniero Aaruruerie|That was foolish of you.
+rsubtitle 41 2 pl031act00286 2.00 Aaroniero Aaruruerie|That was foolish of you.
+rsubtitle 41 3 pl031act00286 2.00 Aaroniero Aaruruerie|That was foolish of you.
 rsubtitle 41 0 pl031act00286_1 2.00 Aaroniero Aaruruerie|That was foolish of you.
 rsubtitle 41 1 pl031act00286_1 2.00 Aaroniero Aaruruerie|That was foolish of you.
+rsubtitle 41 2 pl031act00286_1 2.00 Aaroniero Aaruruerie|That was foolish of you.
+rsubtitle 41 3 pl031act00286_1 2.00 Aaroniero Aaruruerie|That was foolish of you.
 rsubtitle 41 0 pl031act00287 4.35 Aaroniero Aaruruerie|That was foolish of you. It was a very imprudent decision.
 rsubtitle 41 1 pl031act00287 4.35 Aaroniero Aaruruerie|That was foolish of you. It was a very imprudent decision.
+rsubtitle 41 2 pl031act00287 4.35 Aaroniero Aaruruerie|That was foolish of you. It was a very imprudent decision.
+rsubtitle 41 3 pl031act00287 4.35 Aaroniero Aaruruerie|That was foolish of you. It was a very imprudent decision.
 rsubtitle 41 0 pl031act00294_1 2.18 Aaroniero Aaruruerie|Would you like me to explain?
 rsubtitle 41 1 pl031act00294_1 2.18 Aaroniero Aaruruerie|Would you like me to explain?
+rsubtitle 41 2 pl031act00294_1 2.18 Aaroniero Aaruruerie|Would you like me to explain?
+rsubtitle 41 3 pl031act00294_1 2.18 Aaroniero Aaruruerie|Would you like me to explain?
 rsubtitle 41 0 pl031act00295_1 0.73 Aaroniero Aaruruerie|What?
 rsubtitle 41 1 pl031act00295_1 0.73 Aaroniero Aaruruerie|What?
+rsubtitle 41 2 pl031act00295_1 0.73 Aaroniero Aaruruerie|What?
+rsubtitle 41 3 pl031act00295_1 0.73 Aaroniero Aaruruerie|What?
 rsubtitle 41 0 pl031act00296_1 1.33 Aaroniero Aaruruerie|Don't make us laugh.
 rsubtitle 41 1 pl031act00296_1 1.33 Aaroniero Aaruruerie|Don't make us laugh.
+rsubtitle 41 2 pl031act00296_1 1.33 Aaroniero Aaruruerie|Don't make us laugh.
+rsubtitle 41 3 pl031act00296_1 1.33 Aaroniero Aaruruerie|Don't make us laugh.
 rsubtitle 41 0 pl031act00297_1 5.16 Aaroniero Aaruruerie|If you had managed to strike us directly with it, you might have even been able to wound us.
 rsubtitle 41 1 pl031act00297_1 5.16 Aaroniero Aaruruerie|If you had managed to strike us directly with it, you might have even been able to wound us.
+rsubtitle 41 2 pl031act00297_1 5.16 Aaroniero Aaruruerie|If you had managed to strike us directly with it, you might have even been able to wound us.
+rsubtitle 41 3 pl031act00297_1 5.16 Aaroniero Aaruruerie|If you had managed to strike us directly with it, you might have even been able to wound us.
 rsubtitle 41 0 pl031fev00100 2.19 Aaroniero Aaruruerie|Devour... Glotoneria!
 rsubtitle 41 1 pl031fev00100 2.19 Aaroniero Aaruruerie|Devour... Glotoneria!
+rsubtitle 41 2 pl031fev00100 2.19 Aaroniero Aaruruerie|Devour... Glotoneria!
+rsubtitle 41 3 pl031fev00100 2.19 Aaroniero Aaruruerie|Devour... Glotoneria!
 rsubtitle 41 0 pl031fev00101 1.33 Aaroniero Aaruruerie|Don't make us laugh.
 rsubtitle 41 1 pl031fev00101 1.33 Aaroniero Aaruruerie|Don't make us laugh.
+rsubtitle 41 2 pl031fev00101 1.33 Aaroniero Aaruruerie|Don't make us laugh.
+rsubtitle 41 3 pl031fev00101 1.33 Aaroniero Aaruruerie|Don't make us laugh.
 rsubtitle 41 0 pl031fev00102 2.00 Aaroniero Aaruruerie|That was foolish of you.
 rsubtitle 41 1 pl031fev00102 2.00 Aaroniero Aaruruerie|That was foolish of you.
+rsubtitle 41 2 pl031fev00102 2.00 Aaroniero Aaruruerie|That was foolish of you.
+rsubtitle 41 3 pl031fev00102 2.00 Aaroniero Aaruruerie|That was foolish of you.
 rsubtitle 41 0 pl031fev00103 2.18 Aaroniero Aaruruerie|Would you like me to explain?
 rsubtitle 41 1 pl031fev00103 2.18 Aaroniero Aaruruerie|Would you like me to explain?
+rsubtitle 41 2 pl031fev00103 2.18 Aaroniero Aaruruerie|Would you like me to explain?
+rsubtitle 41 3 pl031fev00103 2.18 Aaroniero Aaruruerie|Would you like me to explain?
 rsubtitle 41 0 pl031fev00104 4.73 Aaroniero Aaruruerie|Ah, now I can finally relax a little bit.
 rsubtitle 41 1 pl031fev00104 4.73 Aaroniero Aaruruerie|Ah, now I can finally relax a little bit.
+rsubtitle 41 2 pl031fev00104 4.73 Aaroniero Aaruruerie|Ah, now I can finally relax a little bit.
+rsubtitle 41 3 pl031fev00104 4.73 Aaroniero Aaruruerie|Ah, now I can finally relax a little bit.
 rsubtitle 53 0 pl003_ct_evolve_2_vo 1.23 Ryuken Ishida|This is the end.
+rsubtitle 53 1 pl003_ct_evolve_2_vo 1.23 Ryuken Ishida|This is the end.
 rsubtitle 53 0 pl003_ct_sp_break02_vo_1 0.00 Ryuken Ishida|-
+rsubtitle 53 1 pl003_ct_sp_break02_vo_1 0.00 Ryuken Ishida|-
 rsubtitle 53 0 pl003act00272 1.15 Ryuken Ishida|Moving on...
+rsubtitle 53 1 pl003act00272 1.15 Ryuken Ishida|Moving on...
 rsubtitle 53 0 pl003act00272_1 1.33 Ryuken Ishida|It's now or never.
+rsubtitle 53 1 pl003act00272_1 1.33 Ryuken Ishida|It's now or never.
 rsubtitle 53 0 pl003act00273_1 1.23 Ryuken Ishida|This is the end.
+rsubtitle 53 1 pl003act00273_1 1.23 Ryuken Ishida|This is the end.
 rsubtitle 53 0 pl003act00280 1.33 Ryuken Ishida|It's now or never.
+rsubtitle 53 1 pl003act00280 1.33 Ryuken Ishida|It's now or never.
 rsubtitle 53 0 pl003act00281_1 1.27 Ryuken Ishida|Is something the matter?
+rsubtitle 53 1 pl003act00281_1 1.27 Ryuken Ishida|Is something the matter?
 rsubtitle 53 0 pl003act00282 1.95 Ryuken Ishida|...if you're able to survive.
+rsubtitle 53 1 pl003act00282 1.95 Ryuken Ishida|...if you're able to survive.
 rsubtitle 53 0 pl003act00283 1.23 Ryuken Ishida|This is the end.
+rsubtitle 53 1 pl003act00283 1.23 Ryuken Ishida|This is the end.
 rsubtitle 53 0 pl003act00283_1 1.23 Ryuken Ishida|This is the end.
+rsubtitle 53 1 pl003act00283_1 1.23 Ryuken Ishida|This is the end.
 rsubtitle 53 0 pl003act00290_2 1.33 Ryuken Ishida|It's now or never.
+rsubtitle 53 1 pl003act00290_2 1.33 Ryuken Ishida|It's now or never.
 rsubtitle 53 0 pl003act00291_2 1.27 Ryuken Ishida|Is something the matter?
+rsubtitle 53 1 pl003act00291_2 1.27 Ryuken Ishida|Is something the matter?
 rsubtitle 53 0 pl003act00292_1 1.81 Ryuken Ishida|You're finished already?
+rsubtitle 53 1 pl003act00292_1 1.81 Ryuken Ishida|You're finished already?
 rsubtitle 53 0 pl003act00292_2 1.23 Ryuken Ishida|This is the end.
+rsubtitle 53 1 pl003act00292_2 1.23 Ryuken Ishida|This is the end.
 rsubtitle 53 0 pl003act00293_1 3.29 Ryuken Ishida|But I'll let you live... this time.
+rsubtitle 53 1 pl003act00293_1 3.29 Ryuken Ishida|But I'll let you live... this time.
 rsubtitle 53 0 pl003fev00100 1.33 Ryuken Ishida|It's now or never.
+rsubtitle 53 1 pl003fev00100 1.33 Ryuken Ishida|It's now or never.
 rsubtitle 53 0 pl003fev00101 1.23 Ryuken Ishida|This is the end.
+rsubtitle 53 1 pl003fev00101 1.23 Ryuken Ishida|This is the end.
 rsubtitle 53 0 pl003fev00102 1.95 Ryuken Ishida|...if you're able to survive.
+rsubtitle 53 1 pl003fev00102 1.95 Ryuken Ishida|...if you're able to survive.
 rsubtitle 53 0 pl003fev00103 3.22 Ryuken Ishida|Come on, let's go. It's time for some training.
+rsubtitle 53 1 pl003fev00103 3.22 Ryuken Ishida|Come on, let's go. It's time for some training.
 rsubtitle 53 0 pl003fev00104 1.09 Ryuken Ishida|Exactly.
+rsubtitle 53 1 pl003fev00104 1.09 Ryuken Ishida|Exactly.
 rsubtitle 53 0 pl003fev00200_2 1.33 Ryuken Ishida|It's now or never.
+rsubtitle 53 1 pl003fev00200_2 1.33 Ryuken Ishida|It's now or never.
 rsubtitle 53 0 pl003fev00201_2 1.23 Ryuken Ishida|This is the end.
+rsubtitle 53 1 pl003fev00201_2 1.23 Ryuken Ishida|This is the end.
 rsubtitle 53 0 pl003fev00202_2 1.95 Ryuken Ishida|...if you're able to survive.
+rsubtitle 53 1 pl003fev00202_2 1.95 Ryuken Ishida|...if you're able to survive.
 rsubtitle 53 0 pl003fev00203_2 3.22 Ryuken Ishida|Come on, let's go. It's time for some training.
+rsubtitle 53 1 pl003fev00203_2 3.22 Ryuken Ishida|Come on, let's go. It's time for some training.
 rsubtitle 53 0 pl003fev00204_2 1.09 Ryuken Ishida|Exactly.
+rsubtitle 53 1 pl003fev00204_2 1.09 Ryuken Ishida|Exactly.
 # nobanter <chara> <picker position> <versus banter key>
 # vline <sound node id> <seconds> <speaker>|<text>   (Action Subtitles: All)
 vline 768104968 0.83 Ichigo Kurosaki|Come at me!

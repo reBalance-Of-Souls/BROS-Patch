@@ -26,7 +26,11 @@ exceptions
                                                       IN BATCHES below)
       git lfs fetch origin <origin/main>              NEW: only when that commit needs LFS objects this clone lacks
       git reset --hard origin/main
-      git clean -fd -e Json
+      git clean -fd -e Json                           NEW 2026-11-28 (evening): a path git could not remove is let go
+                                                      when it lies in a GameVersions folder this commit does not have
+                                                      (an old version's leftovers, never installed) -- logged and
+                                                      shown, the update goes on; anything else fails as before
+                                                      (CLEAN below)
       git pull                                        returned; any failure raises subprocess.CalledProcessError, as
                                                       before (a stale checkout is a desync, so the caller stops)
   With a DevToken -- a developer's checkout, which IS the work:
@@ -284,13 +288,15 @@ def _decode(b):
     return b.decode("utf-8", "replace")
 
 
-def _git(base, args, timeout=None):
+def _git(base, args, timeout=None, env=None):
     """git -C base <args>, captured: a CompletedProcess with str stdout / stderr (UTF-8, never a decode error).
-    A timeout is returned as exit code 124 with the reason on stderr. Every call goes into the log (_log_cmd)."""
+    A timeout is returned as exit code 124 with the reason on stderr. Every call goes into the log (_log_cmd).
+    env: variables set for this call only, on top of the launcher's own."""
     cmd = ["git", "-C", base] + list(args)
     t0 = time.monotonic()
     try:
-        r = subprocess.run(cmd, capture_output=True, timeout=timeout, **_NO_WINDOW)
+        r = subprocess.run(cmd, capture_output=True, timeout=timeout,
+                           env=dict(os.environ, **env) if env else None, **_NO_WINDOW)
     except subprocess.TimeoutExpired:
         res = subprocess.CompletedProcess(cmd, 124, "", "fatal: no answer from git within %d s" % timeout)
     except OSError as e:
@@ -1130,15 +1136,74 @@ def _steps_player(base, plan, prog, show):
     prog.step("place", "run")
     prog.set(phase="Putting the files in place", detail="", done=0, total=0, cancellable=False, unit="")
     _check(_git(base, ["reset", "--hard", "origin/main"]))
-    _check(_git(base, ["clean", "-fd", "-e", "Json"]))
+    left = _clean(base)
     if _upstream(base) is None:
         # a checkout whose origin was put back has lost its branch's link to it too, and "git pull" needs one
         _git(base, ["branch", "--set-upstream-to=origin/main"])
     r = _git(base, ["pull"])
     if r.returncode:
         raise subprocess.CalledProcessError(r.returncode, r.args, r.stdout, r.stderr)
-    prog.step("place", "ok", "commit %s" % _short(_rev(base, "HEAD")))
+    prog.step("place", "ok", "commit %s" % _short(_rev(base, "HEAD")) + (
+        "; %d old folder%s left, Windows would not remove %s" % (len(left), "" if len(left) == 1 else "s",
+                                                                 "it" if len(left) == 1 else "them") if left else ""))
     return r
+
+
+# ------------------------------------------------------------------------------------------------------------ CLEAN
+# A player's report, 2026-11-28 14:15: "git clean -fd -e Json -> exit 1", every line of it "warning: failed to remove
+# GameVersions/Bros 1.40 (Ywach release patch)/Script/...: Permission denied" -- an old version's folder, in a
+# checkout under OneDrive, that Windows would not let go of. The reset had already put every file of the commit in
+# place, so the update stopped over files that are not part of the patch. Now such a path is let go when it lies in
+# a GameVersions folder the commit does not have: no version of this commit reads from it (it is installed only if
+# the player picks it in the version list, which lists every folder there). A path anywhere else, or any line of
+# another kind, fails as before: an old file left inside a version of the commit, or inside launcher/, is exactly what
+# the clean is there to remove.
+_CLEAN_FAILED = re.compile(r"^warning: failed to remove (.+?): ([^:]+)$")
+
+
+def _clean_leftovers(base, stderr):
+    """The GameVersions folders git clean's stderr says it could not empty, when every line is such a warning and
+    every path lies in a folder under GameVersions/ the commit does not have; None when anything else is there."""
+    lines = [ln.strip() for ln in _decode(stderr).replace("\r", "\n").splitlines() if ln.strip()]
+    if not lines:
+        return None
+    paths = []
+    for ln in lines:
+        m = _CLEAN_FAILED.match(ln)
+        if not m:
+            return None
+        p = m.group(1).strip()
+        if len(p) >= 2 and p[0] == p[-1] == '"':            # quoted by git despite core.quotePath=false
+            return None
+        paths.append(p.replace("\\", "/"))
+    r = _git(base, ["-c", "core.quotePath=false", "ls-tree", "--name-only", "HEAD", "GameVersions/"])
+    if r.returncode:
+        return None
+    have = set(x.strip().split("/", 1)[-1] for x in r.stdout.splitlines() if x.strip())
+    left = set()
+    for p in paths:
+        parts = [x for x in p.split("/") if x]
+        if len(parts) < 2 or parts[0] != "GameVersions" or parts[1] in have or parts[1] in (".", ".."):
+            return None
+        left.add("GameVersions/" + parts[1])
+    return sorted(left)
+
+
+def _clean(base):
+    """git clean -fd -e Json (English messages, raw paths); the old version folders it could not remove (logged), or
+    CalledProcessError as before."""
+    r = _git(base, ["-c", "core.quotePath=false", "clean", "-fd", "-e", "Json"],
+             env={"LC_ALL": "C", "LANG": "C", "LANGUAGE": "C"})
+    if not r.returncode:
+        return []
+    left = _clean_leftovers(base, r.stderr)
+    if left is None:
+        raise subprocess.CalledProcessError(r.returncode, r.args, r.stdout, r.stderr)
+    for d in left:
+        _log("[update] left in place: %s -- an old version's folder, not part of this commit; Windows would not let "
+             "git remove it (an antivirus, OneDrive or an open window can hold it). The update goes on; the folder "
+             "still shows in the version list until it is deleted by hand." % d)
+    return left
 
 
 def _steps_dev(base, plan, prog, show):
