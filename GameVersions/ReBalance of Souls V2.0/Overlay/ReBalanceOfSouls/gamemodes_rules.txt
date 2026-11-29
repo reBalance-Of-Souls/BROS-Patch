@@ -29,7 +29,7 @@ Tag Battle:
 	Tag in neutral:
 		Free, from standing, walking, running, a step or a dash. The opponent freezes while your partner comes in, then your partner has a short recovery where it cannot act or guard: it can be punished.
 	Tag in a combo:
-		Costs 1.5 Reverse bars, once a combo, after the last hit of a move. The opponent stays in hitstun while your partner comes in. No Yellow Reverse for the rest of that combo.
+		Costs 1 Reverse bar, once a combo, after the last hit of a move. The opponent stays in hitstun while your partner comes in. No Yellow Reverse for the rest of that combo.
 	Kikon switch:
 		Kikon, then hold Heavy: on hit, the opponent is forced to switch and its partner comes in with the blocked Kikon cinematic. No Konpaku is lost.
 	KO:
