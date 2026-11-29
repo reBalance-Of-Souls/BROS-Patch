@@ -1,4 +1,4 @@
-# Eclipse Skins -- hidden on the costume picker until UP UP DOWN DOWN UP DOWN UP.
+# Eclipse Skins -- hidden on the costume picker until UP RIGHT DOWN LEFT UP LEFT DOWN RIGHT UP RIGHT DOWN LEFT UP.
 # Written by DataChakka (Characters > Costumes). Read by dcreborn.dll 0.30.0+.
 # eclipse <character> <position on the picker, 1 = first>
 eclipse pl018 6
