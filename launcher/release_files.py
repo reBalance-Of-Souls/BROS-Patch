@@ -1,4 +1,5 @@
-"""An update's files from a GitHub release -- GitHub's download network -- instead of git's own download (2026-11-28).
+"""An update's files from a GitHub release -- GitHub's download network -- instead of git's own download (2026-11-28;
+the publisher's file lists, 2026-11-29).
 
 WHY
 ---
@@ -16,20 +17,28 @@ batches bring the rest. git then checks the files out as if it had downloaded th
 
 THE RELEASE
 -----------
-tools/build_release_files.py, run for a commit (by .github/workflows/release-files.yml, or by hand), writes:
-    files-1.zip, files-2.zip, ...   the commit's files, each zip under 2 GiB; one entry per distinct file
-    files-manifest.json            for every file: its git object id, its size, and the zip and byte range that
-                                   hold it ("schema": 2)
-The manifest is uploaded last and the release published only then, so a release is never seen with a manifest naming a
-zip that is not there yet. A file is found by its git object id, which is its content: a file unchanged since the
-release has the same id, so a release made for an older commit still serves every file the newer commit did not change.
+tools/publish.py (.github/workflows/publish.yml, at every push to main) makes one release per build, "b<n>":
+    pack-b<n>-1.zip, ...           what no earlier build's pack holds; one zip entry per distinct file, under 2 GiB a
+                                   zip. A pack stays in the release that made it; later builds point to it there.
+    bros-manifest.json.gz          the build's list ("format": 3): every file of the player's folder, and, as "blobs",
+                                   every other git object of its commit (the .bat files as git stores them, the BigFiles
+                                   parts, the folders players do not use) -- each with its size and the pack, byte range
+                                   and method that hold it, and each pack with the release ("tag") it is on. So the
+                                   newest build's list alone serves every file of its commit, from whichever builds'
+                                   releases hold them.
+    files-manifest.json            ("schema": 2) only the objects of this build's own packs: what launchers before the
+                                   format-3 list read.
+tools/build_release_files.py (by hand) makes a release with files-1.zip, ... and a files-manifest.json of the whole
+commit. The lists are uploaded last and a release published only then, so a list never names a pack that is not there
+yet. A file is found by its git object id, which is its content: a file unchanged since the release has the same id, so
+a release made for an older commit still serves every file the newer commit did not change.
 
 WHICH RELEASE
 -------------
-The manifest of the repository's latest release, through GitHub's own link (github.com/<repo>/releases/latest/download/
-files-manifest.json: no API request, so no API rate limit); when the latest release has none, the newest release that
-has one, from GitHub's API. No release at all (or no network to either): Unavailable, and git downloads everything as
-before.
+The list of the repository's latest release, through GitHub's own link (github.com/<repo>/releases/latest/download/
+bros-manifest.json.gz: no API request, so no API rate limit); when the latest release has none (or one this launcher
+cannot read), its files-manifest.json; when it has neither, the newest release that has one of them, from GitHub's API.
+No release at all (or no network to either): Unavailable, and git downloads everything as before.
 
 THE DOWNLOAD
 ------------
@@ -57,6 +66,7 @@ from __future__ import annotations
 
 import collections
 import errno
+import gzip
 import hashlib
 import json
 import os
@@ -71,7 +81,9 @@ import urllib.parse
 import urllib.request
 import zlib
 
-MANIFEST_ASSET = "files-manifest.json"
+LIST_ASSET = "bros-manifest.json.gz"       # tools/publish.py's list: every object of the build's commit, every pack
+FORMAT = 3
+MANIFEST_ASSET = "files-manifest.json"       # the release's own zips only
 SCHEMA = 2
 LATEST = "https://github.com/%s/%s/releases/latest/download/%s"
 DOWNLOAD = "https://github.com/%s/%s/releases/download/%s/%s"
@@ -242,11 +254,12 @@ class Entry(object):
 
 
 class Release(object):
-    def __init__(self, tag, commit, assets, by_oid):
+    def __init__(self, tag, commit, assets, by_oid, fmt=SCHEMA):
         self.tag = tag
         self.commit = commit
         self.assets = assets          # name -> download URL
         self.by_oid = by_oid          # git object id -> Entry
+        self.format = fmt             # 3: tools/publish.py's list (packs across releases); 2: files-manifest.json
 
 
 def parse_manifest(raw, assets=None, tag="", slug=None):
@@ -269,28 +282,75 @@ def parse_manifest(raw, assets=None, tag="", slug=None):
     return Release(tag, d.get("commit", ""), assets, by_oid)
 
 
+def parse_list(raw, slug, tag=""):
+    """bros-manifest.json.gz (format 3, tools/publish.py) -> Release: every git object of the build's commit -- the
+    player's files git stores as they are (not the converted .bat files or the assembled big files: git never asks for
+    those ids), and the list's "blobs" -- each in its pack, on that pack's own release of slug's repository."""
+    try:
+        if isinstance(raw, bytes) and raw[:2] == b"\x1f\x8b":
+            raw = gzip.decompress(raw)
+        d = json.loads(raw.decode("utf-8") if isinstance(raw, bytes) else raw)
+    except (OSError, EOFError, ValueError, zlib.error) as e:
+        raise Unavailable("the release's list cannot be read (%s)" % e)
+    if not isinstance(d, dict) or d.get("format") != FORMAT:
+        raise Unavailable("the release's list has format %r, this launcher reads %d" % (
+            d.get("format") if isinstance(d, dict) else None, FORMAT))
+    if not slug:
+        raise Unavailable("no repository to download the packs from")
+    try:
+        assets = {}
+        for name, p in d.get("packs", {}).items():
+            t = str(p.get("tag") or "")
+            if t:
+                assets[str(name)] = DOWNLOAD % (slug[0], slug[1], urllib.parse.quote(t), urllib.parse.quote(str(name)))
+        by_oid = {}
+
+        def add(path, oid, size, pack, offset, csize, method):
+            ent = Entry(str(path), {"oid": oid, "size": size, "asset": pack, "offset": offset, "csize": csize,
+                                    "method": method})
+            if ent.asset in assets and ent.method in (0, 8) and re.match(r"^[0-9a-f]{40}$", ent.oid) and \
+                    ent.size >= 0 and ent.offset >= 0 and ent.csize >= 0:
+                by_oid.setdefault(ent.oid, ent)
+        not_git = set(d.get("conv", {})) | set(d.get("big", {}))
+        for path, e in d.get("files", {}).items():
+            if path not in not_git:
+                add(path, e[0], e[1], e[2], e[3], e[4], e[5])
+        for oid, e in d.get("blobs", {}).items():
+            add(e[5], oid, e[0], e[1], e[2], e[3], e[4])
+    except (AttributeError, IndexError, KeyError, TypeError, ValueError) as e:
+        raise Unavailable("the release's list cannot be read (%s: %s)" % (type(e).__name__, e))
+    return Release(str(d.get("tag") or tag), str(d.get("commit") or ""), assets, by_oid, fmt=FORMAT)
+
+
+def _tag_seen(follow):
+    """The release's tag, from the redirects GitHub's latest link went through."""
+    for u in follow.seen:
+        m = re.search(r"/releases/download/([^/]+)/", u)
+        if m:
+            return urllib.parse.unquote(m.group(1))
+    return ""
+
+
 def find_release(base=None, slug=None, timeout=30):
-    """The latest release of origin's repository with a files manifest -- see WHICH RELEASE."""
+    """The newest release of origin's repository with a list of its files -- see WHICH RELEASE."""
     slug = slug or (origin_slug(base) if base else None)
     if not slug:
         raise Unavailable("origin is not a GitHub repository")
     why = []
-    follow = _Follow()
-    try:
-        raw = _read_all(LATEST % (slug[0], slug[1], MANIFEST_ASSET), timeout, follow=follow)
-        tag = ""
-        for u in follow.seen:
-            m = re.search(r"/releases/download/([^/]+)/", u)
-            if m:
-                tag = urllib.parse.unquote(m.group(1))
-                break
-        return parse_manifest(raw, tag=tag, slug=slug)
-    except Unavailable as e:
-        why.append(str(e))
-    except urllib.error.HTTPError as e:
-        why.append("the latest release has no %s (HTTP %d)" % (MANIFEST_ASSET, e.code))
-    except Exception as e:
-        why.append("github.com did not answer (%s)" % e)
+    for asset in (LIST_ASSET, MANIFEST_ASSET):
+        follow = _Follow()
+        try:
+            raw = _read_all(LATEST % (slug[0], slug[1], asset), timeout, follow=follow)
+            if asset == LIST_ASSET:
+                return parse_list(raw, slug, _tag_seen(follow))
+            return parse_manifest(raw, tag=_tag_seen(follow), slug=slug)
+        except Unavailable as e:
+            why.append(str(e))
+        except urllib.error.HTTPError as e:
+            why.append("the latest release has no %s (HTTP %d)" % (asset, e.code))
+        except Exception as e:
+            why.append("github.com did not answer (%s)" % e)
+            break                     # no network to github.com: its second link would only wait as long again
     try:
         rels = json.loads(_read_all(API_LIST % (slug[0], slug[1], 20), timeout,
                                     headers={"Accept": "application/vnd.github+json"}).decode("utf-8"))
@@ -301,6 +361,11 @@ def find_release(base=None, slug=None, timeout=30):
             continue
         assets = {a["name"]: a["browser_download_url"] for a in r.get("assets", [])
                   if a.get("state", "uploaded") == "uploaded"}
+        if LIST_ASSET in assets:
+            try:
+                return parse_list(_read_all(assets[LIST_ASSET], timeout), slug, r.get("tag_name", ""))
+            except Exception as e:
+                why.append("the list of release %s could not be read (%s)" % (r.get("tag_name"), e))
         if MANIFEST_ASSET not in assets:
             continue
         try:
@@ -308,7 +373,7 @@ def find_release(base=None, slug=None, timeout=30):
         except Exception as e:
             raise Unavailable("the manifest of release %s could not be read (%s)" % (r.get("tag_name"), e))
         return parse_manifest(raw, assets, r.get("tag_name", ""))
-    raise Unavailable("; ".join(why + ["no release has %s yet" % MANIFEST_ASSET]))
+    raise Unavailable("; ".join(why + ["no release has %s or %s yet" % (LIST_ASSET, MANIFEST_ASSET)]))
 
 
 # ------------------------------------------------------------------------------------------------ planning
