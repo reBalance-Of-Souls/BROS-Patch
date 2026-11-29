@@ -192,12 +192,121 @@ WARN = "#f2b45a"
 
 _NO_WINDOW = {"creationflags": subprocess.CREATE_NO_WINDOW} if hasattr(subprocess, "CREATE_NO_WINDOW") else {}
 
+
+# ------------------------------------------------------------------------------------------------ git, found
+# A player's report, 2026-11-29 07:43: 'FAILED at "Check for updates" -- Could not run git: [WinError 2] The system
+# cannot find the file specified'. Every git call of the launcher (this module, release_files, bigfiles, the launcher
+# script) runs "git" by name, so Windows looks for it on the PATH this process was started with -- and Git can be
+# installed without being on it: installed while the installer ran (winget puts Git on the PATH of new windows only,
+# InstallerWindows.bat :find_git), installed with "Use Git from Git Bash only", or a PATH older than the registry's.
+# The installer looks in Git's usual folders too; so does this, once, when the launcher imports this module (before
+# its first git call), and puts the folder it found first on this process's PATH: every git call, and every program
+# the launcher starts (the windowless restart, a .bat), inherits it.
+GIT_FOUND = {"path": None, "how": None}     # git.exe found off the PATH: its path and where it was found
+_GIT_SEARCHED = []
+
+
+def _reg_value(root, key, name, wow64=False):
+    """A string value from the Windows registry (REG_EXPAND_SZ expanded), or None."""
+    try:
+        import winreg
+    except ImportError:
+        return None
+    access = winreg.KEY_READ | (getattr(winreg, "KEY_WOW64_64KEY", 0) if wow64 else 0)
+    try:
+        with winreg.OpenKey(root, key, 0, access) as k:
+            v, kind = winreg.QueryValueEx(k, name)
+    except OSError:
+        return None
+    if not isinstance(v, str):
+        return None
+    if kind == getattr(winreg, "REG_EXPAND_SZ", -1):
+        try:
+            v = winreg.ExpandEnvironmentStrings(v)
+        except Exception:
+            v = os.path.expandvars(v)
+    return v
+
+
+def _version_key(path):
+    return tuple(int(x) for x in re.findall(r"\d+", os.path.basename(path)))
+
+
+def _git_candidates():
+    """(where, folder) pairs that may hold git.exe when "git" is not on this process's PATH, in the order tried
+    (Windows only; [] elsewhere)."""
+    try:
+        import winreg
+    except ImportError:
+        return []
+    out = []
+    # the PATH as Windows has it now, in the registry: a Git installed after this process started
+    for where, root, key in (("the system PATH", winreg.HKEY_LOCAL_MACHINE,
+                              r"SYSTEM\CurrentControlSet\Control\Session Manager\Environment"),
+                             ("the user PATH", winreg.HKEY_CURRENT_USER, "Environment")):
+        for d in (_reg_value(root, key, "Path") or "").split(";"):
+            d = d.strip().strip('"')
+            if d:
+                out.append((where, d))
+    # Git for Windows' own record of its folder (64-bit and 32-bit views, a per-user install)
+    for root, wow in ((winreg.HKEY_LOCAL_MACHINE, True), (winreg.HKEY_LOCAL_MACHINE, False),
+                      (winreg.HKEY_CURRENT_USER, False)):
+        v = _reg_value(root, r"SOFTWARE\GitForWindows", "InstallPath", wow)
+        if v:
+            out.append(("Git for Windows' install record", os.path.join(v, "cmd")))
+    # its usual folders: InstallerWindows.bat's, and the 64-bit one a 32-bit Python does not see as ProgramFiles
+    for var in ("ProgramW6432", "ProgramFiles", "ProgramFiles(x86)"):
+        if os.environ.get(var):
+            out.append(("Git's usual folder", os.path.join(os.environ[var], "Git", "cmd")))
+    la = os.environ.get("LOCALAPPDATA")
+    if la:
+        out.append(("Git's usual folder", os.path.join(la, "Programs", "Git", "cmd")))
+    # other ways Git gets onto a PC: scoop, and GitHub Desktop's own copy (its newest version)
+    for b in (os.environ.get("SCOOP"), os.path.join(os.path.expanduser("~"), "scoop")):
+        if b:
+            out.append(("scoop", os.path.join(b, "shims")))
+    if la:
+        import glob
+        for d in sorted(glob.glob(os.path.join(la, "GitHubDesktop", "app-*")), key=_version_key, reverse=True):
+            out.append(("GitHub Desktop", os.path.join(d, "resources", "app", "git", "cmd")))
+    return out
+
+
+def ensure_git_on_path():
+    """When "git" is not on this process's PATH but git.exe is installed (Windows): its folder first on the PATH,
+    noted in GIT_FOUND (the report says so). Once per process; never raises. Returns git.exe's path when it had to be
+    found, else None (on the PATH already, or nowhere)."""
+    if _GIT_SEARCHED:
+        return GIT_FOUND["path"]
+    _GIT_SEARCHED.append(1)
+    if os.name != "nt":
+        return None
+    try:
+        if shutil.which("git"):
+            return None
+        for where, d in _git_candidates():
+            p = os.path.join(d, "git.exe")
+            try:
+                if not os.path.isfile(p):
+                    continue
+            except (OSError, ValueError):
+                continue
+            os.environ["PATH"] = d + os.pathsep + os.environ.get("PATH", "")
+            GIT_FOUND.update(path=p, how=where)
+            return p
+    except Exception:
+        pass
+    return None
+
+
+ensure_git_on_path()
+
 LS_REMOTE_TIMEOUT = 60      # seconds: the remote's answer; longer means offline for a player (a failed update)
 POLL_MS = 100
 SHOW_DELAY = 1.0            # seconds: a check slower than this opens the window ("Checking for updates")
 QUIET_DELAY = 3.0           # seconds: with nothing new, the remaining steps open it only when they take this long
 DONE_HOLD_MS = 700          # "The update is complete" stays this long before the launcher goes on
-WINDOW_VERSION = "2026-11-28"
+WINDOW_VERSION = "2026-11-29"
 
 
 # ------------------------------------------------------------------------------------------------ the record
@@ -1499,6 +1608,10 @@ def mask(text):
 
 # What went wrong, in plain words: the installer's hints, said for an update.
 HINTS = [
+    (r"could not run git|git could not be run",
+     "Windows cannot find Git, which the launcher updates with. Run InstallerWindows.bat again: it installs Git when "
+     "it is missing and updates the patch folder in place, keeping your settings. Or install Git from "
+     "https://git-scm.com/download/win, then start the launcher again."),
     (r"no space left|not enough (free )?(disk )?space|disk is full|there is not enough space",
      "The disk is full. Free some space on it, then press Try again."),
     (r"filename too long|path too long",
@@ -1583,6 +1696,9 @@ def _report_text(prog, dev, base, outcome=None, lines=40):
     out.append("Windows:  %s" % platform.platform())
     out.append("Python:   %s (%s)" % (platform.python_version(), os.path.basename(sys.executable or "?")))
     out.append("Git:      %s" % _git_version())
+    if GIT_FOUND["path"]:
+        out.append("          not on the PATH Windows gave the launcher: found by %s, %s, and used from there"
+                   % (GIT_FOUND["how"], GIT_FOUND["path"]))
     out.append("Folder:   %s (%s)" % (base, "a developer's checkout" if dev else "a player's checkout"))
     try:
         out.append("Disk:     %s free" % gb(shutil.disk_usage(base).free))
