@@ -3,8 +3,9 @@ installed.
 
 THE SAME FILE SITS IN BOTH REPOSITORIES (Dev Environment and BROS-Patch, launcher/content_pool.py), byte for byte.
 Change one, change both, bump FORMAT, and change online.dll's twin (Files/Matchmaking/online_pool.c, the plugin's
-folder check) so that the same test vectors still agree (launcher/tests: test_content_pool2.py; the plugin's test
-t_online_pool.py, MATCHFIND 2026-11-06).
+folder check) so that the same test vectors still agree (launcher/tests: test_content_pool2.py, which tests the
+current FORMAT; the plugin's test t_online_pool3.py, ROOMMATCH 2026-12-01, after t_online_pool.py of MATCHFIND
+2026-11-06).
 
 WHY (Berg, 2026-10-24: "make sure that there would be no chance of desync between public beta and dev patch CP")
   The public beta ("ReBalance of Souls V1.5 (beta)", BROS-Patch launcher/beta.py) is the Dev launcher's install of
@@ -24,13 +25,28 @@ WHY FORMAT 2 (Berg, 2026-11-06: "a lot of time even people on the same build ...
   at every launch (robocopy /MIR semantics, in both launchers), so nothing can linger there. And the game exe itself is
   counted: two different Steam builds of the game never share a pool.
 
-WHAT COUNTS (FORMAT 2): everything that decides what happens in a match
+WHY FORMAT 3 (Berg, 2026-12-01: players "can't find rooms or connect properly to the patch's rooms"; his choice:
+  "Count only what changes a match"; ROOMMATCH_2026-12-01, hist cu057)
+  FORMAT 2 also counted files that change nothing a match computes, so the public patch split its players for them:
+  the Advanced diagnostics switch (bros_fulldiag.txt: a player who records was alone -- 46 of the 50 players one such
+  player's Room Match check saw differed from him by that switch only), and every push of a plugin that only shows
+  or tells (online.dll, the maintenance stamp: 3 of the 17 pushes of 2026-11-27..30). FORMAT 3 leaves out:
+    bros_fulldiag.txt                the recorder's switch (fulldiag.dll: "IT CHANGES NOTHING THE GAME COMPUTES")
+    PLUGIN_NEUTRAL (below)           plugins reviewed as changing nothing a match computes: they show, play music,
+                                     log or gate the start -- each one's reason beside its name
+  and a hotfix proven not to change a match counts as the build it fixes (ALIASES below), so such a fix does not
+  split the players who have it from those who do not yet. A plugin or a hotfix goes in those lists only with a
+  written proof (a hist entry) that nothing a match computes reads it; when in doubt, it counts. The FORMAT number is
+  part of the digest: every code changes once when FORMAT 3 ships, for everyone alike.
+
+WHAT COUNTS (FORMAT 3): everything that decides what happens in a match
   <exe>                                              BLEACH_Rebirth_of_Souls.exe's sha256, as its own first line
   Script/**  Motion/**  Fnames/**                    every file, recursively
   Demo/**                                            a file listed in Fnames/file_exist.htable, or one in the plan
                                                      (a cutscene's length is game time)
   dinput8.dll                                        the loader
   ReBalanceOfSouls/*.dll  ReBalanceOfSouls/*.txt     the plugins the loader loads, and the rule files they read
+                                                     (not PLUGIN_NEUTRAL's)
   bros_*.txt  pl005_stacks.txt   (beside the exe)    the switches and data files the loader and plugins read
                                                      (bros_zangetsu.txt: manual Reawakening; bros_tools.txt: BRoS
                                                      Studio; the roster markers; bros_pl015_rework.txt)
@@ -39,8 +55,9 @@ WHAT COUNTS (FORMAT 2): everything that decides what happens in a match
   fsv2csv dumps at the top of Script/ (Script/<name>.csv; the game's own .csv live in Script/ObjectConfig/), and
   ReBalanceOfSouls/studio.dll (BRoS Studio: a developer tool, inert unless bros_tools.txt arms it, which counts).
   Left out on purpose: bros_net.txt (each launcher's own network pacing), bros_diag.txt (the recorder),
-  patch_ranked.txt (this code), and the Effect, sound, model, UI and text trees (looks, not rules; a player's effect
-  choices write into Effect/).
+  bros_fulldiag.txt (the Advanced diagnostics recorder, FORMAT 3), PLUGIN_NEUTRAL (FORMAT 3), a player's own progress
+  (PLUGIN_STATE), patch_ranked.txt (this code), and the Effect, sound, model, UI and text trees (looks, not rules; a
+  player's effect choices write into Effect/).
 
 REGISTERED  A demo's game path is "Demo\\<path under Demo, backslashes>"; it is registered when the htable holds
   crc(path) -- crc = zlib.crc32(b, len(b) ^ 0xFFFFFFFF) ^ 0xFFFFFFFF over the UTF-8 bytes -- for the path with the
@@ -52,7 +69,8 @@ THE PLAN  The game-relative paths this launch installed under Demo/ (Dev launche
 
 THE CODE
   first line:  "<exe>\\0<sha256 of the exe>\\n"
-  each file:   "<path, lower case, />\\0<sha256 of the bytes>\\n", sorted by path
+  each file:   "<path, lower case, />\\0<sha256 of the bytes>\\n", sorted by path; a file whose sha256 is a hotfix of
+               ALIASES[path] gives the sha256 of the build it fixes instead
   a game mode: "<mode>\\0<its name>\\n" after the first line, for any mode but DEFAULT (a mode armed only at run
                time -- BROS_GAME_MODE, a plugin's switch -- changes no file, and its players must never meet DEFAULT
                players: before FORMAT 2 the launcher's seed carried the mode for exactly this reason)
@@ -64,11 +82,14 @@ THE CODE
   does not change the code the loader plays under: only a launcher start does.
 
 THE CACHE  launcher_content_pool.json beside the exe: {"format", "files": {rel: [size, mtime_ns, sha256]}, "exe":
-  [size, mtime_ns, sha256], "plan_demo": [rel, ...], "version", "mode", "built", "code", "digest"}. A file whose size
-  and modification time are unchanged is not read again. The installers (robocopy, copy2, the beta's decryption) give
-  a changed file a new time. "version" / "mode" / "built" (the build's time, seconds since 1970) let the loader tell
-  other builds of the same version apart for its online counts; "version" and "built" do not enter the code, "mode"
-  does unless it is DEFAULT (THE CODE). A call without a mode takes the cache's.
+  [size, mtime_ns, sha256], "plan_demo": [rel, ...], "alias": {rel: {hotfix sha256: counted sha256}}, "version",
+  "mode", "built", "code", "digest"}. A file whose size and modification time are unchanged is not read again ("files"
+  keeps each file's own sha256, never an alias). The installers (robocopy, copy2, the beta's decryption) give a
+  changed file a new time. "alias" is ALIASES as this launcher had it: online.dll applies it as written, so a new
+  alias needs no new online.dll. "version" / "mode" / "built" (the build's time, seconds since 1970) let the loader
+  tell other builds of the same version apart for its online counts; "version" and "built" do not enter the code,
+  "mode" does unless it is DEFAULT (THE CODE). A call without a mode takes the cache's. A cache of an older FORMAT
+  lends its files' sha256 (the same bytes have the same sha256), nothing else.
 
   python launcher/content_pool.py <game folder>            the code (the cache's plan), and how many files counted
   python launcher/content_pool.py <game folder> --list     every counted file with its sha256, then what was left out
@@ -82,7 +103,7 @@ import struct
 import sys
 import zlib
 
-FORMAT = 2
+FORMAT = 3
 CACHE_NAME = "launcher_content_pool.json"
 CODE_FILE = "patch_ranked.txt"
 EXE_NAME = "BLEACH_Rebirth_of_Souls.exe"
@@ -91,7 +112,7 @@ TREES = ("script", "motion", "demo", "fnames")
 REGISTRY_TREE = "demo"
 PLUGINS = "rebalanceofsouls"
 ROOT_EXACT = ("dinput8.dll", "pl005_stacks.txt")
-ROOT_NOT = ("bros_net.txt", "bros_diag.txt")
+ROOT_NOT = ("bros_net.txt", "bros_diag.txt", "bros_fulldiag.txt")
 _ROOT_RX = re.compile(r"bros_[^/]*\.txt\Z")
 _SKIP_EXACT = {"thumbs.db", "desktop.ini", ".gitkeep", ".gitignore", ".ds_store"}
 _SKIP_RX = (
@@ -109,6 +130,21 @@ _PLUGIN_SKIP = ("studio.dll",)
 # Adventure LEVEL 1 found LEVEL 2 locked again, and event clears and records vanished).
 # guides_clears.txt (replay.dll, the Guides missions cleared; 2026-11-26: quarantined at a launch the same way).
 PLUGIN_STATE = ("dcbossrush_records.txt", "dcbossrush_events.txt", "dcbossrush_autotest.txt", "guides_clears.txt")
+# FORMAT 3: plugins that change nothing a match computes (each read from its own source's header, hist cu057). Two
+# players with and without one of these, or with two versions of it, play the same match. Lower case, as rel is.
+PLUGIN_NEUTRAL = (
+    "online.dll",        # matchmaking: lobby filters, presence counts, the Room Match check, menu boxes; no battle code
+    "fulldiag.dll",      # the Advanced diagnostics recorder: hooks pass through, memory read through the kernel
+    "taskicon.dll",      # the window's icons and title (WM_SETICON / WM_SETTEXT); no exe byte written
+    "maintenance.dll",   # the update's maintenance: one message box and the process ends, or it declines
+    "titlebgm.dll",      # the title screen's and the main menu's music and idle attract; menus only
+    "bgmrandom.dll",     # Battle Music "Random": each player's own track from its own generator, never the game's
+)
+# FORMAT 3: a hotfix proven not to change a match counts as the build it fixes. {rel (lower case, '/'): {sha256 of the
+# hotfix: sha256 of the build it fixes}}. An entry only with the proof's hist entry named beside it; a fix that
+# changes anything a match computes is a new build, and must split the players.
+ALIASES = {
+}
 
 
 class PoolError(Exception):
@@ -137,8 +173,32 @@ def counts(rel):
     if parts[0] == PLUGINS and len(parts) == 2:
         if name in PLUGIN_STATE:
             return False                     # a player's progress, not a rule file
+        if name in PLUGIN_NEUTRAL:
+            return False                     # changes nothing a match computes (FORMAT 3)
         return (name.endswith(".dll") and name not in _PLUGIN_SKIP) or name.endswith(".txt")
     return False
+
+
+def _aliases():
+    """ALIASES as the cache and the code use it: {rel: {hotfix sha256: counted sha256}}, keys normalised, entries that
+    are not two sha256 left out."""
+    out = {}
+    for rel, m in ALIASES.items():
+        if not isinstance(m, dict):
+            continue
+        ok = {}
+        for a, b in m.items():
+            if (isinstance(a, str) and isinstance(b, str) and len(a) == len(b) == 64
+                    and all(c in "0123456789abcdef" for c in a + b)):
+                ok[a] = b
+        if ok:
+            out[norm_rel(rel)] = ok
+    return out
+
+
+def counted_sha(rel, sha, aliases=None):
+    """The sha256 a file gives the code: its own, or the build's it fixes when it is a hotfix in ALIASES (FORMAT 3)."""
+    return (aliases if aliases is not None else _aliases()).get(rel, {}).get(sha, sha)
 
 
 def norm_rel(rel):
@@ -211,7 +271,7 @@ def _load_cache(game):
     try:
         with open(os.path.join(game, CACHE_NAME), "r", encoding="utf-8") as f:
             d = json.load(f)
-        if isinstance(d, dict) and d.get("format") in (1, FORMAT) and isinstance(d.get("files"), dict):
+        if isinstance(d, dict) and d.get("format") in (1, 2, FORMAT) and isinstance(d.get("files"), dict):
             return d
     except Exception:
         pass
@@ -240,8 +300,10 @@ def _cached_sha(entry, st):
 
 
 def scan(game, use_cache=True, plan=None):
-    """-> dict: ents [(lower rel, sha256)] sorted, exe sha256, left_out [lower rel], plan_demo [lower rel], and the
-    cache dict to save. plan: game-relative paths this launch installed (None: the cache's)."""
+    """-> dict: ents [(lower rel, counted sha256)] sorted, exe sha256, left_out [lower rel], plan_demo [lower rel],
+    aliased {lower rel: own sha256} (the hotfixes counted as the build they fix), and the cache dict to save. plan:
+    game-relative paths this launch installed (None: the cache's)."""
+    aliases = _aliases()
     cache = _load_cache(game) if use_cache else {}
     cfiles = cache.get("files", {}) if cache else {}
     if plan is None:
@@ -264,7 +326,7 @@ def scan(game, use_cache=True, plan=None):
     exe_entry = [st.st_size, st.st_mtime_ns, exe_sha]
     found = _walk(game)
     reg = None
-    new, ents, left_out = {}, [], []
+    new, ents, left_out, aliased = {}, [], [], {}
     for rel in sorted(found):
         p, disk_rel = found[rel]
         if rel.split("/")[0] == REGISTRY_TREE and rel not in plan_set:
@@ -284,9 +346,12 @@ def scan(game, use_cache=True, plan=None):
             except OSError as e:
                 raise PoolError("%s cannot be read (%s)" % (rel, e))
         new[rel] = [st.st_size, st.st_mtime_ns, d]
-        ents.append((rel, d))
-    return {"ents": ents, "exe": exe_sha, "left_out": left_out, "plan_demo": plan_demo,
-            "cache": {"format": FORMAT, "files": new, "exe": exe_entry, "plan_demo": plan_demo}}
+        c = counted_sha(rel, d, aliases)
+        if c != d:
+            aliased[rel] = d
+        ents.append((rel, c))
+    return {"ents": ents, "exe": exe_sha, "left_out": left_out, "plan_demo": plan_demo, "aliased": aliased,
+            "cache": {"format": FORMAT, "files": new, "exe": exe_entry, "plan_demo": plan_demo, "alias": aliases}}
 
 
 def digest(ents, exe_sha, mode=None):
@@ -358,7 +423,10 @@ def main(argv):
     if "--list" in argv:
         print("%s  <exe> %s" % (s["exe"], EXE_NAME))
         for rel, h in s["ents"]:
-            print("%s  %s" % (h, rel))
+            if rel in s["aliased"]:
+                print("%s  %s   (hotfix %s: counted as the build it fixes)" % (h, rel, s["aliased"][rel][:16]))
+            else:
+                print("%s  %s" % (h, rel))
         for rel in s["left_out"]:
             print("%-64s  %s   (left out: unregistered, not installed by this build)" % ("-", rel))
     mode = cache.get("mode") if cache.get("format") == FORMAT else None

@@ -49,8 +49,33 @@ and just switch you to pl000 selected online when you switch to vanilla."
     left as it is.
     vanilla_online(game_path)                    -> (ok, text, results)   every save; changes only those
 CLI:  python launcher\\save_unlock.py online|online-reset [--game <game folder>]   (online: read only)
+
+THE SHARED ONLINE IDENTITY (2026-12-01, ROOMMATCH, hist cu057)
+Berg: "The unlock dangai ichigo button was never meant to carry another player's online identity, it was only ever
+supposed to unlock dangai ichigo". From 2026-06-29 to 2026-11-02 the button copied ressources\\savedata.bin (one
+file, md5 aa03f1a8, never changed) over every save: every player who pressed it logs in to the game's own server as
+the one account that save names. A player reported: "my friend keeps having to reset his save file for online to
+connect properly ... only will fix upon deleting his save".
+  * savedata.bin: gssuserinfo (SaveGssUserInfo) holds m_stUserInfo, 4 x SaveGssInfo { char m_cAuthKey[71];
+    int8_t m_cKpiFlg; int64_t m_iUserID; }: the key and the account number the game logs in with. The game reads them
+    at the save's load (0x1401BF0FB) into its login state (exe 0x141CEE680); a slot no account fills is key "" (71
+    zero bytes), kpi 0, user id -1 -- what the game itself puts there before any save is read (0x140615300) and what
+    the 3 unused slots of every save hold.
+  * The shared account is known by two sha256 (SHARED_UID_SHA256 / SHARED_KEY_SHA256 below), never by its values:
+    sha256(b"BROS-SHARED-ID\\0uid\\0" + the user id's 8 bytes, little endian) and sha256(b"BROS-SHARED-ID\\0key\\0" + the
+    key's characters up to the first NUL). online.dll (presence.c, pr_watch) knows them too, and says in the log
+    whether the game logs in with that account.
+  * Before every start (both launchers: launch_patched, and the vanilla start), every slot whose user id or key is the
+    shared one becomes an empty slot -- the same way as the unlock: a backup first, the file written whole, read back,
+    parsed again, and only those slots' bytes changed, or the original is put back. The save is then, for the server,
+    a save that never logged in: the game makes it an account of its own at its next online start, as it does for a
+    new save (what deleting the save did, minus the loss of the save). Nothing else of the save is touched; a slot that
+    holds another account is left as it is. The Unlock button itself sets its one flag and nothing else (above).
+    repair_identity(game_path)                   -> (ok, text, results)   every save; changes only those slots
+CLI:  python launcher\\save_unlock.py identity|identity-reset [--game <game folder>]   (identity: read only)
 """
 import datetime
+import hashlib
 import json
 import os
 import shutil
@@ -606,6 +631,179 @@ def vanilla_online(game_path, appdata=None, backup_dir=None, log=print, write=Tr
         return False, "The online character was not checked: %s: %s" % (type(e).__name__, e), []
 
 
+# ------------------------------------------------------------------------------------ the online identity
+IDENTITY_VARIABLE = "gssuserinfo"                               # the root field: SaveGssUserInfo
+IDENTITY_SLOTS = "m_stUserInfo"                                 # SaveGssInfo[4]
+IDENTITY_FIELDS = (("m_cAuthKey", "char"), ("m_cKpiFlg", "int8_t"), ("m_iUserID", "int64_t"))
+NO_USER_ID = -1                                                 # the game's own empty slot (0x140615300)
+# The account ressources\savedata.bin carries (module docstring, THE SHARED ONLINE IDENTITY): fingerprints only.
+SHARED_UID_SHA256 = "6a7288daf80d7ddfb385e2a129d734c96251cdc1c35da66a76c77984c418b734"
+SHARED_KEY_SHA256 = "a43953a07ed53559e0783788ac40288bcdaa72e48b5a2309cf15c1c224cc48f4"
+
+
+def _id_fp(tag, data):
+    return hashlib.sha256(b"BROS-SHARED-ID\0" + tag + b"\0" + data).hexdigest()
+
+
+def identity_slots(data, decl):
+    """The save's online identity, slot by slot: [{"key": [value offset of each char], "kpi": offset, "uid": offset}].
+    Refused (SaveError): a declaration or a save of another shape."""
+    root = parse_save(data, decl)
+    itype, icount = decl.field(IDENTITY_VARIABLE)
+    if itype not in decl.struct_by_name or icount != 1:
+        raise SaveError("define.bin's %s is not one struct" % IDENTITY_VARIABLE)
+    itag, iflds = decl.struct_by_name[itype]
+    if len(iflds) != 1 or iflds[0][0] != IDENTITY_SLOTS or iflds[0][1] not in decl.struct_by_name:
+        raise SaveError("define.bin's %s is not one array of slots" % itag)
+    nslots = iflds[0][2]
+    if nslots != 4:                                  # the game's own count (its save loops 0x1401BF0FB, 0x140615380)
+        raise SaveError("define.bin's %s has %d slots, the game 4" % (itag, nslots))
+    stag, sflds = decl.struct_by_name[iflds[0][1]]
+    if [(n, t) for n, t, _c in sflds] != list(IDENTITY_FIELDS) or [c for _n, _t, c in sflds][1:] != [1, 1]:
+        raise SaveError("define.bin's %s is not {%s}" % (stag, ", ".join("%s %s" % (t, n) for n, t in IDENTITY_FIELDS)))
+    keylen = sflds[0][2]
+    found = [e for e in root if e[1] == ghash(IDENTITY_VARIABLE)]
+    if len(found) != 1:
+        raise SaveError("the save holds %d %s" % (len(found), IDENTITY_VARIABLE))
+    th, _nh, idx, _off, kids = found[0]
+    if th != ghash(itag) or idx != 0 or not isinstance(kids, list) or len(kids) != nslots:
+        raise SaveError("the save's %s is not a %s of %d slots" % (IDENTITY_VARIABLE, itag, nslots))
+    out = []
+    for i, k in enumerate(kids):
+        if k[0] != ghash(stag) or k[1] != ghash(IDENTITY_SLOTS) or k[2] != i or not isinstance(k[4], list):
+            raise SaveError("the save's %s slot %d is not a %s" % (IDENTITY_VARIABLE, i, stag))
+        f = k[4]
+        if len(f) != keylen + 2:
+            raise SaveError("the save's %s slot %d has %d members" % (IDENTITY_VARIABLE, i, len(f)))
+        slot = {"key": [], "kpi": None, "uid": None}
+        for j, e in enumerate(f):
+            if j < keylen:
+                want, size = ("m_cAuthKey", "char", j), 1
+            elif j == keylen:
+                want, size = ("m_cKpiFlg", "int8_t", 0), 1
+            else:
+                want, size = ("m_iUserID", "int64_t", 0), 8
+            if (e[0], e[1], e[2]) != (ghash(want[1]), ghash(want[0]), want[2]) or not isinstance(e[4], tuple) \
+                    or e[4][1] != size:
+                raise SaveError("the save's %s slot %d member %d is not %s %s[%d]" % (
+                    IDENTITY_VARIABLE, i, j, want[1], want[0], want[2]))
+            if j < keylen:
+                slot["key"].append(e[4][0])
+            elif j == keylen:
+                slot["kpi"] = e[4][0]
+            else:
+                slot["uid"] = e[4][0]
+        out.append(slot)
+    return out
+
+
+def _slot_values(data, slot):
+    """(key bytes up to the first NUL, kpi, the user id's 8 bytes) of one slot."""
+    key = bytes(data[o] for o in slot["key"])
+    nul = key.find(b"\0")
+    return (key if nul < 0 else key[:nul]), data[slot["kpi"]], data[slot["uid"]:slot["uid"] + 8]
+
+
+def slot_shared(data, slot):
+    """True when the slot holds the shared account (its user id or its key)."""
+    key, _kpi, uid = _slot_values(data, slot)
+    return _id_fp(b"uid", uid) == SHARED_UID_SHA256 or (bool(key) and _id_fp(b"key", key) == SHARED_KEY_SHA256)
+
+
+def slot_empty(data, slot):
+    key, kpi, uid = _slot_values(data, slot)
+    return (all(data[o] == 0 for o in slot["key"]) and kpi == 0 and struct.unpack("<q", uid)[0] == NO_USER_ID)
+
+
+def _one_identity(folder, path, decl, write, bdir, log):
+    """One save: (status, line). status: own | cleared | would-clear | refused | failed."""
+    try:
+        before = _read(path)
+        slots = identity_slots(before, decl)
+    except (OSError, SaveError) as e:
+        return "refused", "save %s: not changed -- %s" % (masked(folder), e)
+    shared = [i for i, sl in enumerate(slots) if slot_shared(before, sl)]
+    if not shared:
+        return "own", "save %s: no shared online identity; not changed" % masked(folder)
+    b = bytearray(before)
+    allowed = set()
+    for i in shared:
+        sl = slots[i]
+        for o in sl["key"]:
+            b[o] = 0
+        b[sl["kpi"]] = 0
+        struct.pack_into("<q", b, sl["uid"], NO_USER_ID)
+        allowed.update(sl["key"])
+        allowed.add(sl["kpi"])
+        allowed.update(range(sl["uid"], sl["uid"] + 8))
+    after = bytes(b)
+    what = "slot%s %s" % ("s" if len(shared) > 1 else "", ", ".join(str(i) for i in shared))
+    if not write:
+        return "would-clear", ("save %s: the shared online identity (the old Unlock Dangai Ichigo's copy) in %s; a start "
+                               "would reset it" % (masked(folder), what))
+    try:
+        bd = os.path.join(bdir, folder)
+        os.makedirs(bd, exist_ok=True)
+        bp = os.path.join(bd, SAVE_NAME)
+        _write_whole(bp, before)
+        if _read(bp) != before:
+            return "failed", "save %s: not changed -- its backup did not read back" % masked(folder)
+        if _read(path) != before:
+            return "refused", "save %s: not changed -- it changed while being read (is the game running?)" % masked(folder)
+        _write_whole(path, after)
+    except OSError as e:
+        return "failed", "save %s: not changed -- %s" % (masked(folder), e)
+    # the proof: the bytes on disk are the planned ones, they parse, the slots are empty and none is shared, and no
+    # byte outside those slots' values moved
+    try:
+        got = _read(path)
+        slots2 = identity_slots(got, decl)
+        only_those = len(got) == len(before) and all(got[i] == before[i] for i in range(len(before)) if i not in allowed)
+        ok = (got == after and only_those and all(slot_empty(got, slots2[i]) for i in shared)
+              and not any(slot_shared(got, sl) for sl in slots2))
+    except (OSError, SaveError) as e:
+        ok, why = False, str(e)
+    else:
+        why = "the bytes read back are not the planned ones"
+    if ok:
+        return "cleared", ("save %s: the shared online identity (the old Unlock Dangai Ichigo's copy of another "
+                           "player's save) reset in %s; the game makes the save an account of its own at its next "
+                           "online start (read back and checked)" % (masked(folder), what))
+    try:
+        _write_whole(path, before)
+        back = _read(path) == before
+    except OSError:
+        back = False
+    log("[save_unlock] the check after writing failed: %s" % why)
+    return "failed", ("save %s: the check after writing failed (%s); %s" % (
+        masked(folder), why, "the original was put back" if back else
+        "PUT THE BACKUP BACK BY HAND: %s" % os.path.join(bdir, folder, SAVE_NAME)))
+
+
+def repair_identity(game_path, appdata=None, backup_dir=None, log=print, write=True):
+    """Before a start (module docstring, THE SHARED ONLINE IDENTITY): every save slot that holds the shared account is
+    emptied. (ok, text, results). Never raises; a save it cannot read is left as it is."""
+    try:
+        if exe_locked(game_path):
+            return False, "The game is running: no save was changed.", []
+        try:
+            decl = Declaration(_read(os.path.join(game_path, "Script", "define.bin")))
+        except (OSError, SaveError) as e:
+            return False, "Script\\define.bin: %s. No save was changed." % e, []
+        saves = save_files(appdata)
+        if not saves:
+            return True, "No save yet.", []
+        stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%d-%H%M%SZ")
+        bdir = backup_dir or os.path.join(backup_root(), stamp + "_identity")
+        results = [_one_identity(f, p, decl, write, bdir, log) for f, p in saves]
+        lines = [line for _s, line in results]
+        if any(s == "cleared" for s, _l in results):
+            lines.append("A backup of each changed save: %s" % bdir)
+        return all(s in ("own", "cleared", "would-clear") for s, _l in results), "\n".join(lines), results
+    except Exception as e:                       # an extra of the start: it never stops one
+        return False, "The online identity was not checked: %s: %s" % (type(e).__name__, e), []
+
+
 def _game_from_config(base_dir):
     try:
         with open(os.path.join(base_dir, "Json", "config.json"), encoding="utf-8") as f:
@@ -619,12 +817,14 @@ if __name__ == "__main__":
     import argparse
     base = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     ap = argparse.ArgumentParser()
-    ap.add_argument("what", choices=["status", "unlock", "online", "online-reset"])
+    ap.add_argument("what", choices=["status", "unlock", "online", "online-reset", "identity", "identity-reset"])
     ap.add_argument("--game", default="")
     ap.add_argument("--chara", default="pl002")
     a = ap.parse_args()
     game = a.game or _game_from_config(base)
-    if a.what.startswith("online"):
+    if a.what.startswith("identity"):
+        ok_, text, _r = repair_identity(game, write=(a.what == "identity-reset"))
+    elif a.what.startswith("online"):
         ok_, text, _r = vanilla_online(game, write=(a.what == "online-reset"))
     else:
         ok_, text, _r = (unlock if a.what == "unlock" else status)(base, game, a.chara)

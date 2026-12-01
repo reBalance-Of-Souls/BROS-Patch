@@ -95,3 +95,8 @@ Json/beta/
 /GameVersions/ReBalance of Souls V2.0/Overlay/00HIGH/ui/swap/store_item_tex.cat
 /GameVersions/ReBalance of Souls V2.0/Overlay/00HIGH/ui/ui_Action_mdl.cat
 /GameVersions/ReBalance of Souls V2.0/Overlay/00HIGH/ui/ui_Title_mdl.cat
+
+# Files taken OUT of the repository on purpose, parked here until they are deleted by hand (a tool never deletes
+# on this PC). Never committed: 2026-12-01, ressources/savedata.bin -- one player's save with his online account,
+# which the old "Unlock Dangai Ichigo" copied into every save (launcher/save_unlock.py, THE SHARED ONLINE IDENTITY).
+/_to_delete/

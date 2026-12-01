@@ -1592,6 +1592,16 @@ try:
                 else ("maintenance", target_path, "at the end of the maintenance")))
             _mh.append("installed")
             return True
+        # The online identity the old "Unlock Dangai Ichigo" copied into every save that pressed it (2026-06-29 to
+        # 11-02, ressources\savedata.bin): one account for all of them, whose logins push each other out ("my
+        # friend keeps having to reset his save file for online to connect properly"). Every slot that holds it is
+        # emptied before every start, a backup first; nothing else of the save is touched (launcher/save_unlock.py,
+        # repair_identity; Berg 2026-12-01). Never stops the start. Read through globals(): see launch_report below.
+        _su = globals().get("_save_unlock")
+        if _su is not None and hasattr(_su, "repair_identity"):
+            _ok, _text, _res = _su.repair_identity(target_path)
+            if not _ok or any(_s != "own" for _s, _l in _res):
+                print("[save] " + _text.replace("\n", "\n[save] "))
         if boot_mode:
             os.environ["BROS_BOOT_MODE"] = boot_mode
         else:
@@ -2034,6 +2044,12 @@ try:
                 if _save_unlock:
                     _ok, _text, _res = _save_unlock.vanilla_online(game_path)
                     if not _ok or any(_s != "kept" for _s, _l in _res):
+                        print("[vanilla] " + _text.replace("\n", "\n[vanilla] "))
+                # The shared online identity of the old "Unlock Dangai Ichigo" (launch_patched says why): the Steam
+                # game logs in with it too, so a vanilla start empties it the same way. Never stops the start.
+                if _save_unlock and hasattr(_save_unlock, "repair_identity"):
+                    _ok, _text, _res = _save_unlock.repair_identity(game_path)
+                    if not _ok or any(_s != "own" for _s, _l in _res):
                         print("[vanilla] " + _text.replace("\n", "\n[vanilla] "))
 
 
