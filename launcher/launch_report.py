@@ -43,7 +43,7 @@ import sys
 import time
 import traceback
 
-VERSION = "launch-report 1 (2026-11-17)"
+VERSION = "launch-report 2 (2026-12-01)"
 EXE_NAME = "BLEACH_Rebirth_of_Souls.exe"
 LOADER_LOG = "patch_ranked.log"
 PLUGIN_DIR = "ReBalanceOfSouls"
@@ -553,6 +553,7 @@ def _run(argv, timeout=20, need_ok=False):
 EXIT_CODES = {
     0x00000000: "0: it closed by itself and reported no error",
     0x00000001: "1: it ended reporting a general error",
+    0x00000035: "53: Steam's DRM in the game's exe found no signed-in Steam user and handed the start to Steam",
     0xFFFFFFFF: "-1: it was ended by another program (Task Manager, a launcher, a tool) or ended itself with -1",
     0xC0000005: "an access violation: the game crashed",
     0xC0000017: "not enough memory",
@@ -1020,6 +1021,15 @@ def hints(facts):
         out.append("A game process from an earlier start was still running (%s). A second copy closes at once, and "
                    "files it holds cannot be replaced: end it in Task Manager (or restart the PC), then start again."
                    % facts["preexisting"])
+    if code == 0x35:
+        out.append("Exit code 53 is Steam's own DRM in the game's exe (its .bind section; it runs before the game and "
+                   "beside the patch's loader): it could not reach a signed-in Steam user (Steam %s), so it asked "
+                   "Steam to start the game itself (steam://run/1689620) and closed this copy. The fix is on the PC: "
+                   "sign in to Steam (online, with the account that owns the game), then press Launch again. The "
+                   "patch's last log lines only show where its loader was (it loads the plugins on its own thread) "
+                   "when the DRM closed the game." % {
+                       True: "showed a signed-in user", False: "showed no signed-in user",
+                       None: "could not be read"}[facts.get("steam_signed_in")])
     if code == 0 and not facts.get("window_seen") and not facts.get("preexisting"):
         out.append("It ended by itself with code 0 before showing a window: an exe does that when it hands over to "
                    "Steam, or when it finds a copy of itself already running.")
@@ -1231,6 +1241,9 @@ def watch(ctx_path, handle=None):
     if before:
         facts["preexisting"] = "; ".join(before.values())
     facts["window_seen"] = bool(win_first)
+    if win:
+        user = _reg("HKEY_CURRENT_USER", r"Software\Valve\Steam\ActiveProcess", "ActiveUser")
+        facts["steam_signed_in"] = None if user is None else bool(user)
     bad = kind == "FAILED"
 
     if bad:
