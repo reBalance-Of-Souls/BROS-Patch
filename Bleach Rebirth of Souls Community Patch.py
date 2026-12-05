@@ -2338,6 +2338,20 @@ try:
                             (lambda _r: _vanilla_revert._stock_sources(BASE_DIR, game_path, _r)
                              + _leftovers.stock_copy(game_path, _r))
                             if _vanilla_revert else None, print)
+                        # Another build's UI file over the game's own (a Dev launch's Byakuya gauge mdl.cat: crash at
+                        # battle load with Byakuya, 2026-12-05): put back from a copy proven by Steam's SHA-1
+                        # (leftovers.py, STEAM'S UI PUT BACK). The chain's 00HIGH / 01MIDDLE are this version's too.
+                        if _vanilla_revert:
+                            _ship_ui = set(_ship)
+                            for _v in version_chain(gameVersion):
+                                for _sub in ("00HIGH", "01MIDDLE"):
+                                    _d = os.path.join(_gv, _v, _sub)
+                                    for _dp, _ds, _fs in os.walk(_d):
+                                        _ship_ui |= {(_sub + "/" + os.path.relpath(os.path.join(_dp, _f), _d))
+                                                     .replace("\\", "/").lower() for _f in _fs}
+                            _leftovers.fix_stock_ui(
+                                game_path, _vanilla_revert.steam_list(BASE_DIR, game_path).files, _ship_ui,
+                                lambda _r: _vanilla_revert._stock_sources(BASE_DIR, game_path, _r), print)
                         # A cutscene that neither Steam nor any version ships (an older build's): to the quarantine
                         # too (leftovers.py, UNKNOWN CUTSCENES; 2026-11-27).
                         _leftovers.fix_unknown_demos(

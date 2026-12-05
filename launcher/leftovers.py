@@ -77,6 +77,15 @@ STEAM'S CUTSCENES KEPT (keep_stock_demos, over_steam_demos, stock_copy; 2026-11-
       Steam's SHA-1, else listed for Steam's verify.
   Sizes only for the check (a same-size change is not seen). Nothing is kept or listed without a real Steam list.
 
+STEAM'S UI PUT BACK (fix_stock_ui; 2026-12-05)
+  A Dev launch writes Byakuya's gauge UI (00HIGH|01MIDDLE/ui/ui_ActionUniquePl022_{0,1}_mdl.cat, 1.48 MB) over the
+  game's own. The public build does not ship those paths, so they stayed while the scene files they go with were
+  stock: the game crashed at battle load whenever Byakuya was in the match (exe+0x8D4650, a scene node whose model
+  is not in its mdl.cat; the user's own PC, 2026-12-05, twice). So a Steam ui/ path the version being launched does
+  not write, whose size is not Steam's, is put back from a copy proven by Steam's SHA-1 (vanilla_revert's sources:
+  GameVersions/Bleach Rebirth of Souls holds the 12 pl022 UI files); the other build's file goes to the quarantine.
+  Sizes only for the check. Nothing is touched without a real Steam list.
+
 USE
   mark_start() when a launch begins (before anything is installed); clean(game, keep_plugin_txt, keep_root,
   other_root_markers, log), fix_demo(game, others, steam, sources, log) and fix_unknown_demos(game, versions_dir, steam,
@@ -610,6 +619,48 @@ def stock_copy(game, rel):
     """[the kept copy of Steam's rel] when there is one (a source for fix_demo, which proves it by SHA-1)."""
     p = os.path.join(game, STOCK, *rel.replace("\\", "/").split("/"))
     return [p] if os.path.isfile(p) else []
+
+
+UI_TOPS = ("ui/", "00high/ui/", "01middle/ui/", "02low/ui/")
+
+
+def fix_stock_ui(game, steam_files, shipped, sources, log=print):
+    """Another build's UI file over the game's own (module docstring, STEAM'S UI PUT BACK). For each Steam path under
+    UI_TOPS that shipped (lower game-relative paths the version being launched writes) does not hold, whose file is not
+    Steam's size and was not written by this launch: moved to the quarantine and replaced by the first of sources(rel)
+    whose SHA-1 is Steam's. Returns the paths left as they are (no proven copy). Never raises."""
+    left = []
+    try:
+        if not _real_list(steam_files):
+            return left
+        stamp = time.strftime("%Y%m%d-%H%M%S")
+        for k, (path, size, sha) in steam_files.items():
+            if not k.startswith(UI_TOPS) or k in shipped:
+                continue
+            dst = os.path.join(game, *path.split("/"))
+            try:
+                if not os.path.isfile(dst) or os.path.getsize(dst) == size or _fresh(dst):
+                    continue
+                src = next((s for s in sources(path) if sha and os.path.abspath(s) != os.path.abspath(dst)
+                            and os.path.getsize(s) == size and _hash(s, "sha1") == sha), None)
+                if src is None:
+                    left.append(path)
+                    continue
+                q = os.path.join(game, *QUARANTINE, stamp, *path.split("/"))
+                os.makedirs(os.path.dirname(q), exist_ok=True)
+                shutil.copy2(dst, q)
+                shutil.copy2(src, dst + ".lo_tmp")
+                os.replace(dst + ".lo_tmp", dst)
+                log("[leftovers] %s: another build's UI file replaced by the game's own (SHA-1 as Steam's; the other "
+                    "kept in %s)" % (path, "/".join(QUARANTINE + (stamp,))))
+            except OSError as e:
+                log("[leftovers] %s: the game's own UI file could not be put back (%s)" % (path, e))
+        if left:
+            log("[leftovers] %d UI file(s) of another build where the game's own should be, and no proven copy: %s "
+                "-- Steam's verify puts them back" % (len(left), ", ".join(left[:3])))
+    except Exception as e:
+        log("[leftovers] UI files not checked: %s" % e)
+    return left
 
 
 def main(argv):
