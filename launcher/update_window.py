@@ -25,7 +25,8 @@ exceptions
       git fetch origin --stdin, in batches            NEW 2026-11-28: whatever the release did not have (THE FILES,
                                                       IN BATCHES below)
       git lfs fetch origin <origin/main>              NEW: only when that commit needs LFS objects this clone lacks
-      git reset --hard origin/main
+      git reset --hard origin/main                    NEW 2026-12-13: a corrupt .git/index is moved aside first
+                                                      and the reset writes a new one (THE INDEX below)
       git clean -fd -e Json                           NEW 2026-11-28 (evening): a path git could not remove is let go
                                                       when it lies in a GameVersions folder this commit does not have
                                                       (an old version's leftovers, never installed) -- logged and
@@ -306,7 +307,7 @@ POLL_MS = 100
 SHOW_DELAY = 1.0            # seconds: a check slower than this opens the window ("Checking for updates")
 QUIET_DELAY = 3.0           # seconds: with nothing new, the remaining steps open it only when they take this long
 DONE_HOLD_MS = 700          # "The update is complete" stays this long before the launcher goes on
-WINDOW_VERSION = "2026-11-29"
+WINDOW_VERSION = "2026-12-13"
 
 
 # ------------------------------------------------------------------------------------------------ the record
@@ -1218,6 +1219,81 @@ def _short(sha):
     return (sha or "")[:7] or "?"
 
 
+# ------------------------------------------------------------------------------------------------------------ THE INDEX
+# A player's report, 2026-12-12 20:33 (Berg, 2026-12-13 14:18: "I need this fixed"): 'FAILED at "Put the files in
+# place" -- Bad signature 0x00000000 / error: bad signature 0x00000000 / fatal: index file corrupt', from "git reset
+# --hard origin/main", on a checkout that was up to date -- and the reset runs at every start, so the launcher never
+# started again ("The launcher does not start on an old checkout"). .git/index is git's cache of the checkout: which
+# blob each file holds, with its size and time. A PC that stops while git writes it (a crash, a power cut, a forced
+# shutdown during an update) can leave the file at its length but full of zeros: Windows keeps the size before the
+# bytes. It holds nothing the commit does not, and "reset --hard" writes a new one from origin/main. So:
+#   * before the reset, an index whose first bytes are not git's "DIRC" (or shorter than its 12-byte header) is moved
+#     aside;
+#   * a reset that still fails is asked why: "git ls-files" reads the whole index and nothing else, so when it fails
+#     too, and says "index" (bad index version, unknown index entry format, ...), the index is moved aside and the reset
+#     runs once more. Any other failure (a file Windows will not let go, another git at work: index.lock) is left as it
+#     was, for the hints below.
+# Moved aside, not deleted: .git/index.corrupt-<UTC time>, beside it (an older such copy goes, so they cannot pile
+# up). Without an index the reset writes every file of the commit again: slower once (a few minutes on a slow disk),
+# the same files in the end.
+def _index_file(base):
+    """The checkout's index (git rev-parse --git-path index: git reads no index for that), or None."""
+    r = _git(base, ["rev-parse", "--git-path", "index"])
+    p = r.stdout.strip() if r.returncode == 0 else ""
+    if not p:
+        return None
+    return os.path.normpath(p if os.path.isabs(p) else os.path.join(base, p))
+
+
+def _index_header_bad(path):
+    """Why the index at path cannot be git's (a reason), or None: absent, unreadable or a git header."""
+    try:
+        with open(path, "rb") as f:
+            head = f.read(12)
+    except OSError:
+        return None
+    if len(head) < 12:
+        return "%d bytes, shorter than an index header" % len(head)
+    if head[:4] != b"DIRC":
+        return "bad signature 0x%s" % head[:4].hex()
+    return None
+
+
+def _set_index_aside(path, why):
+    """Moves a corrupt index aside (.git/index.corrupt-<UTC>, the newest one only); True when it is gone."""
+    for old in os.listdir(os.path.dirname(path)):
+        if old.startswith("index.corrupt-"):
+            try:
+                os.remove(os.path.join(os.path.dirname(path), old))     # git's own cache, a copy of nothing
+            except OSError:
+                pass
+    aside = path + ".corrupt-" + time.strftime("%Y%m%d-%H%M%S", time.gmtime())
+    try:
+        os.replace(path, aside)
+    except OSError as e:
+        _log("[update] the checkout's index (.git/index) is corrupt (%s) and could not be moved aside: %s" % (why, e))
+        return False
+    _log("[update] the checkout's index (.git/index) was corrupt (%s) -- moved aside to %s; the reset writes a new one "
+         "from the commit (a PC that stopped while git wrote it leaves such a file)" % (why, os.path.basename(aside)))
+    return True
+
+
+def _reset_hard(base, ref="origin/main"):
+    """git reset --hard <ref>, which a corrupt index cannot stop (THE INDEX above). The CompletedProcess."""
+    path = _index_file(base)
+    why = _index_header_bad(path) if path else None
+    if why:
+        _set_index_aside(path, why)
+    r = _git(base, ["reset", "--hard", ref])
+    if r.returncode and path and os.path.isfile(path):
+        # reads every entry of the index, prints at most one line
+        probe = _git(base, ["ls-files", "--stage", "--", ".gitattributes"])
+        said = [ln.strip() for ln in (probe.stderr or "").splitlines() if "index" in ln.lower()]
+        if probe.returncode and said and _set_index_aside(path, said[0]):
+            r = _git(base, ["reset", "--hard", ref])
+    return r
+
+
 def _steps_player(base, plan, prog, show):
     """Without a DevToken: today's fetch / reset --hard / clean / pull, every failure raised -- the fetch now the
     history only, and the files in batches after it (THE FILES, IN BATCHES)."""
@@ -1244,7 +1320,7 @@ def _steps_player(base, plan, prog, show):
         show()
     prog.step("place", "run")
     prog.set(phase="Putting the files in place", detail="", done=0, total=0, cancellable=False, unit="")
-    _check(_git(base, ["reset", "--hard", "origin/main"]))
+    _check(_reset_hard(base, "origin/main"))
     left = _clean(base)
     if _upstream(base) is None:
         # a checkout whose origin was put back has lost its branch's link to it too, and "git pull" needs one
@@ -1617,6 +1693,11 @@ HINTS = [
     (r"filename too long|path too long",
      "A path is too long for Windows. Move the patch folder somewhere shorter, such as C:\\Games, and start the "
      "launcher from there."),
+    (r"index file corrupt|bad signature 0x|bad index (file|version)|index file smaller than expected|"
+     r"unknown index entry format",
+     "The patch folder's git index (the hidden file .git\\index inside the BROS-Patch folder) is damaged, usually "
+     "after the PC stopped during an update, and the launcher could not replace it. Close the launcher, delete that "
+     "one file (git makes a new one), then start the launcher again."),
     (r"index\.lock|\.lock': file exists|another git process",
      "Another program is using the patch folder: close every other launcher window and the installer, then press Try "
      "again."),
