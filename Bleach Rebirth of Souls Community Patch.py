@@ -254,6 +254,14 @@ try:
     except Exception:
         _leftovers = None
 
+    # The new launcher's parked copies of our loader (launcher/parked.py, switching fix 3, Berg 2026-12-16 01:41 CET:
+    # "Dev/BROS launcher tidies up"): the new launcher moves our dinput8.dll to <library>\ReBalance-parked\<stamp>\
+    # before each of its launches and never deletes it; they go here, before ours goes back in. Optional the same way.
+    try:
+        from launcher import parked as _parked
+    except Exception:
+        _parked = None
+
     # A player's own sound files -- a music mod -- kept and merged with the version's (launcher/sound_merge.py,
     # 2026-11-28; Berg: "not overwrite their already installed music mod, but incorporate it dynamically into our
     # changes"): install_overlay installs the merged banks and his songs instead of the version's files. Optional the
@@ -2180,6 +2188,8 @@ try:
                     return
             VANILLA_VERSION = "Bleach Rebirth of Souls"
             if gameVersion != VANILLA_VERSION and _vplus is None:
+                if _parked:                    # switching fix 3: never stops a launch (tidy_quietly)
+                    _parked.tidy_quietly(game_path, print)
                 setup_matchmaking(game_path, gameVersion)
                 # The New netcode switch, once the loader is in: it rewrites the
                 # bros_net.txt the Overlay may just have put down. If it cannot,
