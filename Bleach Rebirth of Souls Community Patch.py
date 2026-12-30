@@ -200,6 +200,15 @@ try:
     except Exception:
         _fulldiag = None
 
+    # "Save reports" (launcher/save_reports.py, session tg 2026-12-29; Berg: "a button that saves all reports and logs
+    # and organizes them in a zip file saved to desktop (path can be changed by the user) so that getting reports sent
+    # to me is faster and easier"). Nothing is sent by itself. Optional the same way: without the module no button is
+    # shown.
+    try:
+        from launcher import save_reports as _save_reports
+    except Exception:
+        _save_reports = None
+
     # The content pool (launcher/content_pool.py, 2026-10-24): the online code of the Community Patch's plain game,
     # made from what is installed -- the same file the public launcher's invite-only beta uses. Optional the same
     # way: without it that version keeps this commit's own pool, which never meets the beta.
@@ -2921,10 +2930,24 @@ try:
         refreshFulldiagStatus()
         diagnosticsPage.tkraise()
 
-    diagnosticsPageButton = mkbutton(diagInner, "Diagnostics", diagnosticsMenu, icon="📡",
+    # "Save reports" beside it (2026-12-29): one row for the two, so the page is no taller than it was.
+    diagRow = Frame(diagInner, bg=PANEL)
+    diagnosticsPageButton = mkbutton(diagRow, "Diagnostics", diagnosticsMenu, icon="📡",
                                       tooltip="Tournament diagnostics and Advanced diagnostics: their switches, what "
                                               "they have recorded on this PC, and sending it to the patch developers.")
-    diagnosticsPageButton.pack(fill=X)
+    if _save_reports is not None:
+        def openSaveReports():
+            try:
+                _save_reports.open_window(window, BASE_DIR, game_path, theme=_diagTheme)
+            except Exception as e:
+                messagebox.showerror("Save reports", "The Save reports window could not open:\n\n%s" % e)
+        saveReportsButton = mkbutton(diagRow, "Save reports", openSaveReports, icon="💾",
+                                     tooltip="Something went wrong in the game? This puts your game logs, crash reports "
+                                             "and launcher logs into one zip on your Desktop (or another folder), "
+                                             "ready to send to the patch developers. Nothing is sent by itself.")
+        saveReportsButton.pack(side=LEFT, fill=X, expand=YES, padx=(0, 4))
+    diagnosticsPageButton.pack(side=LEFT, fill=X, expand=YES)
+    diagRow.pack(fill=X)
     diagOuter.pack(fill=X, pady=(0,5))
 
     # ── Diagnostics page ─────────────────────────────────────────────────────
