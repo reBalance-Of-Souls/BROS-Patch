@@ -9,8 +9,9 @@ to (the Desktop; "Change..." picks another one, which is remembered), room for a
 optional) and "Save zip". A few seconds later the zip is there and its folder opens with it selected. Nothing is sent.
 
 THE ZIP, BROS_Reports_[<name>_]<date>_<time>.zip:
-    START HERE.txt              who, when, what happened; what stands out (crashes, starts that failed); the patch and the
-                                PC in short; every file with its size and date; what was left out and why
+    START HERE.txt              who, when, what happened; what stands out (crashes, starts that failed, a game that is
+                                not the official Steam release, a start with most plug-ins off); the patch and the PC in
+                                short; every file with its size and date; what was left out and why
     1 Game log\\                 patch_ranked.log and the one before it
     2 Crash reports\\            the patch's crash and hang logs, the newest dumps
     3 Launcher\\                 the last launch reports with a fresh one of this moment, the console logs, the install report
@@ -35,6 +36,11 @@ Never read: files with "token", "secret" or "passw" in the name, the launcher's 
 
 BY HAND:
     python launcher\\save_reports.py [<game folder>] [--out <folder>] [--name <name>] [--note "<what happened>"]
+
+THE GAME (2026-12-30, session ai): START HERE.txt says whether the game folder is the official Steam release
+(launcher/game_check.py, the check the launcher makes before a start) and how many plug-ins armed, declined or faulted
+in the last start in patch_ranked.log; a copy that is not the official release, an older build, and a start with most
+plug-ins off stand out. Without game_check.py those lines are simply not there.
 
 Standard library only. No function here changes anything but the zip and the remembered folder.
 """
@@ -317,7 +323,41 @@ def crashes(items, days=7, most=10):
     return [(t, ("the game hung: " if k == "hang" else "") + line, bool(un)) for t, line, un, k in out]
 
 
-def stands_out(items, game):
+def game_facts(base_dir, game):
+    """launcher/game_check.py's word on the game folder and on the last start in patch_ranked.log:
+    ([what stands out], [the lines for THE PATCH]). ([], []) without the module; never raises."""
+    gc = _sibling("game_check")
+    out, facts = [], []
+    if gc is None or not game:
+        return out, facts
+    try:
+        r = gc.check(game, base_dir)
+        ls = gc.lines(r)
+        facts += ["Game: " + ls[0]] + ["  " + x for x in ls[1:]]
+        if r.get("verdict") in ("unofficial", "older"):
+            out.append(ls[0])
+    except Exception as e:
+        facts.append("Game: the check failed (%s)" % e)
+    try:
+        c = gc.plugin_counts(game)
+    except Exception:
+        c = None
+    if c:
+        a, d, f = len(c["armed"]), len(c["declined"]), len(c["faulted"])
+        facts.append("Plug-ins in the last start of the game (%s in patch_ranked.log): %d armed, %d declined, %d faulted"
+                     % (c["when"] or "?", a, d, f))
+        if d > a:
+            out.append("In the last start of the game most of the patch was off: %d of %d plug-ins declined to arm%s"
+                       % (d, a + d + f, "; %d lines of the log say the game's code is not the code they were written for"
+                          % c["not_this_build"] if c["not_this_build"] else ""))
+        if f:
+            out.append("In the last start of the game %d plug-in(s) faulted as they started: %s"
+                       % (f, ", ".join(c["faulted"][:6])))
+    return out, facts
+
+
+def stands_out(items, game, base_dir=None):
+    first = game_facts(base_dir, game)[0]
     out = []
     for t, line, closed in crashes(items):
         out.append("%s  %s%s" % (_when(t), line, "  -- the game closed" if closed else ""))
@@ -330,7 +370,7 @@ def stands_out(items, game):
     for it in bad[:5]:
         m = re.search(r"(?m)^RESULT: ([^\r\n]+)", _head(it.path, 4000))
         out.append("%s  a start of the game or the launcher: %s" % (_when(it.mtime), (m.group(1) if m else it.name)[:160]))
-    return out or ["No crash report and no failed start in the last 7 days."]
+    return first + (out or ["No crash report and no failed start in the last 7 days."])
 
 
 def _last(rx, text):
@@ -358,6 +398,7 @@ def patch_facts(base_dir, game):
             out.append("Online code of the last start: %s (only the same code meets online)" % c)
     except OSError:
         out.append("There is no patch_ranked.log: the patch's loader has not run on this PC, or the game folder is another one")
+    out += game_facts(base_dir, game)[1]
     return out or ["(nothing could be read)"]
 
 
@@ -504,7 +545,7 @@ def start_text(base_dir, game, name, note, items, done, notes):
     if me:
         lines.append("In the logs this player is %s" % me)
     lines += ["", "WHAT HAPPENED", *("  " + x for x in ((note or "").strip().splitlines() or ["(nothing was written)"])),
-              "", "WHAT STANDS OUT", *("  " + scrub(x) for x in stands_out(items, game)),
+              "", "WHAT STANDS OUT", *("  " + scrub(x) for x in stands_out(items, game, base_dir)),
               "", "THE PATCH", *("  " + scrub(x) for x in patch_facts(base_dir, game)),
               "  Game folder: %s" % scrub(game or "(not known)"),
               "", "THIS PC", *("  " + scrub(x) for x in pc_facts()),

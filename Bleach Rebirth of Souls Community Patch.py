@@ -243,6 +243,13 @@ try:
         from launcher import injector_check as _injector_check
     except Exception:
         _injector_check = None
+    # Is the game the official Steam release? Checked before the patched game starts (launcher/game_check.py, session
+    # ai 2026-12-30; Berg: "Let's clarify that we only support the official steam release of the game if it detects a
+    # cracked version. Make sure it gets it right"). It only reads. Optional the same way.
+    try:
+        from launcher import game_check as _game_check
+    except Exception:
+        _game_check = None
 
     # The launch report (launcher/launch_report.py, session mv 2026-11-17; the same file in both launchers; Berg: "It
     # fails silently and I can't know the error that he is having"): what this launcher prints is kept per run, and a
@@ -1647,6 +1654,11 @@ try:
         # (launcher/injector_check.py): ask first. Read through globals(): see launch_report below.
         _ic = globals().get("_injector_check")
         if _ic is not None and not _ic.ok_to_start(messagebox, target_path):
+            return False
+        # A copy that is not the official Steam release (a cracked one), or an older build of it: said before the start,
+        # with "Start the game anyway?" (launcher/game_check.py). Read through globals(), as the two checks above.
+        _gc = globals().get("_game_check")
+        if _gc is not None and not _gc.ok_to_start(messagebox, target_path):
             return False
         # The launch report (launcher/launch_report.py): read through globals() so that the tests which run this
         # function alone, with only the names they know, keep working.
