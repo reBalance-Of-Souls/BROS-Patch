@@ -209,6 +209,15 @@ try:
     except Exception:
         _save_reports = None
 
+    # The game's folder (launcher/find_game.py, session tg 2026-12-31; Berg: "add automatic game detection where the
+    # launcher finds the game by itself during a first start instead of waiting for the player to find it"): out of
+    # Steam's own records, then from the disks. Optional the same way: without the module a first start asks for the
+    # exe, as before.
+    try:
+        from launcher import find_game as _find_game
+    except Exception:
+        _find_game = None
+
     # The content pool (launcher/content_pool.py, 2026-10-24): the online code of the Community Patch's plain game,
     # made from what is installed -- the same file the public launcher's invite-only beta uses. Optional the same
     # way: without it that version keeps this commit's own pool, which never meets the beta.
@@ -831,7 +840,23 @@ try:
         pass
     game_path = config.get("GAME_PATH","")
 
-    if not game_path or game_path == "" or not "BLEACH Rebirth of Souls" in game_path:
+    # The launcher finds the game by itself: at a first start, and at any later one when the game is not there any more
+    # (launcher/find_game.py). None: the module is missing or broke, and the player is asked, as before.
+    _found = None
+    if _find_game is not None:
+        try:
+            _found = _find_game.ensure(game_path, window, BASE_DIR)
+        except Exception as e:
+            print("[game] the search did not work (%s: %s)" % (type(e).__name__, e))
+    if _found == "":
+        exit()                                    # the player closed the window
+    elif _found is not None:
+        game_path = _found
+        if config.get("GAME_PATH","") != game_path:
+            config["GAME_PATH"] = game_path
+            with open(config_path, "w") as f:
+                json.dump(config, f)
+    elif not game_path or game_path == "" or not "BLEACH Rebirth of Souls" in game_path:
         flag = True
         while(flag):
             messagebox.showinfo("Bleach not found","BLEACH_Rebirth_of_Souls.exe not found. You can find it in your steam folder, press ok then select it")
@@ -1278,7 +1303,8 @@ try:
                 elif"BLEACH_Rebirth_of_Souls.exe" in repair_game_path:
                     parent_dir = os.path.dirname(repair_game_path)
                     repair_game_path = str(parent_dir)
-                    if repair_game_path == config["GAME_PATH"]:
+                    if repair_game_path == config["GAME_PATH"] or (
+                            _find_game is not None and _find_game.same_folder(repair_game_path, config["GAME_PATH"])):
                         messagebox.showerror("Error", "You selected the same folder as your main game folder. Please select a backup folder.")
                     else:
                         flag = False
@@ -2554,19 +2580,20 @@ try:
         saveJson()
 
     def changeGamePath():
-        flag = True
-        firstTime = True
-        while(flag):
-            game_path = filedialog.askopenfilename(title="Select Bleach rebirth of souls",filetypes=[("Executable files", "*.exe")])
-            if"BLEACH_Rebirth_of_Souls.exe" in game_path:
-                flag = False
-            elif firstTime:
-                firstTime = False
+        # the folder counts from here on: until 2026-12-31 only the settings had it, and a launch still went to the old
+        # folder until the launcher was started again
+        global game_path
+        if _find_game is not None:
+            new_path = _find_game.choose(window, game_path)
+        else:
+            new_path = filedialog.askopenfilename(title="Select Bleach rebirth of souls",filetypes=[("Executable files", "*.exe")])
+            if new_path and "BLEACH_Rebirth_of_Souls.exe" not in new_path:
                 messagebox.showerror("Error","BLEACH_Rebirth_of_Souls.exe not found")
-
-
-        parent_dir = os.path.dirname(game_path)
-        game_path = str(parent_dir)
+                new_path = ""
+            new_path = os.path.dirname(new_path)
+        if not new_path:
+            return                                # closed: the folder stays (this asked for ever until then)
+        game_path = new_path
         config["GAME_PATH"] = game_path
 
         with open(config_path, "w") as f:
