@@ -1,0 +1,49 @@
+# Tutorial > DATA, Ichigo Kurosaki (Final Getsugatensho) -- replay.dll (replay_fdwiki.c) reads this file at the character's opening.
+# Generated 2026-12-30 by tools/framedata/mk_framedata_menu.py from the V2.0 data (Script/Action/pl002.tadjpkg + .tcmbpkg,
+#   Script/CharaStatus.fsv, Script/CommonParam.fsv); the rows (name, input, image, tags) are the previous page's.
+#   Frames are the OPPONENT's frames, counted tick by tick as the game runs the move: its SlowMotionRate, a time stop
+#   (ObjectSpeedChange: the opponent frozen, those frames do not count; tag TIME STOP = the move's ticks it holds it),
+#   a world slow-down (WorldSpeedChange, tag SLOW), hitstop on block / hit. An attack window's last frame is not active.
+#   Each figure rounded half up (a move active inside its own time stop: startup 0). Training's Framedata numbers and
+#   the hitbox page's frame meter (framedata.dll) count the same way.
+#   '-' = not in the data (projectile advantage, grabs on block, a move's held / timed parts). Plugins that change a
+#   move at run time (replay / character DLLs) are not in it.
+# [Stats] / [Stats: Row name~Nom]: label (English~Francais) | Base | Awakening | Reawakening ; a line without values = a heading.
+# [Base] / [Awakening] / [Reawakening]: name | input | image | damage | startup | active | recovery | on block | on hit | SP | FS | tags
+
+[Stats]
+Health~Santé | | |
+HP~PV | 12500 |  | 
+Konpaku | 9 |  | 
+Guard HP~PV de garde | 9000 |  | 
+Stun HP~PV d'étourdissement | 2000 |  | 
+Fighting Spirit needed~Fighting Spirit requis | | |
+Base -> Awakening~Base -> Éveil | 4.00 |  | 
+Awakening -> Kikon Channel~Éveil -> Canalisation de Kikon | 4.50 |  | 
+Attack and resistance~Attaque et résistance | | |
+Damage dealt~Dégâts infligés | x1.00 |  | 
+Damage taken~Dégâts reçus | x1.00 |  | 
+Guts rank~Rang de guts | 4 (x0.44 <= 30% HP) |  | 
+
+[Stats: Movement~Déplacements]
+Steps (one dash press)~Steps (un appui sur dash) | | |
+Forward step: total / attack from~Step avant : total / attaque dès | 36 / 18 |  | 
+Back step: total / attack from~Step arrière : total / attaque dès | 46 / 30 |  | 
+Back step: invincible~Step arrière : invincible | 4-17 |  | 
+Back step: no Breaker/Reverse~Step arrière : ni Breaker ni Reverse | 0-27 |  | 
+Side step: total / attack from~Step latéral : total / attaque dès | 33 / 24 |  | 
+Side step: dodges strikes/shots~Step latéral : esquive coups/tirs | 5-13 / 0-15 |  | 
+[Base]
+Light 1 | Light | lo01 | 350 | 8 | 4 | 23 | -4 | -2 | 3 (1.5) | 0.05 (0.02) | 
+Light 2 | Light > Light | lo02 | 500 | 12 | 2 | 27 | -2 | 0 | 3 (1.5) | 0.05 (0.02) | 
+Light 3 | Light > Light > Light | lo03 | 700 | 14 | 2 | 29 | -4 | -2 | 5 (2.5) | 0.05 (0.02) | 
+Heavy | Heavy | hi01 | 600 | 16 | 5 | 44 | -20 | -16 | 1.5 (0.75) | 0.05 (0.02) | 
+Light > Heavy | Light > Heavy | hi02 | 200x2+500 | 14 | 32 | 44 | -24 | KD | 4 (2) | 0.062 (0.025) | 
+Point-Blank Attack | Forward + Heavy | hi03 | 500 | 33 | 5 | 28 | -2 | +2 | 4 (2) | 0.025 (0.01) | 
+Abrupt Throw (on hit) | Signature > on hit | ex01_1 | 800 | 56 | 6 | 49 | -34 | KD | 7 (3.5) | 0.125 (0.05) | DP
+Dash Attack | Dash > Light | da01 | 400 | 14 | 4 | 31 | -8 | -6 | 2.5 (1.25) | 0.05 (0.02) | 
+Breaker | Breaker | gr01 | 750 | 5 | 1 | 70 | Throw | +15 | 1.5 | 0.25 | 
+Power To Protect Everyone | SP + Signature | sp02 | 600 | 16 | 4 | 59 | -40 | -2 | - | - | TIME STOP 1-59
+Power To Protect Everyone (on hit) | SP + Signature > on hit | sp_atk02_1 | 300x5 | 50 | 10 | 29 | +1 | +71 | - | - | 
+Kikon Strike | Kikon | kikon | 1200 | 34 | 4 | 47 | -30 | KD | 0.8 (0.4) | 0.1 (0.04) | 
+Kikon Strike (combo) | Light > Kikon | sp_overatk01_u1 | 600 | 16 | 4 | 47 | -30 | KD | 0.8 (0.4) | 0.1 (0.04) | TIME STOP 8-25

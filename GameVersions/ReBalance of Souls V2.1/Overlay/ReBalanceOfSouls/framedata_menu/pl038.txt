@@ -1,0 +1,61 @@
+# Tutorial > DATA, Grimmjow Jaegerjaquez -- replay.dll (replay_fdwiki.c) reads this file at the character's opening.
+# Generated 2026-12-08 by tools/framedata/mk_framedata_menu.py from the V2.0 data (Script/Action/pl038.tadjpkg + .tcmbpkg,
+#   Script/CharaStatus.fsv, Script/CommonParam.fsv); the rows (name, input, image, tags) are the previous page's.
+#   Frames are the OPPONENT's frames, counted tick by tick as the game runs the move: its SlowMotionRate, a time stop
+#   (ObjectSpeedChange: the opponent frozen, those frames do not count; tag TIME STOP = the move's ticks it holds it),
+#   a world slow-down (WorldSpeedChange, tag SLOW), hitstop on block / hit. An attack window's last frame is not active.
+#   Each figure rounded half up (a move active inside its own time stop: startup 0). Training's Framedata numbers and
+#   the hitbox page's frame meter (framedata.dll) count the same way.
+#   '-' = not in the data (projectile advantage, grabs on block, a move's held / timed parts). Plugins that change a
+#   move at run time (replay / character DLLs) are not in it.
+# [Stats] / [Stats: Row name~Nom]: label (English~Francais) | Base | Awakening | Reawakening ; a line without values = a heading.
+# [Base] / [Awakening] / [Reawakening]: name | input | image | damage | startup | active | recovery | on block | on hit | SP | FS | tags
+
+[Stats]
+Health~Santé | | |
+HP~PV | 10000 | 12000 | 
+Konpaku | 9 | 9 | 
+Guard HP~PV de garde | 8500 | 8500 | 
+Stun HP~PV d'étourdissement | 2000 | 2000 | 
+Fighting Spirit needed~Fighting Spirit requis | | |
+Base -> Awakening~Base -> Éveil | 3.00 | 3.00 | 
+Awakening -> Kikon Channel~Éveil -> Canalisation de Kikon | 3.00 | 3.00 | 
+Attack and resistance~Attaque et résistance | | |
+Damage dealt~Dégâts infligés | x1.00 | x1.20 | 
+Damage taken~Dégâts reçus | x1.00 | x1.00 | 
+Guts rank~Rang de guts | 4 (x0.44 <= 30% HP) | 4 (x0.44 <= 30% HP) | 
+
+[Stats: Movement~Déplacements]
+Steps (one dash press)~Steps (un appui sur dash) | | |
+Forward step: total / attack from~Step avant : total / attaque dès | 26 / 14 | 26 / 14 | 
+Back step: total / attack from~Step arrière : total / attaque dès | 42 / 32 | 42 / 32 | 
+Back step: invincible~Step arrière : invincible | 3-11 | 3-11 | 
+Back step: no Breaker/Reverse~Step arrière : ni Breaker ni Reverse | 0-19 | 0-19 | 
+Side step: total / attack from~Step latéral : total / attaque dès | 28 / 20 | 28 / 20 | 
+Side step: dodges strikes/shots~Step latéral : esquive coups/tirs | 5-12 / 0-13 | 5-12 / 0-13 | 
+[Base]
+Light 1 | Light | lo01 | 275 | 7 | 3 | 26 | -4 | -2 | 3.25 (1.625) | 0.05 (0.02) | 
+Light 2 | Light > Light | lo02 | 350 | 12 | 2 | 27 | -4 | -2 | 3 (1.5) | 0.05 (0.02) | 
+Light 3 | Light > Light > Light | lo03 | 400 | 12 | 2 | 27 | -2 | 0 | 5.5 (2.75) | 0.05 (0.02) | 
+Heavy | Heavy | hi01 | 500 | 14 | 3 | 32 | -4 | +4 | 2 (1) | 0.05 (0.02) | 
+Light > Heavy | Light > Heavy | hi02 | 700x2 | 12 | 24 | 35 | -13 | KD | 3 (1.5) | 0.05 (0.02) | 
+Leap | Forward + Heavy | hi03 | 500 | 28 | 5 | 24 | -2 | +2 | 2.5 (1.25) | 0.05 (0.02) | 
+Dash Attack | Dash > Light | da01 | 75x3 | 8 | 9 | 12 | +5 | +9 | 1.75 (0.875) | 0.05 (0.02) | 
+Breaker | Breaker | gr01 | 750 | 5 | 1 | 70 | Throw | +15 | 5 | 0.25 | 
+Cero | SP + Heavy | sp01 | 300x2 | 8 | 7 | 18 | 0 | KD | - | 0.025 (0.01) | TIME STOP 1-39
+Cero (on hit) | SP + Heavy > on hit | sp_atk01_1 | 1000 | 30 | - | 52 | - | - | - | 0.025 (0.01) | 
+Kikon Strike | Kikon | kikon | 1200 | 34 | 4 | 47 | -30 | KD | 1.2 (0.6) | 0.1 (0.04) | 
+Kikon Strike (combo) | Light > Heavy > Kikon | sp_overatk01_u1 | 600 | 16 | 4 | 47 | -30 | KD | 0.8 (0.4) | 0.1 (0.04) | TIME STOP 8-25
+[Awakening]
+Light 1 | Light | evo_lo01 | 330 | 7 | 3 | 26 | -4 | -2 | 3.25 (1.625) | 0.038 (0.015) | 
+Light 2 | Light > Light | evo_lo02 | 420 | 10 | 2 | 27 | -4 | -2 | 3 (1.5) | 0.038 (0.015) | 
+Light 3 | Light > Light > Light | evo_lo03 | 480 | 12 | 2 | 27 | -2 | 0 | 5.5 (2.75) | 0.038 (0.015) | 
+Heavy | Heavy | evo_hi01 | 600 | 14 | 5 | 44 | -26 | -22 | 2 (1) | 0.038 (0.015) | 
+Light > Heavy | Light > Heavy | evo_hi02 | 840x2 | 12 | 24 | 35 | -14 | KD | 3 (1.5) | 0.038 (0.015) | 
+Leap | Forward + Heavy | evo_hi03 | 600 | 28 | 5 | 24 | -2 | +2 | 2.5 (1.25) | 0.038 (0.015) | 
+Dash Attack | Dash > Light | evo_da01 | 90x3 | 8 | 9 | 12 | +5 | +9 | 1.75 (0.875) | 0.038 (0.015) | 
+Breaker | Breaker | evo_gr01 | 900 | 5 | 1 | 70 | Throw | +15 | 5 | 0.188 | 
+Garra de la Pantera | SP + Heavy | evo_sp01 | 144x4+835 | 7 | 6 | 16 | +2 | +42 | - | - | TIME STOP 1-39
+Garra de la Pantera (on hit) | SP + Heavy > on hit | evo_sp_atk01_1 | 600x2 | 30 | - | 40 | - | - | - | 0.038 (0.015) | 
+Kikon Strike | Kikon | evo_kikon | 1440 | 34 | 4 | 47 | -30 | KD | 1.2 (0.6) | 0.075 (0.03) | 
+Kikon Strike (combo) | Light > Heavy > Kikon | evo_sp_overatk01_u1 | 720 | 16 | 4 | 47 | -30 | KD | 0.8 (0.4) | 0.075 (0.03) | TIME STOP 8-25

@@ -1,0 +1,126 @@
+# Tutorial > GUIDES: each guide's missions (replay.dll, 2026-11-23). One line a mission:
+#   guide|column|title|flow|slot[|hc <starter> <second> <confirm> [petals] [range <d>] | ft <starter> <second> <mash>]
+# hc = replay.dll's hitconfirm drill (random guard, 5 right choices in a row; action names match by prefix; second "-" =
+# the starter alone; petals = Byakuya's petal clock held full; range = the dummy put that far after each reset).
+# sb = the strike-back hitconfirm (count N: the dummy blocks N-1 starters, then mashes <mash> or keeps guarding; hit -> confirm).
+# Options: deny a,b = actions starting so are sent back to idle.
+# ft = the frametrap drill (the dummy blocks the starter, then mashes <mash>; the second hit must beat it, 5 in a row).
+# oki <wake> <move> mash|os|throw = the okizeme drill: once the dummy is down (action holding `down S`, default blown) it
+# plays <wake> on its first standing frame (mash: again when free; os: after `delay N` frames that parry a grab; throw:
+# once). mash / os: <move> must Strike Back it; throw: it must whiff after <move>; back: <wake> once (a backdash),
+# <move> must hit it during it. goal N = points in a row (default 5).
+# guide = the entry's name in guides.txt; column = Combo, Hitconfirm, Offense, General or Okizeme (All shows
+# every one); flow = its Script/MissionInfo.fsv row and Script/BattleFlow/<flow>.cat; slot = its row id, 8..31, one per
+# mission WITHIN a guide (other guides reuse them): the clear ticks are replay.dll's own (guides_clears.txt, by flow).
+# ft option: via a,b,c = the moves between starter and second, in order (else no try).
+# wp <os move> <punish> <evade> [reach d] [delay N] = the whiff punish drill: within d m (default 2) the dummy plays
+# <os move> at once (a grab in its first N frames teched); <evade> then <punish> on the dummy = a point.
+# oki option: popen = each try opens Byakuya in petals (clock full, not held).
+# A list shows 11 rows a page and scrolls, 18 rows at most.
+# ft options: shimmy = <second> is an evade and <mash> a grab that must whiff (armed after the last via move);
+# a light <mash> must whiff the same way (dodged); spacetrap = the mash once after the last via move, <second>
+# Strike Backs it; side = at random a sidestep then <mash>, or nothing; back = <mash> is a backdash, <second>
+# hits it during it (a dash attack out of the run = 0 point).
+# unique = the player's unique gauge held full (Halibel's Aura Gauge, Unohana's Blood Aura Gauge; seq: UNIQUE=HOLD;
+# seq UNIQUE=FULL = full before each try, the combo drains it).
+# seq options (combo trials): SB=1 a forced Strike Back on the first hit; PETALS=<f> each combo opens in petals with
+# the clock at f, PETALS=HOLD petals held full; HP=<f> the dummy's health at f of its max.
+# EVO=<f> the player's Awakened meter at f of its cap before each combo (full = Kikon Channel, the sublimation).
+# os <move> <opener> <options> [guard] = the option-select drill: an OS = the Throw press made with <move> (atk = any
+# attack, else an action prefix: evo_step_b = the backdash OS). <opener> - = neutral (the dummy idle, each Throw press
+# a try, guard = with Guard held); else the dummy plays <opener>, then one of <options> (name[+f], f frames after the
+# opener) at random: a throw teched by the OS, a backdash with the attack out and no grab, a Light blocked = a point.
+# bos <beat> <os move> - [reach d] [react N] [delay N] [late N] [wait] = beating the OS: the dummy guards; at the contact
+# (within d m, the run stopped against her, or <beat> started within d + 0.5 m) she plays <os move> N frames later
+# (default 2) once free, then cannot guard for 37 frames; a grab that catches her before it starts is teched, one
+# inside it is not. <beat>: syunpo = a perfect flash step through it; an atk_gr prefix = a throw catching her once it
+# started, within late frames of its start (default 70); else an attack prefix that hits her (a frame trap on its
+# startup; Hakugeki's guard point eats it) (wait = started past its start) = a point.
+
+Universal Mechanics|General|[EVO] OS Training 1 : Attack + Throw|tr_guide_univ_01|8|os atk - - range 3
+Universal Mechanics|General|[EVO] OS Training 2 : Guard OS|tr_guide_univ_02|9|os atk - - guard range 3
+Universal Mechanics|General|[EVO] OS Training 3 : Light 1 -> Throw|tr_guide_univ_03|10|os atk evo_atk_lo01 evo_atk_gr01 range 1.0
+Universal Mechanics|General|[EVO] OS Training 4 : Throw / Backdash / Light 1|tr_guide_univ_04|11|os atk evo_atk_lo01 evo_atk_gr01,evo_step_b,evo_atk_lo01 range 1.0 goal 10 weights 4,3,3
+Universal Mechanics|General|[EVO] OS Training 5 : Backdash OS|tr_guide_univ_05|12|os evo_step_b - - range 3
+Universal Mechanics|General|[EVO] OS Training 6 : Instant / Delay Throw|tr_guide_univ_06|13|os evo_step_b evo_atk_lo01 evo_atk_gr01+0,evo_atk_gr01+24 range 1.0
+Universal Mechanics|General|[EVO] Beating OS 1 : Run up Hakugeki|tr_guide_univ_07|14|bos evo_sp_overatk evo_atk_lo01 - reach 1.0 react 14 range 4 goal 5
+Universal Mechanics|General|[EVO] Beating OS 2 : Run up Perfect Flash Step|tr_guide_univ_08|15|bos syunpo evo_atk_lo01 - reach 1.0 react 14 range 4 goal 5
+Universal Mechanics|General|[EVO] Beating OS 3 : Run up Delay Throw|tr_guide_univ_09|16|bos evo_atk_gr evo_atk_lo01 - reach 1.0 react 14 range 4 goal 5
+Universal Mechanics|General|[EVO] Beating OS 4 : Run up Delay Light|tr_guide_univ_10|17|bos evo_atk_lo evo_atk_lo01 - reach 1.0 react 14 range 4 goal 5
+Universal Mechanics|General|[EVO] Beating OS 5 : Run up Delay Heavy|tr_guide_univ_11|18|bos evo_atk_hi evo_atk_lo01 - reach 1.0 react 14 range 4 goal 5
+Universal Mechanics|General|[EVO] Sliding White|tr_guide_univ_12|19|cnt white evo_run/evo_dash - range 4 goal 5
+Universal Mechanics|General|[BASE] Step run cancel|tr_guide_univ_13|20|cnt dash_f_loop step_f/step_l/step_r - range 4 goal 10
+Universal Mechanics|General|[EVO] Flash Step a White Reverse|tr_guide_univ_15|21|wf evo_syunpo - evo_boost walk 1.5 3.5 range 3 goal 5 dodge
+Universal Mechanics|Hitconfirm|[BASE] Heavy 1 -> Light 2 -> Light 3 / Heavy 2|tr_guide_univ_16|22|hc atk_hi01 atk_lo02 atk_hi02 bconf atk_lo03 range 3
+Gin Ichimaru|Combo|[EVO] Combo 1|tr_guide_gin_01|8
+Gin Ichimaru|Combo|[EVO] Combo 2|tr_guide_gin_02|9
+Gin Ichimaru|Combo|[EVO] Combo 3|tr_guide_gin_03|10
+Gin Ichimaru|Combo|[EVO] Combo 4 (30% HP)|tr_guide_gin_04|11|seq HP=0.29
+Gin Ichimaru|Combo|[EVO] Combo 5 (30% HP)|tr_guide_gin_05|12|seq HP=0.29
+Gin Ichimaru|Hitconfirm|[EVO] Sig -> Hoho follow-up|tr_guide_gin_06|13|hc evo_atk_ex01 - evo_sp_step_atk range 7
+Gin Ichimaru|General|[EVO] Sig cancel|tr_guide_gin_07|14
+Gin Ichimaru|Offense|[EVO] Frametrap : Sig cancel -> Grab|tr_guide_gin_08|15|ft evo_atk_lo01 evo_atk_gr atk_lo01 via evo_atk_lo02,evo_atk_ex01,evo_step_f range 1.5
+Gin Ichimaru|Combo|[EVO] Combo 6|tr_guide_gin_09|16|seq RANGE=7
+Gin Ichimaru|Offense|[EVO] Hold Sig : backdash or guard|tr_guide_gin_10|17|ft evo_atk_da01 evo_atk_hi03 evo_step_b via evo_atk_lo02 range 4 goal 5 spacetrap side back dsword fu evo_atk_ex01_2,evo_step_f,evo_atk_hi03,evo_atk_hi01,evo_atk_hi02,evo_sp_overatk|evo_atk_ex01_2,evo_step_f,evo_atk_hi03,evo_atk_lo01,evo_atk_lo02,evo_atk_hi02,evo_sp_overatk
+Gin Ichimaru|Offense|[EVO] Sig cancel sidestep : backdash or guard|tr_guide_gin_11|18|ft evo_atk_da01 evo_atk_hi03 evo_step_b via evo_atk_lo02,evo_atk_ex01,evo_step_l/evo_step_r range 4 goal 5 spacetrap side back still dsword fu evo_atk_hi03,evo_atk_hi01,evo_atk_hi02,evo_sp_overatk|evo_atk_hi03,evo_atk_lo01,evo_atk_lo02,evo_atk_hi02,evo_sp_overatk
+Rukia Kuchiki|Combo|[EVO] Combo 1|tr_guide_rukia_01|8|seq SB=1
+Rukia Kuchiki|Hitconfirm|[EVO] Sig -> Sig -> SP1|tr_guide_rukia_00|9|hc evo_atk_ex01_1 evo_atk_ex01_3 evo_sp_atk01
+Rukia Kuchiki|Okizeme|[EVO] Okizeme : Heavy 1|tr_guide_rukia_02|10|oki evo_atk_lo01 evo_atk_hi01 mash goal 5
+Rukia Kuchiki|Okizeme|[EVO] Okizeme : Grab|tr_guide_rukia_03|11|oki evo_atk_lo01 evo_atk_gr mash goal 5
+Rukia Kuchiki|Okizeme|[EVO] Okizeme : SP1|tr_guide_rukia_04|12|oki evo_atk_lo01 evo_sp_atk01 mash goal 5
+Rukia Kuchiki|Okizeme|[EVO] Okizeme : Backdash|tr_guide_rukia_05|13|oki evo_atk_gr01 evo_step_b throw goal 5
+Rukia Kuchiki|Okizeme|[EVO] Okizeme : Throw delay|tr_guide_rukia_06|14|oki evo_atk_lo01 evo_atk_gr os goal 5 delay 8
+Ichigo Kurosaki (Thousand-Year Blood War)|Offense|[EVO] Tilt -> Tilt|tr_guide_ichigo51_00|10|ft evo_atk_hi03 evo_atk_hi03_1 atk_lo01
+Byakuya Kuchiki|Combo|[BASE] Combo 1|tr_guide_byakuya_02|8
+Byakuya Kuchiki|Combo|[BASE] Combo 2|tr_guide_byakuya_03|12
+Byakuya Kuchiki|Combo|[BASE] Combo 3|tr_guide_byakuya_04|13|seq RANGE=2.0;SB=1
+Byakuya Kuchiki|Combo|[BASE PETALS] Combo 4|tr_guide_byakuya_07|14|seq PETALS=1;HIT=atk_lo05,atk_lo06,sp_atk01_1
+Byakuya Kuchiki|Combo|[BASE] Combo 5|tr_guide_byakuya_09|16
+Byakuya Kuchiki|Combo|[EVO PETALS] Combo 1|tr_guide_byakuya_06|10|seq PETALS=0.33;HIT=evo_atk_lo02,evo_sp_overatk01_u1,evo_atk_hi01
+Byakuya Kuchiki|Combo|[EVO PETALS] Combo 2|tr_guide_byakuya_08|15|seq PETALS=HOLD;HIT=evo_atk_lo02,evo_sp_overatk01_u1,evo_atk_hi01,evo_atk_hi02
+Byakuya Kuchiki|Combo|[EVO PETALS] Combo 3|tr_guide_byakuya_22|29|seq PETALS=0.3;HIT=evo_atk_lo02,evo_sp_overatk01_u1,evo_atk_hi01,evo_atk_hi02
+Byakuya Kuchiki|Hitconfirm|[EVO PETALS] Heavy 1 -> Heavy 2|tr_guide_byakuya_00|11|hc evo_atk_hi01 - evo_atk_hi02 petals range 8.5
+Byakuya Kuchiki|Offense|[BASE SWORD] Light 3 frametrap|tr_guide_byakuya_05|9|ft atk_lo02 atk_lo03 atk_lo01 range 1.5
+Byakuya Kuchiki|General|[EVO] Tilt cancel|tr_guide_byakuya_10|17
+Byakuya Kuchiki|Offense|[EVO PETALS] OS light punish|tr_guide_byakuya_11|18|wp atk_lo01 evo_atk_lo01 evo_step_b petals range 8 reach 2 guard sb
+Byakuya Kuchiki|Offense|[EVO PETALS] Light 3 spacetrap|tr_guide_byakuya_13|20|ft evo_atk_lo01 evo_atk_lo01 evo_atk_lo01 via evo_atk_lo02,evo_atk_lo03 petals range 3.5 goal 5 spacetrap
+Byakuya Kuchiki|Offense|[EVO PETALS] Spacetrap sidestep punish|tr_guide_byakuya_14|21|ft evo_atk_lo01 evo_atk_lo01 evo_atk_lo01 via evo_atk_lo02,evo_atk_lo03 petals range 3.5 goal 5 spacetrap side
+Byakuya Kuchiki|Offense|[EVO PETALS] Hoho follow-up -> OS Light|tr_guide_byakuya_15|22|os atk - evo_atk_gr01,evo_step_b,evo_atk_lo01 via evo_sp_step_atk petals dsword range 3 goal 5
+Byakuya Kuchiki|General|[BASE SWORD] Heavy footsies and whiff punish|tr_guide_byakuya_16|23|wf atk_hi01 atk_hi02 atk_hi01 walk 2.5 5.5 range 4 goal 5
+Byakuya Kuchiki|General|[EVO SWORD] Heavy footsies and whiff punish|tr_guide_byakuya_17|24|wf evo_atk_hi01 evo_atk_hi02 evo_atk_hi01 walk 9.5 12.5 range 11 goal 5 sword
+Byakuya Kuchiki|Okizeme|[EVO PETALS] Okizeme : Dash|tr_guide_byakuya_12|19|oki evo_atk_lo01 evo_atk_da/evo_atk_gr mash goal 5 popen dsword
+Byakuya Kuchiki|Offense|[EVO PETALS] Backdash punish|tr_guide_byakuya_18|25|ft evo_atk_lo01 evo_atk_lo01 evo_step_b via evo_atk_lo02,evo_atk_lo03 petals range 3.5 goal 5 spacetrap back
+Byakuya Kuchiki|General|[EVO PETALS] Tilt cancel backdash|tr_guide_byakuya_19|26|ft evo_atk_lo01 evo_step_b evo_atk_lo01 via evo_atk_lo02,evo_atk_hi03 petals range 1.0 goal 5 shimmy
+Byakuya Kuchiki|Okizeme|[EVO SWORD] Okizeme : Dash light|tr_guide_byakuya_20|27|oki evo_atk_lo01 evo_atk_da mash goal 5 sword
+Byakuya Kuchiki|Okizeme|[EVO SWORD] Okizeme : Backdash punish|tr_guide_byakuya_21|28|oki evo_step_b evo_atk_hi03 back goal 5 sword
+Retsu Unohana|Combo|[EVO] Combo 1|tr_guide_unohana_02|8|seq PHP=0.31
+Retsu Unohana|Combo|[EVO] Combo 2|tr_guide_unohana_03|9|seq PHP=0.31
+Retsu Unohana|Combo|[EVO] Combo 3 (Blood Gauge)|tr_guide_unohana_04|10|seq UNIQUE=FULL;PHP=0.31
+Retsu Unohana|Combo|[EVO] Combo 4 (30% HP)|tr_guide_unohana_05|11|seq UNIQUE=FULL;HP=0.29;EVO=0.8;PHP=0.31
+Retsu Unohana|Combo|[BASE] Combo 5|tr_guide_unohana_10|20|seq PHP=0.31
+Retsu Unohana|Combo|[EVO] Combo 6 (Blood Gauge)|tr_guide_unohana_11|21|seq UNIQUE=FULL;PHP=0.31
+Retsu Unohana|Combo|[EVO] Combo 7 (Strike Back)|tr_guide_unohana_12|22|seq SB=1;PHP=0.31
+Retsu Unohana|Combo|[EVO] Combo 8 (30% HP)|tr_guide_unohana_13|23|seq UNIQUE=FULL;HP=0.3;EVO=0.9;PHP=0.31
+Retsu Unohana|Combo|[EVO] Combo 9 (Spirit Drive)|tr_guide_unohana_14|24|seq SD=1;PHP=0.31
+Retsu Unohana|Hitconfirm|[EVO] Light 1 -> Light 1 -> Light 1 -> Sig|tr_guide_unohana_00|14|sb evo_atk_lo01 evo_atk_ex01/evo_atk_ex03 atk_lo01 count 3 range 0.8 delay 1
+Retsu Unohana|Hitconfirm|[EVO] Dash Light -> Sig|tr_guide_unohana_01|15|hc evo_atk_da01 - evo_atk_ex01/evo_atk_ex03 range 6
+Retsu Unohana|Hitconfirm|[BASE] Sig -> Light -> Light / Sig|tr_guide_unohana_15|25|hc atk_ex01 atk_lo04 atk_ex02 bconf atk_lo05 range 1.5
+Retsu Unohana|General|[EVO KIKON CHANNEL] Backdash punish : SP2|tr_guide_unohana_16|26|wf evo_sp_atk02 - evo_step_b walk 2.5 5.5 range 4 goal 5 dsword evo 1
+Retsu Unohana|General|[EVO KIKON CHANNEL] Heavy whiff punish : SP2|tr_guide_unohana_17|27|wf evo_sp_atk02 - evo_atk_hi04 walk 2.5 5.5 range 4 goal 5 dsword evo 1
+Retsu Unohana|Offense|[EVO] Light 1 -> Light 1|tr_guide_unohana_06|16|ft evo_atk_lo01 evo_atk_lo01 atk_lo01 range 1.0 goal 5
+Retsu Unohana|Offense|[BASE] Light 1 -> Throw|tr_guide_unohana_07|17|ft atk_lo01 atk_gr atk_lo01 range 1.0 goal 5
+Retsu Unohana|Offense|[BASE] Light 1 -> Backdash|tr_guide_unohana_08|18|ft atk_lo01 step_b atk_gr01 range 1.0 goal 5 shimmy
+Retsu Unohana|Offense|[BASE] Light 1 -> Delay Light 1 / Throw|tr_guide_unohana_09|19|ft atk_lo01 atk_lo01/atk_gr atk_lo01 range 1.0 goal 5
+Tier Halibel|Combo|[EVO] Combo 1 (30% HP)|tr_guide_halibel_01|8|seq HP=0.29;UNIQUE=HOLD
+Tier Halibel|Offense|[EVO] Frametrap : Sig -> Grab|tr_guide_halibel_02|9|ft evo_atk_lo01 evo_atk_gr atk_lo01 via evo_atk_lo02,evo_atk_ex01 range 1.5 goal 5
+Tier Halibel|Offense|[EVO] Shimmy : Sig -> Sig -> Backdash|tr_guide_halibel_03|10|ft evo_atk_lo01 evo_step_b atk_gr01 via evo_atk_ex01,evo_atk_ex01_3 range 1.5 goal 5 shimmy unique
+Shinji Hirako|Combo|[EVO SAKANADE] Combo 1|tr_guide_shinji_01|8|seq ENHANCE=HOLD;HIT=evo_sp_atk01
+# <guide>|bgm|<cue>: the theme the guide's missions play (its evo theme, chara_bgm.tbl bgm_evo; user 11-23)
+Universal Mechanics|bgm|bgm_rev_0000
+Gin Ichimaru|bgm|bgm_rev_0170
+Rukia Kuchiki|bgm|bgm_rev_0090
+Ichigo Kurosaki (Thousand-Year Blood War)|bgm|bgm_rev_0440
+Byakuya Kuchiki|bgm|bgm_rev_0200
+Retsu Unohana|bgm|bgm_rev_0370
+Tier Halibel|bgm|bgm_rev_0300
+Shinji Hirako|bgm|bgm_rev_0280

@@ -1,0 +1,499 @@
+# Tutorial > DATA (replay.dll, 2026-11-24): one vignette a character, its stats and moves in framedata_menu\plNNN.txt.
+# Same format as balance_changes.txt: an entry = its name alone on a line, ending in ":" (a playable's name as in
+# model_gallery.txt: its portrait, and its pl id picks framedata_menu\plNNN.txt). Its lines under it, one tab a level; a line
+# ending in ":" is a heading (yellow). Blank lines and lines starting with # are skipped. ASCII only.
+# The tabs are the forms (Base / Awakening / Reawakening): the tab a character is opened from is the form it opens on.
+# Written by D:\BROS_tools\framedata_kit\menu_txt.py (2026-11-25); pl001's page is measured in Training, the others generated
+# from the game data (gen_all.py). 2026-12-08 (mv234): those 40 pages rewritten by tools/framedata/mk_framedata_menu.py,
+# every frame on the opponent's clock (time stops, slow motion, hitstop); their notes say so.
+
+Ichigo Kurosaki:
+	Data :
+		press Confirm to open the page: stats first, then every move
+		L1 / R1: Base, Awakening
+	From the game data :
+		frames: the opponent's, counted as the game runs the move
+		time stops (TIME STOP): its frozen frames do not count
+		slow motion and hitstop included, not measured in Training
+		damage: the hit's own x the form's rate, before combo scaling
+		SP / FS: on hit (on block); '-': not in the data
+		projectiles and knockdowns: no advantage number
+
+Ichigo Kurosaki (Bankai):
+	Data :
+		press Confirm to open the page: stats first, then every move
+		L1 / R1: Base, Awakening, Reawakening
+		Triangle: hitboxes on / off
+	Measured in Training :
+		damage: the hit's own x the form's rate, before combo scaling
+		advantage: against a standing dummy, hit on the first active frame
+		SP / FS: on hit (on block)
+		moves changed since the run: from the game data
+
+Ichigo Kurosaki (Final Getsugatensho):
+	Data :
+		press Confirm to open the page: stats first, then every move
+		L1 / R1: Base
+	From the game data :
+		frames: the opponent's, counted as the game runs the move
+		time stops (TIME STOP): its frozen frames do not count
+		slow motion and hitstop included, not measured in Training
+		damage: the hit's own x the form's rate, before combo scaling
+		SP / FS: on hit (on block); '-': not in the data
+		projectiles and knockdowns: no advantage number
+
+Uryu Ishida:
+	Data :
+		press Confirm to open the page: stats first, then every move
+		L1 / R1: Base, Awakening, Reawakening
+	From the game data :
+		frames: the opponent's, counted as the game runs the move
+		time stops (TIME STOP): its frozen frames do not count
+		slow motion and hitstop included, not measured in Training
+		damage: the hit's own x the form's rate, before combo scaling
+		SP / FS: on hit (on block); '-': not in the data
+		projectiles and knockdowns: no advantage number
+
+Yasutora Sado:
+	Data :
+		press Confirm to open the page: stats first, then every move
+		L1 / R1: Base, Awakening
+	From the game data :
+		frames: the opponent's, counted as the game runs the move
+		time stops (TIME STOP): its frozen frames do not count
+		slow motion and hitstop included, not measured in Training
+		damage: the hit's own x the form's rate, before combo scaling
+		SP / FS: on hit (on block); '-': not in the data
+		projectiles and knockdowns: no advantage number
+
+Zangetsu:
+	Data :
+		press Confirm to open the page: stats first, then every move
+		L1 / R1: Base, Awakening, Reawakening
+	From the game data :
+		frames: the opponent's, counted as the game runs the move
+		time stops (TIME STOP): its frozen frames do not count
+		slow motion and hitstop included, not measured in Training
+		damage: the hit's own x the form's rate, before combo scaling
+		SP / FS: on hit (on block); '-': not in the data
+		projectiles and knockdowns: no advantage number
+
+Kisuke Urahara:
+	Data :
+		press Confirm to open the page: stats first, then every move
+		L1 / R1: Base, Awakening
+	From the game data :
+		frames: the opponent's, counted as the game runs the move
+		time stops (TIME STOP): its frozen frames do not count
+		slow motion and hitstop included, not measured in Training
+		damage: the hit's own x the form's rate, before combo scaling
+		SP / FS: on hit (on block); '-': not in the data
+		projectiles and knockdowns: no advantage number
+
+Yoruichi Shihoin:
+	Data :
+		press Confirm to open the page: stats first, then every move
+		L1 / R1: Base, Awakening
+	From the game data :
+		frames: the opponent's, counted as the game runs the move
+		time stops (TIME STOP): its frozen frames do not count
+		slow motion and hitstop included, not measured in Training
+		damage: the hit's own x the form's rate, before combo scaling
+		SP / FS: on hit (on block); '-': not in the data
+		projectiles and knockdowns: no advantage number
+
+Renji Abarai:
+	Data :
+		press Confirm to open the page: stats first, then every move
+		L1 / R1: Base, Awakening, Reawakening
+	From the game data :
+		frames: the opponent's, counted as the game runs the move
+		time stops (TIME STOP): its frozen frames do not count
+		slow motion and hitstop included, not measured in Training
+		damage: the hit's own x the form's rate, before combo scaling
+		SP / FS: on hit (on block); '-': not in the data
+		projectiles and knockdowns: no advantage number
+
+Rukia Kuchiki:
+	Data :
+		press Confirm to open the page: stats first, then every move
+		L1 / R1: Base, Awakening
+	From the game data :
+		frames: the opponent's, counted as the game runs the move
+		time stops (TIME STOP): its frozen frames do not count
+		slow motion and hitstop included, not measured in Training
+		damage: the hit's own x the form's rate, before combo scaling
+		SP / FS: on hit (on block); '-': not in the data
+		projectiles and knockdowns: no advantage number
+
+Shuhei Hisagi:
+	Data :
+		press Confirm to open the page: stats first, then every move
+		L1 / R1: Base, Awakening
+	From the game data :
+		frames: the opponent's, counted as the game runs the move
+		time stops (TIME STOP): its frozen frames do not count
+		slow motion and hitstop included, not measured in Training
+		damage: the hit's own x the form's rate, before combo scaling
+		SP / FS: on hit (on block); '-': not in the data
+		projectiles and knockdowns: no advantage number
+
+Rangiku Matsumoto:
+	Data :
+		press Confirm to open the page: stats first, then every move
+		L1 / R1: Base, Awakening
+	From the game data :
+		frames: the opponent's, counted as the game runs the move
+		time stops (TIME STOP): its frozen frames do not count
+		slow motion and hitstop included, not measured in Training
+		damage: the hit's own x the form's rate, before combo scaling
+		SP / FS: on hit (on block); '-': not in the data
+		projectiles and knockdowns: no advantage number
+
+Izuru Kira:
+	Data :
+		press Confirm to open the page: stats first, then every move
+		L1 / R1: Base, Awakening
+	From the game data :
+		frames: the opponent's, counted as the game runs the move
+		time stops (TIME STOP): its frozen frames do not count
+		slow motion and hitstop included, not measured in Training
+		damage: the hit's own x the form's rate, before combo scaling
+		SP / FS: on hit (on block); '-': not in the data
+		projectiles and knockdowns: no advantage number
+
+Ikkaku Madarame:
+	Data :
+		press Confirm to open the page: stats first, then every move
+		L1 / R1: Base, Awakening
+	From the game data :
+		frames: the opponent's, counted as the game runs the move
+		time stops (TIME STOP): its frozen frames do not count
+		slow motion and hitstop included, not measured in Training
+		damage: the hit's own x the form's rate, before combo scaling
+		SP / FS: on hit (on block); '-': not in the data
+		projectiles and knockdowns: no advantage number
+
+Genryusai Shigekuni Yamamoto:
+	Data :
+		press Confirm to open the page: stats first, then every move
+		L1 / R1: Base, Awakening
+	From the game data :
+		frames: the opponent's, counted as the game runs the move
+		time stops (TIME STOP): its frozen frames do not count
+		slow motion and hitstop included, not measured in Training
+		damage: the hit's own x the form's rate, before combo scaling
+		SP / FS: on hit (on block); '-': not in the data
+		projectiles and knockdowns: no advantage number
+
+Soi Fon:
+	Data :
+		press Confirm to open the page: stats first, then every move
+		L1 / R1: Base, Awakening
+	From the game data :
+		frames: the opponent's, counted as the game runs the move
+		time stops (TIME STOP): its frozen frames do not count
+		slow motion and hitstop included, not measured in Training
+		damage: the hit's own x the form's rate, before combo scaling
+		SP / FS: on hit (on block); '-': not in the data
+		projectiles and knockdowns: no advantage number
+
+Gin Ichimaru:
+	Data :
+		press Confirm to open the page: stats first, then every move
+		L1 / R1: Base, Awakening
+	From the game data :
+		frames: the opponent's, counted as the game runs the move
+		time stops (TIME STOP): its frozen frames do not count
+		slow motion and hitstop included, not measured in Training
+		damage: the hit's own x the form's rate, before combo scaling
+		SP / FS: on hit (on block); '-': not in the data
+		projectiles and knockdowns: no advantage number
+
+Retsu Unohana:
+	Data :
+		press Confirm to open the page: stats first, then every move
+		L1 / R1: Base, Awakening
+	From the game data :
+		frames: the opponent's, counted as the game runs the move
+		time stops (TIME STOP): its frozen frames do not count
+		slow motion and hitstop included, not measured in Training
+		damage: the hit's own x the form's rate, before combo scaling
+		SP / FS: on hit (on block); '-': not in the data
+		projectiles and knockdowns: no advantage number
+
+Sosuke Aizen:
+	Data :
+		press Confirm to open the page: stats first, then every move
+		L1 / R1: Base, Awakening, Reawakening
+	From the game data :
+		frames: the opponent's, counted as the game runs the move
+		time stops (TIME STOP): its frozen frames do not count
+		slow motion and hitstop included, not measured in Training
+		damage: the hit's own x the form's rate, before combo scaling
+		SP / FS: on hit (on block); '-': not in the data
+		projectiles and knockdowns: no advantage number
+
+Byakuya Kuchiki:
+	Data :
+		press Confirm to open the page: stats first, then every move
+		L1 / R1: Base, Awakening
+	From the game data :
+		frames: the opponent's, counted as the game runs the move
+		time stops (TIME STOP): its frozen frames do not count
+		slow motion and hitstop included, not measured in Training
+		damage: the hit's own x the form's rate, before combo scaling
+		SP / FS: on hit (on block); '-': not in the data
+		projectiles and knockdowns: no advantage number
+
+Sajin Komamura:
+	Data :
+		press Confirm to open the page: stats first, then every move
+		L1 / R1: Base, Awakening, Reawakening
+	From the game data :
+		frames: the opponent's, counted as the game runs the move
+		time stops (TIME STOP): its frozen frames do not count
+		slow motion and hitstop included, not measured in Training
+		damage: the hit's own x the form's rate, before combo scaling
+		SP / FS: on hit (on block); '-': not in the data
+		projectiles and knockdowns: no advantage number
+
+Shunsui Kyoraku:
+	Data :
+		press Confirm to open the page: stats first, then every move
+		L1 / R1: Base, Awakening
+	From the game data :
+		frames: the opponent's, counted as the game runs the move
+		time stops (TIME STOP): its frozen frames do not count
+		slow motion and hitstop included, not measured in Training
+		damage: the hit's own x the form's rate, before combo scaling
+		SP / FS: on hit (on block); '-': not in the data
+		projectiles and knockdowns: no advantage number
+
+Kaname Tosen:
+	Data :
+		press Confirm to open the page: stats first, then every move
+		L1 / R1: Base, Awakening
+	From the game data :
+		frames: the opponent's, counted as the game runs the move
+		time stops (TIME STOP): its frozen frames do not count
+		slow motion and hitstop included, not measured in Training
+		damage: the hit's own x the form's rate, before combo scaling
+		SP / FS: on hit (on block); '-': not in the data
+		projectiles and knockdowns: no advantage number
+
+Toshiro Hitsugaya:
+	Data :
+		press Confirm to open the page: stats first, then every move
+		L1 / R1: Base, Awakening
+	From the game data :
+		frames: the opponent's, counted as the game runs the move
+		time stops (TIME STOP): its frozen frames do not count
+		slow motion and hitstop included, not measured in Training
+		damage: the hit's own x the form's rate, before combo scaling
+		SP / FS: on hit (on block); '-': not in the data
+		projectiles and knockdowns: no advantage number
+
+Kenpachi Zaraki:
+	Data :
+		press Confirm to open the page: stats first, then every move
+		L1 / R1: Base, Awakening
+	From the game data :
+		frames: the opponent's, counted as the game runs the move
+		time stops (TIME STOP): its frozen frames do not count
+		slow motion and hitstop included, not measured in Training
+		damage: the hit's own x the form's rate, before combo scaling
+		SP / FS: on hit (on block); '-': not in the data
+		projectiles and knockdowns: no advantage number
+
+Mayuri Kurotsuchi:
+	Data :
+		press Confirm to open the page: stats first, then every move
+		L1 / R1: Base, Awakening
+	From the game data :
+		frames: the opponent's, counted as the game runs the move
+		time stops (TIME STOP): its frozen frames do not count
+		slow motion and hitstop included, not measured in Training
+		damage: the hit's own x the form's rate, before combo scaling
+		SP / FS: on hit (on block); '-': not in the data
+		projectiles and knockdowns: no advantage number
+
+Kaien Shiba:
+	Data :
+		press Confirm to open the page: stats first, then every move
+		L1 / R1: Base, Awakening
+	From the game data :
+		frames: the opponent's, counted as the game runs the move
+		time stops (TIME STOP): its frozen frames do not count
+		slow motion and hitstop included, not measured in Training
+		damage: the hit's own x the form's rate, before combo scaling
+		SP / FS: on hit (on block); '-': not in the data
+		projectiles and knockdowns: no advantage number
+
+Shinji Hirako:
+	Data :
+		press Confirm to open the page: stats first, then every move
+		L1 / R1: Base, Awakening
+	From the game data :
+		frames: the opponent's, counted as the game runs the move
+		time stops (TIME STOP): its frozen frames do not count
+		slow motion and hitstop included, not measured in Training
+		damage: the hit's own x the form's rate, before combo scaling
+		SP / FS: on hit (on block); '-': not in the data
+		projectiles and knockdowns: no advantage number
+
+Coyote Starrk:
+	Data :
+		press Confirm to open the page: stats first, then every move
+		L1 / R1: Base, Awakening
+	From the game data :
+		frames: the opponent's, counted as the game runs the move
+		time stops (TIME STOP): its frozen frames do not count
+		slow motion and hitstop included, not measured in Training
+		damage: the hit's own x the form's rate, before combo scaling
+		SP / FS: on hit (on block); '-': not in the data
+		projectiles and knockdowns: no advantage number
+
+Tier Halibel:
+	Data :
+		press Confirm to open the page: stats first, then every move
+		L1 / R1: Base, Awakening
+	From the game data :
+		frames: the opponent's, counted as the game runs the move
+		time stops (TIME STOP): its frozen frames do not count
+		slow motion and hitstop included, not measured in Training
+		damage: the hit's own x the form's rate, before combo scaling
+		SP / FS: on hit (on block); '-': not in the data
+		projectiles and knockdowns: no advantage number
+
+Ulquiorra Cifer:
+	Data :
+		press Confirm to open the page: stats first, then every move
+		L1 / R1: Base, Awakening, Reawakening
+	From the game data :
+		frames: the opponent's, counted as the game runs the move
+		time stops (TIME STOP): its frozen frames do not count
+		slow motion and hitstop included, not measured in Training
+		damage: the hit's own x the form's rate, before combo scaling
+		SP / FS: on hit (on block); '-': not in the data
+		projectiles and knockdowns: no advantage number
+
+Nnoitora Gilga:
+	Data :
+		press Confirm to open the page: stats first, then every move
+		L1 / R1: Base, Awakening
+	From the game data :
+		frames: the opponent's, counted as the game runs the move
+		time stops (TIME STOP): its frozen frames do not count
+		slow motion and hitstop included, not measured in Training
+		damage: the hit's own x the form's rate, before combo scaling
+		SP / FS: on hit (on block); '-': not in the data
+		projectiles and knockdowns: no advantage number
+
+Grimmjow Jaegerjaquez:
+	Data :
+		press Confirm to open the page: stats first, then every move
+		L1 / R1: Base, Awakening
+	From the game data :
+		frames: the opponent's, counted as the game runs the move
+		time stops (TIME STOP): its frozen frames do not count
+		slow motion and hitstop included, not measured in Training
+		damage: the hit's own x the form's rate, before combo scaling
+		SP / FS: on hit (on block); '-': not in the data
+		projectiles and knockdowns: no advantage number
+
+Szayelaporro Granz:
+	Data :
+		press Confirm to open the page: stats first, then every move
+		L1 / R1: Base, Awakening
+	From the game data :
+		frames: the opponent's, counted as the game runs the move
+		time stops (TIME STOP): its frozen frames do not count
+		slow motion and hitstop included, not measured in Training
+		damage: the hit's own x the form's rate, before combo scaling
+		SP / FS: on hit (on block); '-': not in the data
+		projectiles and knockdowns: no advantage number
+
+Isane Kotetsu:
+	Data :
+		press Confirm to open the page: stats first, then every move
+		L1 / R1: Base, Awakening
+	From the game data :
+		frames: the opponent's, counted as the game runs the move
+		time stops (TIME STOP): its frozen frames do not count
+		slow motion and hitstop included, not measured in Training
+		damage: the hit's own x the form's rate, before combo scaling
+		SP / FS: on hit (on block); '-': not in the data
+		projectiles and knockdowns: no advantage number
+
+Aaroniero Arruruerie:
+	Data :
+		press Confirm to open the page: stats first, then every move
+		L1 / R1: Base, Awakening
+	From the game data :
+		frames: the opponent's, counted as the game runs the move
+		time stops (TIME STOP): its frozen frames do not count
+		slow motion and hitstop included, not measured in Training
+		damage: the hit's own x the form's rate, before combo scaling
+		SP / FS: on hit (on block); '-': not in the data
+		projectiles and knockdowns: no advantage number
+
+Nelliel Tu Odelschwanck:
+	Data :
+		press Confirm to open the page: stats first, then every move
+		L1 / R1: Base, Awakening
+	From the game data :
+		frames: the opponent's, counted as the game runs the move
+		time stops (TIME STOP): its frozen frames do not count
+		slow motion and hitstop included, not measured in Training
+		damage: the hit's own x the form's rate, before combo scaling
+		SP / FS: on hit (on block); '-': not in the data
+		projectiles and knockdowns: no advantage number
+
+Ichibe Hyosube:
+	Data :
+		press Confirm to open the page: stats first, then every move
+		L1 / R1: Base, Awakening
+	From the game data :
+		frames: the opponent's, counted as the game runs the move
+		time stops (TIME STOP): its frozen frames do not count
+		slow motion and hitstop included, not measured in Training
+		damage: the hit's own x the form's rate, before combo scaling
+		SP / FS: on hit (on block); '-': not in the data
+		projectiles and knockdowns: no advantage number
+
+Ichigo Kurosaki (Thousand-Year Blood War):
+	Data :
+		press Confirm to open the page: stats first, then every move
+		L1 / R1: Base, Awakening
+	From the game data :
+		frames: the opponent's, counted as the game runs the move
+		time stops (TIME STOP): its frozen frames do not count
+		slow motion and hitstop included, not measured in Training
+		damage: the hit's own x the form's rate, before combo scaling
+		SP / FS: on hit (on block); '-': not in the data
+		projectiles and knockdowns: no advantage number
+
+Yhwach:
+	Data :
+		press Confirm to open the page: stats first, then every move
+		L1 / R1: Base, Awakening, Reawakening
+	From the game data :
+		frames: the opponent's, counted as the game runs the move
+		time stops (TIME STOP): its frozen frames do not count
+		slow motion and hitstop included, not measured in Training
+		damage: the hit's own x the form's rate, before combo scaling
+		SP / FS: on hit (on block); '-': not in the data
+		projectiles and knockdowns: no advantage number
+
+Ryuken Ishida:
+	Data :
+		press Confirm to open the page: stats first, then every move
+		L1 / R1: Base, Awakening
+	From the game data :
+		frames: the opponent's, counted as the game runs the move
+		time stops (TIME STOP): its frozen frames do not count
+		slow motion and hitstop included, not measured in Training
+		damage: the hit's own x the form's rate, before combo scaling
+		SP / FS: on hit (on block); '-': not in the data
+		projectiles and knockdowns: no advantage number

@@ -1,0 +1,4 @@
+# An ADVENTURE event's route: the Starrk rework's "1 vs. #1" (change 731; the dev build's copy, Starrk 33).
+# realm, then one node per pin: node <row> <column> fight|story key=value ... [name=<rest>]
+realm hueco
+node 1 0 fight chara=33 cos=cos_02 stage=25 konpaku=11 atk=111 form=1 cpu=10 nodrop=1 bgm=bgm_pl033_evo name=Coyote Starrk

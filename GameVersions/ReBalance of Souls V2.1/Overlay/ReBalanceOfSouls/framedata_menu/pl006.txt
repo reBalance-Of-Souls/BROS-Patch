@@ -1,0 +1,61 @@
+# Tutorial > DATA, Kisuke Urahara -- replay.dll (replay_fdwiki.c) reads this file at the character's opening.
+# Generated 2026-12-08 by tools/framedata/mk_framedata_menu.py from the V2.0 data (Script/Action/pl006.tadjpkg + .tcmbpkg,
+#   Script/CharaStatus.fsv, Script/CommonParam.fsv); the rows (name, input, image, tags) are the previous page's.
+#   Frames are the OPPONENT's frames, counted tick by tick as the game runs the move: its SlowMotionRate, a time stop
+#   (ObjectSpeedChange: the opponent frozen, those frames do not count; tag TIME STOP = the move's ticks it holds it),
+#   a world slow-down (WorldSpeedChange, tag SLOW), hitstop on block / hit. An attack window's last frame is not active.
+#   Each figure rounded half up (a move active inside its own time stop: startup 0). Training's Framedata numbers and
+#   the hitbox page's frame meter (framedata.dll) count the same way.
+#   '-' = not in the data (projectile advantage, grabs on block, a move's held / timed parts). Plugins that change a
+#   move at run time (replay / character DLLs) are not in it.
+# [Stats] / [Stats: Row name~Nom]: label (English~Francais) | Base | Awakening | Reawakening ; a line without values = a heading.
+# [Base] / [Awakening] / [Reawakening]: name | input | image | damage | startup | active | recovery | on block | on hit | SP | FS | tags
+
+[Stats]
+Health~Santé | | |
+HP~PV | 9500 | 11500 | 
+Konpaku | 9 | 9 | 
+Guard HP~PV de garde | 8000 | 8000 | 
+Stun HP~PV d'étourdissement | 2000 | 2000 | 
+Fighting Spirit needed~Fighting Spirit requis | | |
+Base -> Awakening~Base -> Éveil | 3.00 | 3.00 | 
+Awakening -> Kikon Channel~Éveil -> Canalisation de Kikon | 3.00 | 3.00 | 
+Attack and resistance~Attaque et résistance | | |
+Damage dealt~Dégâts infligés | x1.00 | x1.20 | 
+Damage taken~Dégâts reçus | x1.00 | x1.00 | 
+Guts rank~Rang de guts | 1 (x0.56 <= 30% HP) | 1 (x0.56 <= 30% HP) | 
+
+[Stats: Movement~Déplacements]
+Steps (one dash press)~Steps (un appui sur dash) | | |
+Forward step: total / attack from~Step avant : total / attaque dès | 28 / 14 | 28 / 14 | 
+Back step: total / attack from~Step arrière : total / attaque dès | 40 / 23 | 40 / 23 | 
+Back step: invincible~Step arrière : invincible | 3-11 | 3-11 | 
+Back step: no Breaker/Reverse~Step arrière : ni Breaker ni Reverse | 0-22 | 0-22 | 
+Side step: total / attack from~Step latéral : total / attaque dès | 30 / 23 | 30 / 23 | 
+Side step: dodges strikes/shots~Step latéral : esquive coups/tirs | - / 0-13 | - / 0-13 | 
+[Base]
+Light 1 | Light | lo01 | 300 | 7 | 5 | 29 | -2 | +2 | 3 (1.5) | 0.025 (0.01) | 
+Light 2 | Light > Light | lo02 | 200x2 | 10 | 18 | 27 | -4 | -2 | 3.5 (1.75) | 0.05 (0.02) | 
+Light 3 | Light > Light > Light | lo03 | 400 | 14 | 2 | 27 | -4 | +2 | 6 (3) | 0.025 (0.01) | 
+Heavy | Heavy | hi01 | 500 | 19 | 3 | 47 | -19 | -13 | 2.25 (1.125) | 0.05 (0.02) | 
+Light > Heavy | Light > Heavy | hi02 | 450x2+650 | 13 | 7 | 44 | -19 | KD | 4 (2) | 0.062 (0.025) | 
+Heavy Byakurai | Forward + Heavy | hi03 | 200x2 | 28 | - | 49 | - | - | 2 (1) | 0.037 (0.015) | 
+Dash Attack | Dash > Light | da01 | 300 | 13 | 6 | 17 | +4 | +10 | 1.5 (0.75) | 0.037 (0.015) | 
+Breaker | Breaker | gr01 | 750 | 5 | 1 | 70 | Throw | +15 | 5 | 0.25 | 
+Kamisori Benihime | SP + Heavy | sp01 | 500x3 | 22 | - | 44 | - | - | - | 0.112 (0.045) | TIME STOP 1-39
+Kikon Strike | Kikon | kikon | 1200 | 34 | 4 | 47 | -30 | KD | 1.2 (0.6) | 0.1 (0.04) | 
+Kikon Strike (combo) | Light > Heavy > Kikon | sp_overatk01_u1 | 600 | 16 | 4 | 47 | -30 | KD | 0.8 (0.4) | 0.1 (0.04) | TIME STOP 8-25
+Are you prepared? | SP + Signature | sp02 | - | - | - | 12 | - | - | - | - | POWER-UP, TIME STOP 1-69
+[Awakening]
+Light 1 | Light | evo_lo01 | 360 | 7 | 5 | 29 | -2 | +2 | 3 (1.5) | 0.038 (0.015) | 
+Light 2 | Light > Light | evo_lo02 | 240x2 | 10 | 18 | 27 | -4 | -2 | 3.5 (1.75) | 0.038 (0.015) | 
+Light 3 | Light > Light > Light | evo_lo03 | 480 | 14 | 2 | 27 | -4 | +2 | 6 (3) | 0.019 (0.007) | 
+Heavy | Heavy | evo_hi01 | 600 | 19 | 3 | 47 | -19 | -13 | 2.25 (1.125) | 0.019 (0.007) | 
+Light > Heavy | Light > Heavy | evo_hi02 | 540x2+780 | 13 | 7 | 44 | -19 | KD | 4 (2) | 0.047 (0.019) | 
+Heavy Byakurai | Forward + Heavy | evo_hi03 | 240x2 | 28 | - | 38 | - | - | 2 (1) | 0.028 (0.011) | 
+Dash Attack | Dash > Light | evo_da01 | 360 | 13 | 6 | 17 | +4 | +10 | 1.5 (0.75) | 0.028 (0.011) | 
+Breaker | Breaker | evo_gr01 | 900 | 5 | 1 | 70 | Throw | +15 | 5 | 0.188 | 
+Kamisori Benihime | SP + Heavy | evo_sp01 | 600x3 | 22 | - | 44 | - | - | - | 0.084 (0.034) | TIME STOP 1-39
+Kikon Strike | Kikon | evo_kikon | 1440 | 34 | 4 | 47 | -30 | KD | 1.2 (0.6) | 0.075 (0.03) | 
+Kikon Strike (combo) | Light > Heavy > Kikon | evo_sp_overatk01_u1 | 720 | 16 | 4 | 47 | -30 | KD | 0.8 (0.4) | 0.075 (0.03) | TIME STOP 8-25
+Are you prepared? | SP + Signature | evo_sp02 | - | - | - | 12 | - | - | - | - | POWER-UP, TIME STOP 1-69

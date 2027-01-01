@@ -1,0 +1,71 @@
+# Tutorial > DATA, Ichibe Hyosube -- replay.dll (replay_fdwiki.c) reads this file at the character's opening.
+# Generated 2026-12-24 by tools/framedata/mk_framedata_menu.py from the V2.0 data (Script/Action/pl050.tadjpkg + .tcmbpkg,
+#   Script/CharaStatus.fsv, Script/CommonParam.fsv); the rows (name, input, image, tags) are the previous page's.
+#   Frames are the OPPONENT's frames, counted tick by tick as the game runs the move: its SlowMotionRate, a time stop
+#   (ObjectSpeedChange: the opponent frozen, those frames do not count; tag TIME STOP = the move's ticks it holds it),
+#   a world slow-down (WorldSpeedChange, tag SLOW), hitstop on block / hit. An attack window's last frame is not active.
+#   Each figure rounded half up (a move active inside its own time stop: startup 0). Training's Framedata numbers and
+#   the hitbox page's frame meter (framedata.dll) count the same way.
+#   '-' = not in the data (projectile advantage, grabs on block, a move's held / timed parts). Plugins that change a
+#   move at run time (replay / character DLLs) are not in it.
+# [Stats] / [Stats: Row name~Nom]: label (English~Francais) | Base | Awakening | Reawakening ; a line without values = a heading.
+# [Base] / [Awakening] / [Reawakening]: name | input | image | damage | startup | active | recovery | on block | on hit | SP | FS | tags
+
+[Stats]
+Health~Santé | | |
+HP~PV | 10000 | 12000 | 
+Konpaku | 9 | 9 | 
+Guard HP~PV de garde | 7500 | 7500 | 
+Stun HP~PV d'étourdissement | 2000 | 2000 | 
+Fighting Spirit needed~Fighting Spirit requis | | |
+Base -> Awakening~Base -> Éveil | 3.60 | 3.60 | 
+Awakening -> Kikon Channel~Éveil -> Canalisation de Kikon | 3.25 | 3.25 | 
+Attack and resistance~Attaque et résistance | | |
+Damage dealt~Dégâts infligés | x1.00 | x1.20 | 
+Damage taken~Dégâts reçus | x1.00 | x1.00 | 
+Guts rank~Rang de guts | 3 (x0.48 <= 30% HP) | 3 (x0.48 <= 30% HP) | 
+
+[Stats: Movement~Déplacements]
+Steps (one dash press)~Steps (un appui sur dash) | | |
+Forward step: total / attack from~Step avant : total / attaque dès | 40 / 26 | 36 / 16 | 
+Back step: total / attack from~Step arrière : total / attaque dès | 50 / 40 | 50 / 33 | 
+Back step: invincible~Step arrière : invincible | 3-19 | 0-11 | 
+Back step: no Breaker/Reverse~Step arrière : ni Breaker ni Reverse | 0-24 | 12-32 | 
+Side step: total / attack from~Step latéral : total / attaque dès | 42 / 30 | 30 / 22 | 
+Side step: dodges strikes/shots~Step latéral : esquive coups/tirs | 5-16 / 0-20 | 5-16 / 0-20 | 
+[Base]
+Light 1 | Light | lo01 | 300 | 8 | 4 | 27 | +3 | +4 | 3.3 (1.65) | 0.025 (0.01) | 
+Heavy | Heavy | hi01 | 500 | 19 | 3 | 34 | -6 | +2 | 2 (1) | 0.05 (0.02) | 
+Back Sweep Kick | Forward + Heavy | hi03 | 700 | 24 | 9 | 29 | -5 | +3 | 2.5 (1.25) | 0.05 (0.02) | 
+Darkness, My Power | Signature | ex01 | 250 | 24 | 4 | 37 | -4 | 0 | 2 (1) | 0.05 (0.02) | 
+Signature > Light | Signature > Light | lo02 | 500 | 14 | 3 | 31 | -2 | +4 | 4.4 (2.2) | 0.025 (0.01) | 
+Signature > Heavy | Signature > Heavy | hi02 | 300x3 | 21 | 32 | 35 | -9 | +6 | 2.25 (1.125) | 0.05 (0.02) | 
+Darkness, My Power 2 | Signature > Signature | ex02 | 80x5 | 14 | 44 | 39 | -12 | +6 | 1.15 (0.575) | 0.25 (0.1) | 
+Signature > Light > Heavy | Signature > Light > Heavy | hi02_1 | 250x2 | 14 | 18 | 31 | -13 | +8 | 1.5 (0.75) | 0.025 (0.01) | 
+Darkness, My Power 3 | Signature > Light > Signature | ex03 | 600 | 28 | 5 | 34 | -12 | KD | 4 (2) | 0.05 (0.02) | 
+Signature > Light > Light | Signature > Light > Light | lo03 | 300+400 | 10 | 18 | 33 | -4 | +4 | 6.6 (3.3) | 0.25 (0.1) | 
+Signature > Light > Heavy (on whiff) | Signature > Light > Heavy > on whiff | hi02_2 | 800 | 12 | 6 | 61 | -30 | KD | 2 (1) | 0.025 (0.01) | 
+Dash Attack | Dash > Light | da01 | 350 | 10 | 4 | 23 | -1 | +2 | 4 (2) | 0.037 (0.015) | 
+Breaker | Breaker | gr01 | 750 | 5 | 1 | 70 | Throw | +15 | 1.5 | 0.25 | 
+Rasetsui | SP + Heavy | sp01 | 400 | 82 | 7 | 61 | -43 | +13 | - | - | TIME STOP 1-39
+Rasetsui (on hit) | SP + Heavy > on hit | sp_atk01_4 | 400x7+1800 | 35 | 159 | 47 | -29 | KD | - | - | 
+Kikon Strike | Kikon | kikon | 1200 | 34 | 4 | 47 | -30 | KD | 1.2 (0.6) | 0.1 (0.04) | 
+Futen Taisatsuryo: Eisho | SP + Signature | sp02 | - | - | - | 10 | - | - | - | - | POWER-UP, TIME STOP 10-109
+[Awakening]
+Light 1 | Light | evo_lo01 | 360 | 8 | 4 | 27 | +3 | +4 | 3.3 (1.65) | 0.019 (0.007) | 
+Heavy | Heavy | evo_hi01 | 1080 | 19 | 3 | 34 | -6 | +2 | 2 (1) | 0.038 (0.015) | 
+Back Sweep Kick | Forward + Heavy | evo_hi03 | 840 | 24 | 9 | 29 | -5 | +13 | 2.5 (1.25) | 0.038 (0.015) | 
+Darkness, My Power | Signature | evo_ex01 | 300 | 24 | 4 | 37 | -4 | 0 | 2 (1) | 0.038 (0.015) | 
+Signature > Light | Signature > Light | evo_lo02 | 600 | 14 | 3 | 31 | -2 | +4 | 4.3 (2.15) | 0.019 (0.007) | 
+Darkness, My Power 2 | Signature > Signature | evo_ex02 | 96x5 | 14 | 44 | 39 | -12 | +6 | 1.15 (0.575) | 0.188 (0.075) | 
+Signature > Heavy | Signature > Heavy | evo_hi02 | 360x3 | 21 | 32 | 35 | -9 | +6 | 2.25 (1.125) | 0.038 (0.015) | 
+Signature > Light > Heavy | Signature > Light > Heavy | evo_hi02_1 | 300+180x3+300 | 7 | 40 | 29 | -13 | +28 | 3 (1.5) | 0.023 (0.009) | 
+Darkness, My Power 3 | Signature > Light > Signature | evo_ex03 | 300x3 | 18 | 34 | 35 | -11 | KD | 4.5 (2.25) | 0.038 (0.015) | 
+Signature > Light > Light | Signature > Light > Light | evo_lo03 | 240+480+240+360 | 10 | 44 | 31 | -4 | +4 | 11 (5.5) | 0.188 (0.075) | 
+Signature > Light > Heavy (on hit) | Signature > Light > Heavy > on hit | evo_hi02_2 | 960 | 12 | 6 | 61 | -30 | KD | 2 (1) | 0.019 (0.007) | 
+Dash Attack | Dash > Light | evo_da01 | 420 | 10 | 4 | 23 | -1 | +2 | 4 (2) | 0.028 (0.011) | 
+Breaker | Breaker | evo_gr01 | 900 | 5 | 1 | 70 | Throw | +15 | 1.5 | 0.188 | 
+Rasetsui | SP + Heavy | evo_sp01 | 480 | 82 | 7 | 61 | -43 | +13 | - | - | TIME STOP 1-39
+Rasetsui (on hit) | SP + Heavy > on hit | evo_sp_atk01_4 | 480x7+3360 | 35 | 185 | 54 | -38 | KD | - | - | 
+Kikon Strike | Kikon | evo_kikon | 1440 | 34 | 4 | 47 | -30 | KD | 1.2 (0.6) | 0.075 (0.03) | 
+Futen Taisatsuryo: Eisho | SP + Signature | evo_sp02 | - | - | - | 10 | - | - | - | - | POWER-UP, TIME STOP 10-109

@@ -1,0 +1,10 @@
+# Eclipse Skins -- hidden on the costume picker until UP UP DOWN DOWN UP DOWN UP.
+# Written by DataChakka (Characters > Costumes). Read by dcreborn.dll 0.30.0+.
+# eclipse <character> <position on the picker, 1 = first>
+eclipse pl018 6
+eclipse pl007 7
+eclipse pl007 8
+eclipse pl007 9
+# --- Coyote Starrk (pl033), Starrk Rework: cos_03 Ohkora - The Chosen, cos_04 Ohkora - The Chosen BR (Beyond Resurreccion)
+eclipse pl033 4
+eclipse pl033 5

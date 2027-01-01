@@ -1,0 +1,95 @@
+# news.dll content, written by BalanceLeadTools/news/build_news.py -- do not edit by hand
+# id (ours >= 9100000) / date / title / video (optional URL) / link <body line> <x0> <x1> <URL> (clickable, 1080p px)
+# / body = every line up to the next id
+id 9100001
+date 2026-12-06
+title Byakuya rework v2
+video https://www.youtube.com/watch?v=xJR-GLFNJtA
+body
+Base and Evo :
+  Byakurai (tilt) :
+    now properly aims at the opponent regardless of their
+      elevation
+Base :
+  sp1 (petals) :
+    unsafe on block
+Evo :
+  sakura gauge :
+    a gauge now shows the time left in petal form
+
+  now starts in petals stance
+
+  Petals stance :
+    heavy 2 :
+      recovery : 85->93
+      guard damage : 200->150
+
+    new SP1 : Ikka Issen
+      similar to his old petals sp1 but the damage is
+        based on the amount of sakura gauge left (more
+        sakura gauge = more damage)
+      if sig is pressed during the sp1 :
+        byakuya will do an alternative sp move instead
+          that will make him regain 25% of his sakura
+          gauge instead of turning him back into sword
+          mode
+    sp2 gokei :
+      startup : 58->30
+      damage is increased based on the amount of sakura
+        gauge left
+
+  Swords stance :
+    Light 1 :
+      damage : 400->350
+    Heavy 1 :
+      damage : 600->400
+
+    Tilt :
+      new tilt instead of byakurai
+      Tenkoken :
+        same range as byakurai
+        range is unlimited when the opponent is in hitstun
+
+        a wave of sword falls on the opponent position, if
+          they are out of range they fall at the position
+          of the move's maximum range
+        by holding tilt :
+          2 waves of swords will fall instead, can be step
+            cancel on hit
+
+        like byakurai, the move can be step cancel during
+          the uncharged version animation
+
+    SP1 :
+      new visual animation
+      range shortened by half
+      if used while the opponent is in hitstun :
+        range increased by 100%
+
+    SP2 :
+      Ikka senjinka :
+        new visual animation
+
+  Signature :
+    Senka is now a lunging blockable strike instead of a
+      command grab
+id 9100002
+date 2026-12-06
+title Bleach Rebalance of Souls 2.0 update
+video https://www.youtube.com/watch?v=xJR-GLFNJtA
+link 7 894 1261 https://eclipseworks.org/
+link 9 891 1467 https://discord.com/invite/s3y9GauhyS
+link 11 885 1328 https://x.com/rebalanceofsoul
+body
+Our big 2.0 update is finally out! In this, you will find
+a bunch of additions to the Training mode, Singleplayer
+content, lots of QoL changes, more than 50 new Skins, new
+playable Maps, new modes, special skins called Reborn
+Characters and last but not least, Zangetsu as a playable
+character!
+
+Our website : https://eclipseworks.org/
+
+Our Discord : https://discord.com/invite/s3y9GauhyS
+
+Our Twitter : https://x.com/rebalanceofsoul

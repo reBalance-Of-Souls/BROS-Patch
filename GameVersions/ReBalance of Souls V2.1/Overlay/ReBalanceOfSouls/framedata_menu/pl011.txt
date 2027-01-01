@@ -1,0 +1,64 @@
+# Tutorial > DATA, Shuhei Hisagi -- replay.dll (replay_fdwiki.c) reads this file at the character's opening.
+# Generated 2026-12-25 by tools/framedata/mk_framedata_menu.py from the V2.0 data (Script/Action/pl011.tadjpkg + .tcmbpkg,
+#   Script/CharaStatus.fsv, Script/CommonParam.fsv); the rows (name, input, image, tags) are the previous page's.
+#   Frames are the OPPONENT's frames, counted tick by tick as the game runs the move: its SlowMotionRate, a time stop
+#   (ObjectSpeedChange: the opponent frozen, those frames do not count; tag TIME STOP = the move's ticks it holds it),
+#   a world slow-down (WorldSpeedChange, tag SLOW), hitstop on block / hit. An attack window's last frame is not active.
+#   Each figure rounded half up (a move active inside its own time stop: startup 0). Training's Framedata numbers and
+#   the hitbox page's frame meter (framedata.dll) count the same way.
+#   '-' = not in the data (projectile advantage, grabs on block, a move's held / timed parts). Plugins that change a
+#   move at run time (replay / character DLLs) are not in it.
+# [Stats] / [Stats: Row name~Nom]: label (English~Francais) | Base | Awakening | Reawakening ; a line without values = a heading.
+# [Base] / [Awakening] / [Reawakening]: name | input | image | damage | startup | active | recovery | on block | on hit | SP | FS | tags
+
+[Stats]
+Health~Santé | | |
+HP~PV | 9500 | 12000 | 
+Konpaku | 9 | 9 | 
+Guard HP~PV de garde | 8000 | 8000 | 
+Stun HP~PV d'étourdissement | 2000 | 2000 | 
+Fighting Spirit needed~Fighting Spirit requis | | |
+Base -> Awakening~Base -> Éveil | 3.00 | 3.00 | 
+Awakening -> Kikon Channel~Éveil -> Canalisation de Kikon | 3.00 | 3.00 | 
+Attack and resistance~Attaque et résistance | | |
+Damage dealt~Dégâts infligés | x1.00 | x1.00 | 
+Damage taken~Dégâts reçus | x1.00 | x1.00 | 
+Guts rank~Rang de guts | 1 (x0.56 <= 30% HP) | 1 (x0.56 <= 30% HP) | 
+
+[Stats: Movement~Déplacements]
+Steps (one dash press)~Steps (un appui sur dash) | | |
+Forward step: total / attack from~Step avant : total / attaque dès | 27 / 16 | 27 / 16 | 
+Back step: total / attack from~Step arrière : total / attaque dès | 40 / 26 | 40 / 26 | 
+Back step: invincible~Step arrière : invincible | 4-15 | 4-15 | 
+Back step: no Breaker/Reverse~Step arrière : ni Breaker ni Reverse | 0-35 | 0-35 | 
+Side step: total / attack from~Step latéral : total / attaque dès | 32 / 20 | 34 / 20 | 
+Side step: dodges strikes/shots~Step latéral : esquive coups/tirs | 5-11 / 0-12 | 5-11 / 0-12 | 
+[Base]
+Light 1 | Light | lo01 | 250 | 8 | 3 | 22 | -2 | 0 | 4 (2) | 0.025 (0.01) | 
+Light 2 | Light > Light | lo02 | 400 | 13 | 2 | 33 | -2 | 0 | 3 (1.5) | 0.05 (0.02) | 
+Light 3 | Light > Light > Light | lo03 | 400 | 14 | 2 | 37 | -4 | -2 | 7 (3.5) | 0.05 (0.02) | 
+Heavy | Heavy | hi01 | 375 | 15 | 4 | 42 | -21 | -17 | 2 (1) | 0.05 (0.02) | 
+Light > Heavy | Light > Heavy | hi02 | 425x2+500 | 12 | 32 | 37 | -15 | KD | 4 (2) | 0.05 (0.02) | 
+Sliding | Forward + Heavy | hi03 | 150+300 | 10 | 26 | 32 | -8 | +5 | 2.5 (1.25) | 0.037 (0.015) | 
+Hado Number 58: Tenran (charged) | Hold Signature | ex01c | 150x4 | 20 | - | - | - | - | 2 (1) | 0.025 (0.01) | 
+Dash Attack | Dash > Light | da01 | 300 | 12 | 4 | 23 | -4 | +4 | 1.5 (0.75) | 0.037 (0.015) | 
+Breaker | Breaker | gr01 | 750 | 5 | 1 | 70 | Throw | +15 | 5 | 0.25 | 
+Hado Number 31: Shakkaho | SP + Heavy | sp01 | 1200 | 10 | - | 44 | - | - | - | - | TIME STOP 1-39
+Kikon Strike | Kikon | kikon | 1200 | 34 | 4 | 47 | -30 | KD | 1.2 (0.6) | 0.1 (0.04) | 
+A Warrior's Poise | SP + Signature | sp02 | - | - | - | 72 | - | - | - | - | POWER-UP, TIME STOP 1-59
+[Awakening]
+Light 1 | Light | evo_lo01 | 250 | 8 | 3 | 22 | -2 | 0 | 4 (2) | 0.019 (0.007) | 
+Light 2 | Light > Light | evo_lo02 | 400 | 13 | 2 | 25 | -4 | -2 | 3 (1.5) | 0.019 (0.007) | 
+Light 3 | Light > Light > Light | evo_lo03 | 400 | 14 | 2 | 25 | -4 | +4 | 7 (3.5) | 0.019 (0.007) | 
+Heavy | Heavy | evo_hi01 | 175+200 | 15 | 6 | 52 | -29 | -25 | 2 (1) | 0.038 (0.015) | 
+Light > Heavy | Light > Heavy | evo_hi02 | 75x5+500+700 | 14 | 36 | 43 | -21 | KD | 4 (2) | 0.052 (0.021) | 
+Heavy > Light | Heavy > Light | evo_lo04 | 400 | 16 | 2 | 33 | -4 | 0 | 3 (1.5) | 0.019 (0.007) | 
+Heavy > Light > Light | Heavy > Light > Light | evo_lo05 | 400 | 16 | 2 | 35 | -4 | 0 | 7 (3.5) | 0.019 (0.007) | 
+Sliding | Forward + Heavy | evo_hi03 | 150+300 | 10 | 26 | 32 | -8 | +5 | 2.5 (1.25) | 0.028 (0.011) | 
+Hado Number 58: Tenran (charged) | Hold Signature | evo_ex01c | 150x4 | 20 | - | - | - | - | 2 (1) | 0.019 (0.007) | 
+Dash Attack | Dash > Light | evo_da01 | 100x3 | 12 | 6 | 21 | 0 | +5 | 2.75 (1.375) | 0.028 (0.011) | 
+Breaker | Breaker | evo_gr01 | 750 | 5 | 1 | 70 | Throw | +15 | 5 | 0.188 | 
+Hado Number 31: Shakkaho | SP + Heavy | evo_sp01 | 1200 | 10 | - | 44 | - | - | - | - | TIME STOP 1-39
+Kikon Strike | Kikon | evo_kikon | 1200 | 34 | 4 | 47 | -30 | KD | 1.2 (0.6) | 0.075 (0.03) | 
+Kikon Strike (combo) | Light > Heavy > Kikon | evo_sp_overatk01_u1 | 600 | 16 | 4 | 47 | -30 | KD | 0.8 (0.4) | 0.075 (0.03) | TIME STOP 8-25
+A Warrior's Poise | SP + Signature | evo_sp02 | - | - | - | 72 | - | - | - | - | POWER-UP, TIME STOP 1-59

@@ -1,0 +1,70 @@
+# Tutorial > DATA, Rukia Kuchiki -- replay.dll (replay_fdwiki.c) reads this file at the character's opening.
+# Generated 2026-12-08 by tools/framedata/mk_framedata_menu.py from the V2.0 data (Script/Action/pl010.tadjpkg + .tcmbpkg,
+#   Script/CharaStatus.fsv, Script/CommonParam.fsv); the rows (name, input, image, tags) are the previous page's.
+#   Frames are the OPPONENT's frames, counted tick by tick as the game runs the move: its SlowMotionRate, a time stop
+#   (ObjectSpeedChange: the opponent frozen, those frames do not count; tag TIME STOP = the move's ticks it holds it),
+#   a world slow-down (WorldSpeedChange, tag SLOW), hitstop on block / hit. An attack window's last frame is not active.
+#   Each figure rounded half up (a move active inside its own time stop: startup 0). Training's Framedata numbers and
+#   the hitbox page's frame meter (framedata.dll) count the same way.
+#   '-' = not in the data (projectile advantage, grabs on block, a move's held / timed parts). Plugins that change a
+#   move at run time (replay / character DLLs) are not in it.
+# [Stats] / [Stats: Row name~Nom]: label (English~Francais) | Base | Awakening | Reawakening ; a line without values = a heading.
+# [Base] / [Awakening] / [Reawakening]: name | input | image | damage | startup | active | recovery | on block | on hit | SP | FS | tags
+
+[Stats]
+Health~Santé | | |
+HP~PV | 9000 | 11000 | 
+Konpaku | 9 | 9 | 
+Guard HP~PV de garde | 8500 | 8500 | 
+Stun HP~PV d'étourdissement | 2000 | 2000 | 
+Fighting Spirit needed~Fighting Spirit requis | | |
+Base -> Awakening~Base -> Éveil | 3.00 | 3.00 | 
+Awakening -> Kikon Channel~Éveil -> Canalisation de Kikon | 3.00 | 3.00 | 
+Attack and resistance~Attaque et résistance | | |
+Damage dealt~Dégâts infligés | x1.00 | x1.20 | 
+Damage taken~Dégâts reçus | x1.00 | x1.00 | 
+Guts rank~Rang de guts | 2 (x0.52 <= 30% HP) | 2 (x0.52 <= 30% HP) | 
+
+[Stats: Movement~Déplacements]
+Steps (one dash press)~Steps (un appui sur dash) | | |
+Forward step: total / attack from~Step avant : total / attaque dès | 26 / 10 | 26 / 10 | 
+Back step: total / attack from~Step arrière : total / attaque dès | 33 / 28 | 33 / 28 | 
+Back step: invincible~Step arrière : invincible | 3-9 | 3-9 | 
+Back step: no Breaker/Reverse~Step arrière : ni Breaker ni Reverse | 0-22 | 0-22 | 
+Side step: total / attack from~Step latéral : total / attaque dès | 30 / 22 | 30 / 22 | 
+Side step: dodges strikes/shots~Step latéral : esquive coups/tirs | 5-8 / 0-8 | 5-8 / 0-8 | 
+[Base]
+Light 1 | Light | lo01 | 250 | 6 | 3 | 24 | -4 | -2 | 3 (1.5) | 0.025 (0.01) | 
+Light 2 | Light > Light | lo02 | 350 | 10 | 2 | 25 | -4 | -2 | 3 (1.5) | 0.025 (0.01) | 
+Light 3 | Light > Light > Light | lo03 | 400 | 14 | 2 | 25 | -4 | -2 | 5 (2.5) | 0.025 (0.01) | 
+Heavy | Heavy | hi01 | 425 | 13 | 3 | 34 | -11 | -6 | 2 (1) | 0.05 (0.02) | 
+Light > Heavy | Light > Heavy | hi02 | 450x2+500 | 14 | 11 | 36 | -10 | KD | 4 (2) | 0.056 (0.022) | 
+Rush Slash | Forward + Heavy | hi03 | 150+250 | 23 | 15 | 36 | -8 | -6 | 3.5 (1.75) | 0.05 (0.02) | 
+Hado Number 31: Shakkaho (charged) | Hold Signature | ex01c | 250x3 | 32 | - | 42 | - | - | 3 (1.5) | 0.056 (0.022) | 
+Hado Number 31: Shakkaho | Signature | ex01 | 150 | 20 | - | 39 | - | - | 1 (0.5) | 0.013 (0.005) | 
+Hado Number 31: Shakkaho 2 | Signature > Signature | ex01_3 | 150 | 12 | - | 40 | - | - | 1.5 (0.75) | 0.013 (0.005) | 
+Dash Attack | Dash > Light | da01 | 225 | 13 | 3 | 28 | -10 | -4 | 2.5 (1.25) | 0.037 (0.015) | 
+Breaker | Breaker | gr01 | 750 | 5 | 1 | 70 | Throw | +15 | 5 | 0.25 | 
+Hado Number 4: Byakurai | SP + Heavy | sp01 | 1600 | 21 | - | 67 | - | - | - | - | INV 0-40, TIME STOP 1-39
+Hado Number 33: Sokatsui | SP + Signature | sp02 | 400 | 16 | 3 | 43 | -25 | +75 | - | - | TIME STOP 1-59
+Hado Number 33: Sokatsui (on hit) | SP + Signature > on hit | sp_atk02_1 | 500x4+800 | 62 | 6 | 53 | -33 | KD | - | - | 
+Kikon Strike | Kikon | kikon | 1200 | 34 | 4 | 47 | -30 | KD | 1.2 (0.6) | 0.1 (0.04) | 
+Kikon Strike (combo) | Light > Heavy > Kikon | sp_overatk01_u1 | 600 | 16 | 4 | 47 | -30 | KD | 0.4 (0.2) | 0.1 (0.04) | TIME STOP 8-25
+[Awakening]
+Light 1 | Light | evo_lo01 | 300 | 6 | 3 | 24 | -4 | -2 | 3 (1.5) | 0.019 (0.007) | 
+Light 2 | Light > Light | evo_lo02 | 420 | 10 | 2 | 25 | -4 | -2 | 3 (1.5) | 0.019 (0.007) | 
+Light 3 | Light > Light > Light | evo_lo03 | 480 | 14 | 2 | 25 | -4 | -2 | 5 (2.5) | 0.019 (0.007) | 
+Heavy | Heavy | evo_hi01 | 510 | 13 | 4 | 33 | -11 | -6 | 2 (1) | 0.038 (0.015) | 
+Light > Heavy | Light > Heavy | evo_hi02 | 540x2+600 | 14 | 4 | 43 | -18 | KD | 4 (2) | 0.042 (0.017) | 
+Rush Slash | Forward + Heavy | evo_hi03 | 180+300 | 23 | 15 | 36 | -8 | -6 | 3.5 (1.75) | 0.038 (0.015) | 
+Hado Number 31: Shakkaho (charged) | Hold Signature | evo_ex01c | 300x3 | 32 | - | 52 | - | - | 3 (1.5) | 0.042 (0.017) | 
+Hado Number 31: Shakkaho | Signature | evo_ex01 | 240 | 18 | - | - | - | - | 1.5 (0.75) | 0.009 (0.004) | 
+Hado Number 31: Shakkaho 2 | Signature > Signature | evo_ex01_3 | 360 | 12 | - | 40 | - | - | 1.5 (0.75) | 0.009 (0.004) | 
+Dash Attack | Dash > Light | evo_da01 | 270 | 13 | 3 | 28 | -10 | -4 | 2.5 (1.25) | 0.028 (0.011) | 
+Breaker | Breaker | evo_gr01 | 900 | 5 | 1 | 70 | Throw | +15 | 5 | 0.188 | 
+Somenomai, Tsukishiro | SP + Heavy | evo_sp01 | 1200 | 7 | - | 81 | - | - | - | - | INV 0-40, TIME STOP 1-39, TIME STOP 45-47
+Tsuginomai, Hakuren | SP + Signature | evo_sp02 | 600x4 | 13 | - | 52 | - | - | - | - | TIME STOP 1-83
+Tsuginomai, Hakuren (follow-up) | SP + Signature > Signature | evo_sp_atk02_4 | 480x6 | 61 | - | 60 | - | - | - | - | TIME STOP 1-14
+Tsuginomai, Hakuren (follow-up) 2 | SP + Signature > Signature > Signature | evo_sp_atk02_5 | 480x8 | 48 | - | 77 | - | - | - | - | TIME STOP 1-14
+Kikon Strike | Kikon | evo_kikon | 1440 | 34 | 4 | 47 | -30 | KD | 1.2 (0.6) | 0.075 (0.03) | 
+Kikon Strike (combo) | Light > Heavy > Kikon | evo_sp_overatk01_u1 | 720 | 16 | 4 | 47 | -30 | KD | 0.4 (0.2) | 0.075 (0.03) | TIME STOP 8-25

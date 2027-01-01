@@ -1,0 +1,69 @@
+# Tutorial > DATA, Kaien Shiba -- replay.dll (replay_fdwiki.c) reads this file at the character's opening.
+# Generated 2026-12-08 by tools/framedata/mk_framedata_menu.py from the V2.0 data (Script/Action/pl031.tadjpkg + .tcmbpkg,
+#   Script/CharaStatus.fsv, Script/CommonParam.fsv); the rows (name, input, image, tags) are the previous page's.
+#   Frames are the OPPONENT's frames, counted tick by tick as the game runs the move: its SlowMotionRate, a time stop
+#   (ObjectSpeedChange: the opponent frozen, those frames do not count; tag TIME STOP = the move's ticks it holds it),
+#   a world slow-down (WorldSpeedChange, tag SLOW), hitstop on block / hit. An attack window's last frame is not active.
+#   Each figure rounded half up (a move active inside its own time stop: startup 0). Training's Framedata numbers and
+#   the hitbox page's frame meter (framedata.dll) count the same way.
+#   '-' = not in the data (projectile advantage, grabs on block, a move's held / timed parts). Plugins that change a
+#   move at run time (replay / character DLLs) are not in it.
+# [Stats] / [Stats: Row name~Nom]: label (English~Francais) | Base | Awakening | Reawakening ; a line without values = a heading.
+# [Base] / [Awakening] / [Reawakening]: name | input | image | damage | startup | active | recovery | on block | on hit | SP | FS | tags
+
+[Stats]
+Health~Santé | | |
+HP~PV | 11000 | 13000 | 
+Konpaku | 9 | 9 | 
+Guard HP~PV de garde | 8500 | 8500 | 
+Stun HP~PV d'étourdissement | 2000 | 2000 | 
+Fighting Spirit needed~Fighting Spirit requis | | |
+Base -> Awakening~Base -> Éveil | 3.00 | 3.00 | 
+Awakening -> Kikon Channel~Éveil -> Canalisation de Kikon | 3.00 | 3.00 | 
+Attack and resistance~Attaque et résistance | | |
+Damage dealt~Dégâts infligés | x1.00 | x1.20 | 
+Damage taken~Dégâts reçus | x1.00 | x1.00 | 
+Guts rank~Rang de guts | 4 (x0.44 <= 30% HP) | 4 (x0.44 <= 30% HP) | 
+
+[Stats: Movement~Déplacements]
+Steps (one dash press)~Steps (un appui sur dash) | | |
+Forward step: total / attack from~Step avant : total / attaque dès | 30 / 18 | 30 / 18 | 
+Back step: total / attack from~Step arrière : total / attaque dès | 45 / 36 | 45 / 36 | 
+Back step: invincible~Step arrière : invincible | 3-15 | 3-15 | 
+Back step: no Breaker/Reverse~Step arrière : ni Breaker ni Reverse | 0-20 | 0-20 | 
+Side step: total / attack from~Step latéral : total / attaque dès | 34 / 22 | 34 / 22 | 
+Side step: dodges strikes/shots~Step latéral : esquive coups/tirs | - / 0-16 | - / 0-16 | 
+[Base]
+Light 1 | Light | lo01 | 250 | 7 | 3 | 24 | -4 | -2 | 3 (1.5) | 0.05 (0.02) | 
+Light 2 | Light > Light | lo02 | 400 | 12 | 4 | 25 | -4 | -2 | 2.75 (1.375) | 0.05 (0.02) | 
+Light 3 | Light > Light > Light | lo03 | 450 | 16 | 4 | 31 | -4 | 0 | 6 (3) | 0.05 (0.02) | 
+Heavy | Heavy | hi01 | 350 | 12 | 5 | 52 | -28 | -26 | 2 (1) | 0.05 (0.02) | 
+Light > Heavy | Light > Heavy | hi02 | 250x3+150+750 | 9 | 29 | 47 | -27 | KD | 4.75 (2.375) | 0.075 (0.03) | 
+Kansui (charged) | Hold Forward + Heavy | hi03_3c | 400+100x3 | 52 | 26 | 28 | -4 | +13 | 4 (2) | 0.05 (0.02) | 
+Kansui (follow-up) | Forward + Heavy > auto | hi03_2 | 400 | 5 | 6 | 21 | -4 | 0 | 1.5 (0.75) | 0.05 (0.02) | 
+Wakimizu | Signature | ex01 | 300 | 22 | - | 36 | - | - | 1.75 (0.875) | - | 
+Wakimizu (charged) | Hold Signature | ex01c | 250x2 | 22 | - | 34 | - | - | 5.5 (2.75) | - | 
+Wakimizu (charged) 2 | Hold Signature | ex01_4c | 175x4 | 22 | - | 32 | - | - | 16 (8) | - | 
+Dash Attack | Dash > Light | da01 | 100+200 | 10 | 15 | 29 | -9 | -3 | 1.2 (0.6) | 0.05 (0.02) | 
+Breaker | Breaker | gr01 | 200x2+350 | 5 | 1 | 70 | Throw | +15 | 5 | 0.25 | 
+Sakanami | SP + Heavy | sp01 | 400+250x2+300 | 10 | 28 | 45 | -32 | KD | - | 0.062 (0.025) | DP, TIME STOP 1-39
+Sorei Suiha | SP + Signature | sp02 | 100+300 | 17 | 15 | 36 | -20 | KD | - | 0.013 (0.005) | TIME STOP 1-69
+Kikon Strike | Kikon | kikon | 1200 | 34 | 4 | 47 | -30 | KD | 1.2 (0.6) | 0.1 (0.04) | 
+Kikon Strike (combo) | Light > Heavy > Kikon | sp_overatk01_u1 | 600 | 16 | 4 | 47 | -30 | KD | 0.8 (0.4) | 0.1 (0.04) | TIME STOP 8-25
+[Awakening]
+Light 1 | Light | evo_lo01 | 300 | 7 | 3 | 24 | -4 | -2 | 3 (1.5) | 0.038 (0.015) | 
+Light 2 | Light > Light | evo_lo02 | 480 | 12 | 4 | 25 | -4 | -2 | 2.75 (1.375) | 0.038 (0.015) | 
+Light 3 | Light > Light > Light | evo_lo03 | 540 | 16 | 4 | 31 | -4 | 0 | 6 (3) | 0.038 (0.015) | 
+Heavy | Heavy | evo_hi01 | 420 | 12 | 5 | 52 | -28 | -26 | 2 (1) | 0.038 (0.015) | 
+Light > Heavy | Light > Heavy | evo_hi02 | 300x3+900 | 9 | 29 | 47 | -27 | KD | 4 (2) | 0.047 (0.019) | 
+Kansui (charged) | Hold Forward + Heavy | evo_hi03_3c | 480+120x3 | 52 | 26 | 28 | -4 | +13 | 4 (2) | 0.038 (0.015) | 
+Kansui (follow-up) | Forward + Heavy > auto | evo_hi03_2 | 480 | 5 | 6 | 21 | -4 | 0 | 2.5 (1.25) | 0.038 (0.015) | 
+Wakimizu | Signature | evo_ex01 | 720 | 22 | - | 36 | - | - | 1.75 (0.875) | - | 
+Wakimizu (charged) | Hold Signature | evo_ex01c | 210x4 | 22 | - | 34 | - | - | 16 (8) | - | 
+Wakimizu (charged) 2 | Hold Signature | evo_ex01_3c | 300x2 | 22 | - | 34 | - | - | 5.5 (2.75) | - | 
+Dash Attack | Dash > Light | evo_da01 | 120+240 | 10 | 15 | 29 | -9 | -3 | 2 (1) | 0.038 (0.015) | 
+Breaker | Breaker | evo_gr01 | 240x2+420 | 5 | 1 | 70 | Throw | +15 | 5 | 0.188 | 
+Sakanami | SP + Heavy | evo_sp01 | 480+300x2+360 | 10 | 28 | 45 | -32 | KD | - | 0.047 (0.019) | DP, TIME STOP 1-39
+Sorei Suiha | SP + Signature | evo_sp02 | 120+360 | 17 | 15 | 16 | +4 | KD | - | 0.009 (0.004) | TIME STOP 1-69
+Kikon Strike | Kikon | evo_kikon | 1440 | 34 | 4 | 47 | -30 | KD | 1.2 (0.6) | 0.075 (0.03) | 
+Kikon Strike (combo) | Light > Heavy > Kikon | evo_sp_overatk01_u1 | 720 | 16 | 4 | 47 | -30 | KD | 0.8 (0.4) | 0.075 (0.03) | TIME STOP 8-25

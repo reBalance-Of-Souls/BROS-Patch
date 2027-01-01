@@ -1,0 +1,75 @@
+# Tutorial > DATA, Ryuken Ishida -- replay.dll (replay_fdwiki.c) reads this file at the character's opening.
+# Generated 2026-12-08 by tools/framedata/mk_framedata_menu.py from the V2.0 data (Script/Action/pl053.tadjpkg + .tcmbpkg,
+#   Script/CharaStatus.fsv, Script/CommonParam.fsv); the rows (name, input, image, tags) are the previous page's.
+#   Frames are the OPPONENT's frames, counted tick by tick as the game runs the move: its SlowMotionRate, a time stop
+#   (ObjectSpeedChange: the opponent frozen, those frames do not count; tag TIME STOP = the move's ticks it holds it),
+#   a world slow-down (WorldSpeedChange, tag SLOW), hitstop on block / hit. An attack window's last frame is not active.
+#   Each figure rounded half up (a move active inside its own time stop: startup 0). Training's Framedata numbers and
+#   the hitbox page's frame meter (framedata.dll) count the same way.
+#   '-' = not in the data (projectile advantage, grabs on block, a move's held / timed parts). Plugins that change a
+#   move at run time (replay / character DLLs) are not in it.
+# [Stats] / [Stats: Row name~Nom]: label (English~Francais) | Base | Awakening | Reawakening ; a line without values = a heading.
+# [Base] / [Awakening] / [Reawakening]: name | input | image | damage | startup | active | recovery | on block | on hit | SP | FS | tags
+
+[Stats]
+Health~Santé | | |
+HP~PV | 9000 | 10000 | 
+Konpaku | 9 | 9 | 
+Guard HP~PV de garde | 9000 | 9000 | 
+Stun HP~PV d'étourdissement | 2000 | 2000 | 
+Fighting Spirit needed~Fighting Spirit requis | | |
+Base -> Awakening~Base -> Éveil | 2.75 | 2.75 | 
+Awakening -> Kikon Channel~Éveil -> Canalisation de Kikon | 3.75 | 3.75 | 
+Attack and resistance~Attaque et résistance | | |
+Damage dealt~Dégâts infligés | x1.00 | x1.20 | 
+Damage taken~Dégâts reçus | x1.00 | x1.00 | 
+Guts rank~Rang de guts | 4 (x0.44 <= 30% HP) | 4 (x0.44 <= 30% HP) | 
+
+[Stats: Movement~Déplacements]
+Steps (one dash press)~Steps (un appui sur dash) | | |
+Forward step: total / attack from~Step avant : total / attaque dès | 33 / 22 | 33 / 20 | 
+Back step: total / attack from~Step arrière : total / attaque dès | 42 / 38 | 42 / 38 | 
+Back step: invincible~Step arrière : invincible | 3-13 | 3-13 | 
+Back step: no Breaker/Reverse~Step arrière : ni Breaker ni Reverse | 0-30 | 0-30 | 
+Side step: total / attack from~Step latéral : total / attaque dès | 36 / 27 | 36 / 27 | 
+Side step: dodges strikes/shots~Step latéral : esquive coups/tirs | 6-11 / 0-12 | 6-11 / 0-12 | 
+[Base]
+Light 1 | Light | lo01 | 250 | 8 | 3 | - | - | - | 2 (1) | 0.025 (0.01) | 
+Light 1 (on whiff) | Light > on whiff | lo01_1 | 150x3 | 14 | - | 51 | - | - | 3.2 (1.6) | 0.075 (0.03) | 
+Light 1 (follow-up) | Light > auto | lo01_2 | 200x3 | 20 | - | 32 | - | - | 3 (1.5) | 0.056 (0.022) | 
+Light 2 | Light > Light | lo02 | 400 | 12 | - | 45 | - | - | 3 (1.5) | 0.025 (0.01) | 
+Light 3 | Light > Light > Light | lo03 | 400 | 16 | - | 45 | - | - | 5 (2.5) | 0.025 (0.01) | 
+Heavy | Heavy | hi01 | 450+600 | 24 | - | 49 | - | - | 3 (1.5) | 0.025 (0.01) | 
+Light > Heavy | Light > Heavy | hi02 | 3048 (6 hits) | 16 | - | 64 | - | - | 2 (1) | 0.037 (0.015) | 
+Heavy Shot (charged) | Hold Forward + Heavy | hi03_2c | 800 | 44 | - | 52 | - | - | 1.25 (0.625) | 0.025 (0.01) | 
+Heavy Shot | Forward + Heavy | hi03_1 | 500 | 31 | - | 64 | - | - | 1.5 (0.75) | 0.025 (0.01) | 
+Licht Regen (fully charged) | Hold Signature | ex01c | 100x2 | 102 | - | 46 | - | - | - | - | 
+Licht Regen (charged) | Hold Signature | ex01_2c | 110 | 63 | - | 46 | - | - | - | - | 
+Licht Regen (charged) 2 | Hold Signature | ex01_1c | 150 | 42 | - | 46 | - | - | - | - | 
+Dash Attack | Dash > Light | da01 | 480+400+300 | 16 | - | 42 | - | - | 6 (3) | 0.15 (0.06) | 
+Breaker | Breaker | gr01 | 750 | 5 | 1 | 70 | Throw | KD | 5 | 0.25 | 
+Quincy Arrow | SP + Heavy | sp01 | 600 | 14 | - | 40 | - | - | 1.2 (0.6) | 0.05 (0.02) | TIME STOP 1-39
+Quincy Arrow (on hit) | SP + Heavy > on hit | sp_atk01_1 | 240x5 | 16 | - | 64 | - | - | 6 (3) | 0.25 (0.1) | 
+Kikon Strike | Kikon | kikon | 1200 | 34 | - | 50 | - | - | 1.2 (0.6) | 0.1 (0.04) | 
+Kikon Strike (combo) | Light > Heavy > Kikon | sp_overatk01_u1 | 600 | 16 | - | 62 | - | - | 0.4 (0.2) | 0.1 (0.04) | TIME STOP 8-25
+Seeleschneider | SP + Signature | sp02 | - | - | - | 56 | - | - | - | - | POWER-UP, TIME STOP 1-59
+[Awakening]
+Light 1 | Light | evo_lo01 | 300 | 8 | 3 | - | - | - | 2 (1) | 0.019 (0.007) | 
+Light 1 (on whiff) | Light > on whiff | evo_lo01_1 | 180x3 | 14 | - | 51 | - | - | 3.6 (1.8) | 0.112 (0.045) | 
+Light 1 (follow-up) | Light > auto | evo_lo01_2 | 240x3 | 20 | - | 32 | - | - | 3.6 (1.8) | 0.112 (0.045) | 
+Light 2 | Light > Light | evo_lo02 | 487 | 12 | - | 45 | - | - | 1.2 (0.6) | 0.038 (0.015) | 
+Light 3 | Light > Light > Light | evo_lo03 | 510 | 16 | - | 45 | - | - | 1.2 (0.6) | 0.038 (0.015) | 
+Heavy | Heavy | evo_hi01 | 540+960 | 24 | - | 49 | - | - | 3 (1.5) | 0.019 (0.007) | 
+Light > Heavy | Light > Heavy | evo_hi02 | 3837 (6 hits) | 16 | - | 76 | - | - | 1.5 (0.75) | 0.028 (0.011) | 
+Heavy Shot (charged) | Hold Forward + Heavy | evo_hi03_2c | 960 | 44 | - | 62 | - | - | 7 (3.5) | 0.023 (0.009) | 
+Heavy Shot | Forward + Heavy | evo_hi03_1 | 600 | 31 | - | 64 | - | - | 5 (2.5) | 0.019 (0.007) | 
+Licht Regen (fully charged) | Hold Signature | evo_ex01c | 120x2 | 102 | - | 46 | - | - | - | - | 
+Licht Regen (charged) | Hold Signature | evo_ex01_2c | 132 | 63 | - | 46 | - | - | - | - | 
+Licht Regen (charged) 2 | Hold Signature | evo_ex01_1c | 180 | 42 | - | 46 | - | - | - | - | 
+Dash Attack | Dash > Light | evo_da01 | 576+360+480 | 16 | - | 42 | - | - | 6 (3) | 0.112 (0.045) | 
+Breaker | Breaker | evo_gr01 | 900 | 5 | 1 | 70 | Throw | KD | 5 | 0.188 | 
+Quincy Arrow | SP + Heavy | evo_sp01 | 720 | 14 | - | 40 | - | - | 1.2 (0.6) | 0.038 (0.015) | TIME STOP 1-39
+Quincy Arrow (on hit) | SP + Heavy > on hit | evo_sp_atk01_1 | 288x5 | 16 | - | 64 | - | - | 6 (3) | 0.375 (0.15) | 
+Kikon Strike | Kikon | evo_kikon | 1440 | 34 | - | 50 | - | - | 1.2 (0.6) | 0.075 (0.03) | 
+Kikon Strike (combo) | Light > Heavy > Kikon | evo_sp_overatk01_u1 | 720 | 16 | - | 62 | - | - | 0.4 (0.2) | 0.075 (0.03) | TIME STOP 8-25
+Seeleschneider | SP + Signature | evo_sp02 | - | - | - | 56 | - | - | - | - | POWER-UP, TIME STOP 1-59

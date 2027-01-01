@@ -1,0 +1,100 @@
+# Tutorial > DATA, Yhwach -- replay.dll (replay_fdwiki.c) reads this file at the character's opening.
+# Generated 2026-12-08 by tools/framedata/mk_framedata_menu.py from the V2.0 data (Script/Action/pl052.tadjpkg + .tcmbpkg,
+#   Script/CharaStatus.fsv, Script/CommonParam.fsv); the rows (name, input, image, tags) are the previous page's.
+#   Frames are the OPPONENT's frames, counted tick by tick as the game runs the move: its SlowMotionRate, a time stop
+#   (ObjectSpeedChange: the opponent frozen, those frames do not count; tag TIME STOP = the move's ticks it holds it),
+#   a world slow-down (WorldSpeedChange, tag SLOW), hitstop on block / hit. An attack window's last frame is not active.
+#   Each figure rounded half up (a move active inside its own time stop: startup 0). Training's Framedata numbers and
+#   the hitbox page's frame meter (framedata.dll) count the same way.
+#   '-' = not in the data (projectile advantage, grabs on block, a move's held / timed parts). Plugins that change a
+#   move at run time (replay / character DLLs) are not in it.
+# [Stats] / [Stats: Row name~Nom]: label (English~Francais) | Base | Awakening | Reawakening ; a line without values = a heading.
+# [Base] / [Awakening] / [Reawakening]: name | input | image | damage | startup | active | recovery | on block | on hit | SP | FS | tags
+
+[Stats]
+Health~Santé | | |
+HP~PV | 10000 | 15000 | 15000
+Konpaku | 8 | 8 | 8
+Guard HP~PV de garde | 7500 | 7500 | 7500
+Stun HP~PV d'étourdissement | 2000 | 2000 | 2000
+Fighting Spirit needed~Fighting Spirit requis | | |
+Base -> Awakening~Base -> Éveil | 3.00 | 3.00 | 3.00
+Awakening -> Kikon Channel~Éveil -> Canalisation de Kikon | 3.50 | 3.50 | 3.50
+Kikon Channel -> Reawakening~Canalisation -> Éveil ultime | 3.00 | 3.00 | 3.00
+Reawakening -> Kikon Channel~Éveil ultime -> Canalisation | 4.00 | 4.00 | 4.00
+Attack and resistance~Attaque et résistance | | |
+Damage dealt~Dégâts infligés | x1.00 | x1.20 | x1.20
+Damage taken~Dégâts reçus | x1.00 | x1.00 | x0.90
+Guts rank~Rang de guts | 0 (x0.60 <= 30% HP) | 0 (x0.60 <= 30% HP) | 0 (x0.60 <= 30% HP)
+
+[Stats: Movement~Déplacements]
+Steps (one dash press)~Steps (un appui sur dash) | | |
+Forward step: total / attack from~Step avant : total / attaque dès | 27 / 14 | 27 / 14 | 27 / 14
+Back step: total / attack from~Step arrière : total / attaque dès | 54 / 54 | 54 / 54 | 54 / 54
+Back step: invincible~Step arrière : invincible | 4-21 | 4-21 | 4-21
+Back step: no Breaker/Reverse~Step arrière : ni Breaker ni Reverse | - / 0-26 | - / 0-26 | - / 0-26
+Side step: total / attack from~Step latéral : total / attaque dès | 36 / 27 | 36 / 27 | 36 / 27
+Side step: dodges strikes/shots~Step latéral : esquive coups/tirs | 6-17 / 0-17 | 6-17 / 0-17 | 6-17 / 0-17
+[Base]
+Light 1 | Light | lo01 | 300 | 7 | 3 | 31 | +2 | +4 | 4 (2) | 0.025 (0.01) | 
+Light 2 | Light > Light | lo02 | 200+250 | 13 | 12 | 32 | -3 | +4 | 2 (1) | 0.05 (0.02) | 
+Light 3 | Light > Light > Light | lo03 | 300+400 | 24 | 8 | 33 | -4 | +4 | 6 (3) | 0.025 (0.01) | 
+Heavy | Heavy | hi01 | 650 | 13 | 5 | 30 | -4 | +2 | 1.5 (0.75) | 0.05 (0.02) | 
+Light > Heavy | Light > Heavy | hi02 | 200x3+800+800 | 13 | 28 | 74 | -16 | KD | 8.5 (4.25) | 0.1 (0.04) | 
+May the Light Devour You | Forward + Heavy | hi03 | 300 | 30 | 5 | 42 | -10 | +14 | - | - | 
+May the Light Devour You (on hit) | Forward + Heavy > on hit | hi03_1 | 800 | 35 | 3 | 36 | -2 | +4 | 10 (5) | 0.025 (0.01) | 
+Blut Vene Anhaben | Back + Signature | ex03 | 1400 | 26 | 4 | 62 | -51 | KD | 3 (1.5) | 0.062 (0.025) | DP
+Heilig Pfeil | Forward + Signature | ex02 | 300+200x3 | 45 | - | 24 | - | - | 6 (3) | 0.037 (0.015) | 
+This Isn't Over | Signature | ex01 | 350 | 18 | 4 | 29 | -10 | +68 | 1 (0.5) | - | 
+This Isn't Over (on hit) | Signature > on hit | ex01_1 | 400+200 | 65 | - | 40 | - | - | 2 (1) | 0.025 (0.01) | 
+This Isn't Over 2 | Light > Signature | ex01_combo | 350 | 18 | 4 | 29 | -10 | +148 | 1 (0.5) | - | 
+Dash Attack | Dash > Light | da01 | 400 | 16 | 6 | 22 | +2 | +9 | 4 (2) | 0.025 (0.01) | 
+Breaker | Breaker | gr01 | 750 | 5 | 1 | 70 | Throw | +15 | 5 | 0.25 | 
+Sankt Zwinger | SP + Back + Heavy | sp_atk02 | 250x12+500 | 25 | 40 | 40 | -2 | KD | - | - | DP, TIME STOP 1-59
+Sankt Altar | SP + Forward + Heavy | sp_atk02_2 | 300 | 11 | 8 | 29 | -4 | +84 | - | - | TIME STOP 1-59
+Qualkreis | SP + Heavy | sp01 | 800x10 | 4 | - | 96 | - | - | - | - | TIME STOP 1-79
+Sankt Altar (on hit) | SP + Forward + Heavy > on hit | sp_atk02_3 | 360x5 | 80 | 18 | 50 | -25 | KD | - | - | 
+Kikon Strike | Kikon | kikon | 1200 | 34 | 4 | 47 | -30 | KD | 1.2 (0.6) | 0.1 (0.04) | 
+Kikon Strike (combo) | Light > Heavy > Kikon | sp_overatk01_u1 | 600 | 16 | 4 | 47 | -30 | KD | 0.8 (0.4) | 0.1 (0.04) | TIME STOP 8-25
+[Awakening]
+Light 1 | Light | evo_lo01 | 360 | 7 | 3 | 31 | +2 | +4 | 4 (2) | 0.019 (0.007) | 
+Light 2 | Light > Light | evo_lo02 | 240+300 | 13 | 12 | 32 | -2 | +4 | 2 (1) | 0.038 (0.015) | 
+Light 3 | Light > Light > Light | evo_lo03 | 120x3+360x2 | 12 | 38 | 31 | -4 | +4 | 5.5 (2.75) | 0.028 (0.011) | 
+Heavy | Heavy | evo_hi01 | 780 | 13 | 5 | 30 | -4 | +2 | 1.5 (0.75) | 0.038 (0.015) | 
+Light > Heavy | Light > Heavy | evo_hi02 | 3600 (7 hits) | 13 | 28 | 84 | -26 | KD | 10 (5) | 0.047 (0.019) | 
+May the Light Devour You | Forward + Heavy | evo_hi03 | 288 | 30 | 5 | 42 | -10 | +14 | - | - | 
+May the Light Devour You (on hit) | Forward + Heavy > on hit | evo_hi03_1 | 192+96x3+576 | 20 | 48 | 33 | 0 | +4 | 14 (7) | 0.038 (0.015) | 
+Blut Vene Anhaben | Back + Signature | evo_ex03 | 1680 | 26 | 4 | 62 | -51 | KD | 3 (1.5) | 0.047 (0.019) | DP
+Heilig Pfeil | Forward + Signature | evo_ex02 | 360+240x3 | 45 | - | 24 | - | - | 6 (3) | 0.028 (0.011) | 
+This Isn't Over | Signature | evo_ex01 | 420 | 18 | 4 | 29 | -10 | +68 | 1 (0.5) | - | 
+This Isn't Over (on hit) | Signature > on hit | evo_ex01_1 | 480+240 | 65 | - | 40 | - | - | 2 (1) | 0.019 (0.007) | 
+This Isn't Over 2 | Light > Signature | evo_ex01_combo | 420 | 18 | 4 | 29 | -10 | +148 | 1 (0.5) | - | 
+Dash Attack | Dash > Light | evo_da01 | 480 | 16 | 6 | 22 | +2 | +9 | 4 (2) | 0.019 (0.007) | 
+Breaker | Breaker | evo_gr01 | 900 | 5 | 1 | 70 | Throw | +15 | 5 | 0.188 | 
+Sankt Zwinger | SP + Back + Heavy | evo_sp_atk02 | 300x12+600 | 25 | 40 | 40 | -2 | KD | - | - | DP, TIME STOP 1-59
+Sankt Altar | SP + Forward + Heavy | evo_sp_atk02_2 | 360 | 11 | 8 | 29 | -4 | +84 | - | - | TIME STOP 1-59
+Qualkreis | SP + Heavy | evo_sp01 | 960x10 | 4 | - | 96 | - | - | - | - | TIME STOP 1-79
+Sankt Altar (on hit) | SP + Forward + Heavy > on hit | evo_sp_atk02_3 | 648x5 | 80 | 18 | 50 | -25 | KD | - | - | 
+Kikon Strike | Kikon | evo_kikon | 1440 | 34 | 4 | 47 | -30 | KD | 1.2 (0.6) | 0.075 (0.03) | 
+Kikon Strike (combo) | Light > Heavy > Kikon | evo_sp_overatk01_u1 | 720 | 16 | 4 | 47 | -30 | KD | 0.8 (0.4) | 0.075 (0.03) | TIME STOP 8-25
+[Reawakening]
+Light 1 | Light | rev_lo01 | 360 | 7 | 3 | 31 | +2 | +4 | 4 (2) | 0.019 (0.007) | 
+Light 2 | Light > Light | rev_lo02 | 240+300 | 13 | 12 | 32 | -2 | +4 | 2 (1) | 0.038 (0.015) | 
+Light 3 | Light > Light > Light | rev_lo03 | 120x4+360x2 | 12 | 56 | 33 | -6 | +2 | 6 (3) | 0.034 (0.014) | 
+Heavy | Heavy | rev_hi01 | 780 | 13 | 5 | 30 | -4 | +2 | 1.5 (0.75) | 0.038 (0.015) | 
+Light > Heavy | Light > Heavy | rev_hi02 | 180x5+180+960 | 13 | 65 | 100 | -42 | KD | 12 (6) | 0.028 (0.011) | 
+May the Light Devour You | Forward + Heavy | rev_hi03 | 360 | 30 | 5 | 26 | +6 | +30 | - | - | 
+May the Light Devour You (on hit) | Forward + Heavy > on hit | rev_hi03_1 | 1680 (7 hits) | 20 | 75 | 22 | +11 | +28 | 18 (9) | 0.038 (0.015) | 
+Blut Vene Anhaben | Back + Signature | rev_ex03 | 1680 | 26 | 4 | 49 | -38 | KD | 3 (1.5) | 0.047 (0.019) | DP
+Heilig Pfeil | Forward + Signature | rev_ex02 | 360+240x3 | 45 | - | 24 | - | - | 6 (3) | 0.028 (0.011) | 
+This Isn't Over | Signature | rev_ex01 | 420 | 18 | 4 | 29 | -8 | +68 | 1 (0.5) | - | 
+This Isn't Over (on hit) | Signature > on hit | rev_ex01_1 | 480+240 | 65 | - | 40 | - | - | 2 (1) | 0.019 (0.007) | 
+This Isn't Over 2 | Light > Signature | rev_ex01_combo | 420 | 18 | 4 | 29 | -10 | +148 | 1 (0.5) | - | 
+Dash Attack | Dash > Light | rev_da01 | 480 | 16 | 6 | 22 | +2 | +9 | 4 (2) | 0.019 (0.007) | 
+Breaker | Breaker | rev_gr01 | 900 | 5 | 1 | 70 | Throw | +15 | 5 | 0.188 | 
+Sankt Zwinger | SP + Back + Heavy | rev_sp_atk02 | 300x12+600 | 20 | 40 | 40 | -2 | KD | - | - | DP, TIME STOP 1-59
+Sankt Altar | SP + Forward + Heavy | rev_sp_atk02_2 | 360 | 11 | 8 | 29 | -4 | +84 | - | - | TIME STOP 1-59
+Qualkreis | SP + Heavy | rev_sp01 | 960x10 | 4 | - | 96 | - | - | - | - | TIME STOP 1-79
+Sankt Altar (on hit) | SP + Forward + Heavy > on hit | rev_sp_atk02_3 | 864x5 | 80 | 18 | 50 | -25 | KD | - | - | 
+Kikon Strike | Kikon | rev_kikon | 1440 | 34 | 4 | 47 | -30 | KD | 1.2 (0.6) | 0.075 (0.03) | 
+Kikon Strike (combo) | Light > Heavy > Kikon | rev_sp_overatk01_u1 | 720 | 16 | 4 | 47 | -30 | KD | 0.8 (0.4) | 0.075 (0.03) | TIME STOP 8-25

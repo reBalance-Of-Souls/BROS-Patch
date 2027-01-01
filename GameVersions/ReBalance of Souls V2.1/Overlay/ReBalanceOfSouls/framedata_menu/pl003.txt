@@ -1,0 +1,107 @@
+# Tutorial > DATA, Uryu Ishida -- replay.dll (replay_fdwiki.c) reads this file at the character's opening.
+# Generated (date) by tools/framedata/mk_framedata_menu.py from the V2.0 data (Script/Action/pl003.tadjpkg + .tcmbpkg,
+#   Script/CharaStatus.fsv, Script/CommonParam.fsv); the rows (name, input, image, tags) are the previous page's.
+#   Frames are the OPPONENT's frames, counted tick by tick as the game runs the move: its SlowMotionRate, a time stop
+#   (ObjectSpeedChange: the opponent frozen, those frames do not count; tag TIME STOP = the move's ticks it holds it),
+#   a world slow-down (WorldSpeedChange, tag SLOW), hitstop on block / hit. An attack window's last frame is not active.
+#   Each figure rounded half up (a move active inside its own time stop: startup 0). Training's Framedata numbers and
+#   the hitbox page's frame meter (framedata.dll) count the same way.
+#   '-' = not in the data (projectile advantage, grabs on block, a move's held / timed parts). Plugins that change a
+#   move at run time (replay / character DLLs) are not in it.
+# [Stats] / [Stats: Row name~Nom]: label (English~Francais) | Base | Awakening | Reawakening ; a line without values = a heading.
+# [Base] / [Awakening] / [Reawakening]: name | input | image | damage | startup | active | recovery | on block | on hit | SP | FS | tags
+#   pl003 (Der heilige Pfeil kit, 2026-12-15): a tilt's explosion (the AddBullet its arrow calls) is counted in its damage, SP and FS.
+
+[Stats]
+Health~Santé | | |
+HP~PV | 9000 | 10000 | 17500
+Konpaku | 9 | 9 | 9
+Guard HP~PV de garde | 9000 | 9000 | 9000
+Stun HP~PV d'étourdissement | 2000 | 2000 | 2000
+Fighting Spirit needed~Fighting Spirit requis | | |
+Base -> Awakening~Base -> Éveil | 2.50 | 2.50 | 2.50
+Awakening -> Kikon Channel~Éveil -> Canalisation de Kikon | 4.27 | 4.27 | 4.27
+Kikon Channel -> Reawakening~Canalisation -> Éveil ultime | 3.42 | 3.42 | 3.42
+Reawakening -> Kikon Channel~Éveil ultime -> Canalisation | 4.00 | 4.00 | 4.00
+Attack and resistance~Attaque et résistance | | |
+Damage dealt~Dégâts infligés | x1.00 | x1.20 | x1.30
+Damage taken~Dégâts reçus | x1.00 | x1.00 | x1.00
+Guts rank~Rang de guts | 4 (x0.44 <= 30% HP) | 4 (x0.44 <= 30% HP) | 4 (x0.44 <= 30% HP)
+
+[Stats: Movement~Déplacements]
+Steps (one dash press)~Steps (un appui sur dash) | | |
+Forward step: total / attack from~Step avant : total / attaque dès | 33 / 22 | 33 / 20 | 33 / 20
+Back step: total / attack from~Step arrière : total / attaque dès | 42 / 38 | 42 / 38 | 42 / 38
+Back step: invincible~Step arrière : invincible | 3-13 | 3-13 | 3-13
+Back step: no Breaker/Reverse~Step arrière : ni Breaker ni Reverse | 0-30 | 0-30 | 0-30
+Side step: total / attack from~Step latéral : total / attaque dès | 36 / 27 | 36 / 27 | 36 / 27
+Side step: dodges strikes/shots~Step latéral : esquive coups/tirs | 6-11 / 0-12 | 6-11 / 0-12 | 6-11 / 0-12
+[Base]
+Light 1 | Light | lo01 | 250 | 8 | 3 | - | - | - | 2 (1) | 0.025 (0.01) | 
+Light 1 (on whiff) | Light > on whiff | lo01_2 | 200x3 | 10 | - | 39 | - | - | 3 (1.5) | 0.056 (0.022) | 
+Light 1 (side stepped) | Light > dodged by a perfect side step | lo01_2 | 200x3 | 20 | - | 39 | - | - | 3 (1.5) | 0.056 (0.022) | 
+Light 1 (follow-up) | Light > auto | lo01_1 | 150x3 | 14 | - | 51 | - | - | 3.2 (1.6) | 0.075 (0.03) | 
+Light 2 | Light > Light | lo02 | 400 | 12 | - | 45 | - | - | 3 (1.5) | 0.025 (0.01) | 
+Light 3 | Light > Light > Light | lo03 | 400 | 16 | - | 45 | - | - | 5 (2.5) | 0.025 (0.01) | 
+Heavy | Heavy | hi01 | 450+600 | 24 | - | 49 | - | - | 3 (1.5) | 0.025 (0.01) | 
+Light > Heavy | Light > Heavy | hi02 | 3048 (6 hits) | 16 | - | 64 | - | - | 2 (1) | 0.037 (0.015) | 
+Sammler (charged) | Hold Forward + Heavy | hi03_2c | 800 | 44 | - | 52 | - | - | 1.25 (0.625) | 0.025 (0.01) | 
+Sammler | Forward + Heavy | hi03_1 | 500 | 31 | - | 64 | - | - | 1.5 (0.75) | 0.025 (0.01) | 
+Licht Regen (fully charged) | Hold Signature | ex01c | 100x2 | 102 | - | 46 | - | - | - | - | 
+Licht Regen (charged) | Hold Signature | ex01_2c | 110 | 63 | - | 46 | - | - | - | - | 
+Licht Regen (charged) 2 | Hold Signature | ex01_1c | 150 | 42 | - | 46 | - | - | - | - | 
+Dash Attack | Dash > Light | da01 | 480+400+300 | 14 | - | 42 | - | - | 6 (3) | 0.15 (0.06) | 
+Breaker | Breaker | gr01 | 750 | 5 | 1 | 70 | Throw | KD | 5 | 0.25 | 
+Quincy Arrow | SP + Heavy | sp01 | 600 | 14 | - | 40 | - | - | 1.2 (0.6) | 0.057 (0.023) | TIME STOP 1-39
+Quincy Arrow (on hit) | SP + Heavy > on hit | sp_atk01_1 | 240x5 | 16 | - | 64 | - | - | 6 (3) | 0.287 (0.115) | 
+Licht Regen (SP) | SP + Forward + Heavy | sp03 | 252x10 | 20 | - | - | - | - | 7.2 (3.6) | 0.345 (0.138) | TIME STOP 1-7
+Seeleschneider | SP + Signature | sp02 | 800 | 6 | 9 | - | - | KD | - | 0.057 (0.023) | DP, TIME STOP 1-83, SLOW x0.01 21-21, SLOW x0.1 22-22, SLOW x0.5 23-26
+Seeleschneider (on hit) | SP + Signature > on hit | sp_atk02_2 | 1800 | 7 | - | 46 | - | - | - | 0.072 (0.029) | TIME STOP 1-16
+Kikon Strike | Kikon | kikon | 1200 | 34 | - | 50 | - | - | 1.2 (0.6) | 0.1 (0.04) | 
+Kikon Strike (combo) | Light > Heavy > Kikon | sp_overatk01_u1 | 600 | 16 | - | 62 | - | - | 0.4 (0.2) | 0.1 (0.04) | TIME STOP 8-25
+[Awakening]
+Light 1 | Light | evo_lo01 | 300 | 8 | 3 | - | - | - | 2 (1) | 0.019 (0.007) | 
+Light 1 (on whiff) | Light > on whiff | evo_lo01_2 | 240x3 | 10 | - | 39 | - | - | 3.6 (1.8) | 0.112 (0.045) | 
+Light 1 (side stepped) | Light > dodged by a perfect side step | evo_lo01_2 | 240x3 | 20 | - | 39 | - | - | 3.6 (1.8) | 0.112 (0.045) | 
+Light 1 (follow-up) | Light > auto | evo_lo01_1 | 180x3 | 14 | - | 51 | - | - | 3.6 (1.8) | 0.112 (0.045) | 
+Light 2 | Light > Light | evo_lo02 | 487 | 12 | - | 45 | - | - | 1.2 (0.6) | 0.038 (0.015) | 
+Light 3 | Light > Light > Light | evo_lo03 | 510 | 16 | - | 45 | - | - | 1.2 (0.6) | 0.038 (0.015) | 
+Heavy | Heavy | evo_hi01 | 540+960 | 24 | - | 49 | - | - | 3 (1.5) | 0.019 (0.007) | 
+Light > Heavy | Light > Heavy | evo_hi02 | 3837 (6 hits) | 16 | - | 76 | - | - | 1.5 (0.75) | 0.028 (0.011) | 
+Sammler (charged) | Hold Forward + Heavy | evo_hi03_2c | 960 | 44 | - | 62 | - | - | 7 (3.5) | 0.023 (0.009) | 
+Sammler | Forward + Heavy | evo_hi03_1 | 600 | 31 | - | 64 | - | - | 5 (2.5) | 0.019 (0.007) | 
+Der heilige Pfeil | Back + Heavy at 9 stacks | evo_hi03_dhp | 1296+972x2 | 14 | - | 87 | - | - | 7 (3.5) | 0.861 (0.345) | 
+Licht Regen (fully charged) | Hold Signature | evo_ex01c | 120x2 | 102 | - | 46 | - | - | - | - | 
+Licht Regen (charged) | Hold Signature | evo_ex01_2c | 132 | 63 | - | 46 | - | - | - | - | 
+Licht Regen (charged) 2 | Hold Signature | evo_ex01_1c | 180 | 42 | - | 46 | - | - | - | - | 
+Dash Attack | Dash > Light | evo_da01 | 576+360+480 | 14 | - | 42 | - | - | 6 (3) | 0.112 (0.045) | 
+Breaker | Breaker | evo_gr01 | 900 | 5 | 1 | 70 | Throw | KD | 5 | 0.188 | 
+Quincy Arrow | SP + Heavy | evo_sp01 | 720 | 14 | - | 40 | - | - | 1.2 (0.6) | 0.022 (0.009) | TIME STOP 1-39
+Quincy Arrow (on hit) | SP + Heavy > on hit | evo_sp_atk01_1 | 288x5 | 16 | - | 64 | - | - | 6 (3) | 0.216 (0.086) | 
+Licht Regen (SP) | SP + Forward + Heavy | evo_sp03 | 302x10 | 20 | - | - | - | - | 7.2 (3.6) | - | TIME STOP 1-7
+Seeleschneider | SP + Signature | evo_sp02 | 1800 | 6 | 9 | - | - | KD | - | 0.431 (0.173) | DP, TIME STOP 1-83, SLOW x0.01 21-21, SLOW x0.1 22-22, SLOW x0.5 23-26
+Seeleschneider (on hit) | SP + Signature > on hit | evo_sp_atk02_2 | 2160 | 7 | - | 116 | - | - | - | 0.431 (0.173) | TIME STOP 1-16
+Kikon Strike | Kikon | evo_kikon | 1440 | 34 | - | 50 | - | - | 1.2 (0.6) | 0.075 (0.03) | 
+Kikon Strike (combo) | Light > Heavy > Kikon | evo_sp_overatk01_u1 | 720 | 16 | - | 62 | - | - | 0.4 (0.2) | 0.075 (0.03) | TIME STOP 8-25
+[Reawakening]
+Light 1 | Light | rev_lo01 | 325 | 8 | 3 | - | - | - | - | - | 
+Light 1 (on whiff) | Light > on whiff | rev_lo01_2 | 312x3 | 10 | - | 39 | - | - | 3.6 (1.8) | 0.112 (0.045) | 
+Light 1 (side stepped) | Light > dodged by a perfect side step | rev_lo01_2 | 312x3 | 20 | - | 39 | - | - | 3.6 (1.8) | 0.112 (0.045) | 
+Light 1 (follow-up) | Light > auto | rev_lo01_1 | 234x3 | 14 | - | 51 | - | - | 3.6 (1.8) | 0.112 (0.045) | 
+Light 2 | Light > Light | rev_lo02 | 633 | 12 | - | 45 | - | - | 1.2 (0.6) | 0.038 (0.015) | 
+Light 3 | Light > Light > Light | rev_lo03 | 663 | 16 | - | 45 | - | - | 1.2 (0.6) | 0.038 (0.015) | 
+Heavy | Heavy | rev_hi01 | 1170 | 24 | - | 39 | - | - | 3 (1.5) | 0.038 (0.015) | 
+Light > Heavy | Light > Heavy | rev_hi02 | 7536 (12 hits) | 18 | - | 64 | - | - | 3.5 (1.75) | 0.056 (0.022) | 
+Sammler (charged) | Hold Forward + Heavy | rev_hi03_2c | 780x3 | 44 | - | 38 | - | - | 30 (15) | 0.056 (0.022) | 
+Sammler | Forward + Heavy | rev_hi03_1 | 780x2 | 31 | - | 44 | - | - | 20 (10) | 0.038 (0.015) | 
+Der heilige Pfeil | Back + Heavy at 9 stacks | rev_hi03_dhp | 1778+1334x2 | 14 | - | 87 | - | - | 30 (15) | 0.056 (0.022) | 
+Licht Regen (charged) | Hold Signature | rev_ex01c | 130x4 | 40 | - | 46 | - | - | - | - | 
+Dash Attack | Dash > Light | rev_da01 | 390+624+520 | 14 | - | 42 | - | - | 6 (3) | 0.112 (0.045) | 
+Breaker | Breaker | rev_gr01 | 1625 | 5 | 1 | 70 | Throw | KD | 5 | 0.188 | 
+Quincy Arrow | SP + Heavy | rev_sp01 | 780 | 14 | - | 40 | - | - | 1.2 (0.6) | 0.043 (0.017) | TIME STOP 1-39
+Quincy Arrow (on hit) | SP + Heavy > on hit | rev_sp_atk01_1 | 312x5 | 16 | - | 64 | - | - | 6 (3) | 0.216 (0.086) | 
+Licht Regen (SP) | SP + Forward + Heavy | rev_sp03 | 328x10 | 20 | - | - | - | - | 7.2 (3.6) | 0.647 (0.259) | TIME STOP 1-7
+Seeleschneider | SP + Signature | rev_sp02 | 3640 | 4 | 9 | - | - | KD | - | 0.043 (0.017) | DP, TIME STOP 1-83, SLOW x0.01 21-21, SLOW x0.1 22-22, SLOW x0.5 23-26
+Seeleschneider (on hit) | SP + Signature > on hit | rev_sp_atk02_2 | 3640 | 13 | - | 236 | - | - | - | 0.054 (0.022) | TIME STOP 1-16
+Kikon Strike | Kikon | rev_kikon | 1560 | 34 | - | 50 | - | - | 1.2 (0.6) | 0.075 (0.03) | 
+Kikon Strike (combo) | Light > Heavy > Kikon | rev_sp_overatk01_u1 | 780 | 15 | - | 86 | - | - | 0.4 (0.2) | 0.075 (0.03) | TIME STOP 8-23

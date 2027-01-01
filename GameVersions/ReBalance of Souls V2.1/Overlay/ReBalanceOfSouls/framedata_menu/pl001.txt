@@ -1,0 +1,93 @@
+# Tutorial > DATA, Ichigo Kurosaki (Bankai) -- replay.dll (replay_fdwiki.c) reads this file at the character's opening.
+# [Stats] / [Stats: Row name~Nom]: one list row each (first of every form); label (English~Francais) | Base | Awakening | Reawakening ;
+#   a line without values = a heading.
+#   Health / Fighting Spirit / Resistance: V2.0 Script/CharaStatus.fsv, row pl001 (2026-11-24): max_reishi / evo_ / rev_, soul_num,
+#   guard_hp, stun_hp, the FS caps (fighting_param, evo_fighting_param, evo_kikonsyouka_param, rev_fighting_param), guts_rank,
+#   transform_atk_rate / ura_transform_atk_rate, *_blk_rate.
+#   Movement: measured in Training (fdrec "o 1", P1's position every frame): walk = the stick (cmd 2 run_in / run_loop; a half
+#   tilt walks as fast as a full one), run = the dash button held (cmd 4 dash_f_*), distance per second at 60 frames. Steps =
+#   one dash press (step_*_act): total = CancelTiming, attack from = ComboStart, invincibility = its Protect windows (tadj).
+# [Base] / [Awakening] / [Reawakening]: name | input | image | damage | startup | active | recovery | on block | on hit | SP | FS | tags
+#   Frames: the tadj windows (startup = first active frame, recovery = CancelTiming - last active frame), checked in Training
+#   (framedata.dll + fdrec, 2026-11-24: within 1 frame); projectiles, grabs, knockdowns and SP specials as measured.
+#   Damage = the hit's own x the form's rate (x1.2 / x1.3), before combo scaling. SP / FS = on hit (on block).
+# 2026-11-25: the rows evo_hi01, evo_hi02, evo_sp02, rev_hi03, rev_hi03_1, rev_lo02, sp02 from the live data (gen_all.py's static numbers: the data changed after the Training
+#   run), plus the moves the Training run did not have; the rest as measured.
+# 2027-01-01: rev_sp02's damage 750x9 (the data's 577 x 1.3; it was 500 x 1.3 = 650).
+
+[Stats]
+Health~Santé | | |
+HP~PV | 9000 | 12000 | 8000
+Konpaku | 8 | 8 | 9
+Guard HP~PV de garde | 8500 | 8500 | 8500
+Stun HP~PV d'étourdissement | 10000 | 10000 | 10000
+Fighting Spirit needed~Fighting Spirit requis | | |
+Base -> Awakening~Base -> Éveil | 3.00 | 3.00 | 3.00
+Awakening -> Kikon Channel~Éveil -> Canalisation de Kikon | 3.00 | 3.00 | 3.00
+Kikon Channel -> Reawakening~Canalisation -> Éveil ultime | 3.50 | 3.50 | 3.50
+Reawakening -> Kikon Channel~Éveil ultime -> Canalisation | 2.00 | 2.00 | 2.00
+Attack and resistance~Attaque et résistance | | |
+Damage dealt~Dégâts infligés | x1.00 | x1.20 | x1.30
+Damage taken~Dégâts reçus | x1.00 | x1.00 | x1.00
+Guts rank~Rang de guts | 2 (x0.52 <= 30% HP) | 2 (x0.52 <= 30% HP) | 2 (x0.52 <= 30% HP)
+
+[Stats: Movement~Déplacements]
+Movement (distance per second)~Déplacements (distance par seconde) | | |
+Walk forward~Marche avant | 2.70 | 2.25 | 2.70
+Walk back~Marche arrière | 2.16 | 1.88 | 2.16
+Walk sideways~Marche latérale | 2.70 | 2.30 | 2.70
+Run (dash held)~Course (dash maintenu) | 5.36 | 5.34 | 5.20
+Run: start / stop (frames)~Course : départ / arrêt (frames) | 13 / 12 | 11 / 12 | 9 / 12
+Steps (one dash press)~Steps (un appui sur dash) | | |
+Forward step: total / attack from~Step avant : total / attaque dès | 25 / 14 | 25 / 14 | 22 / 12
+Back step: total / attack from~Step arrière : total / attaque dès | 38 / 27 | 38 / 27 | 36 / 25
+Back step: invincible~Step arrière : invincible | 3-14 | 3-14 | 3-14
+Back step: no Breaker/Reverse~Step arrière : ni Breaker ni Reverse | 0-19 | 0-19 | 0-18
+Side step: total / attack from~Step latéral : total / attaque dès | 26 / 18 | 26 / 18 | 26 / 18
+Side step: dodges strikes/shots~Step latéral : esquive coups/tirs | 4-10 / 0-13 | 4-10 / 0-13 | 4-10 / 0-13
+
+[Base]
+Light 1 | Light | lo01 | 275 | 7 | 5 | 28 | +2 | +4 | 4 (2) | 0.05 (0.02) | 
+Light 2 | Light > Light | lo02 | 325 | 9 | 4 | 29 | -2 | +2 | 3 (1.5) | 0.05 (0.02) | 
+Light 3 | Light > Light > Light | lo03 | 325 | 12 | 5 | 30 | -4 | +2 | 6 (3) | 0.05 (0.02) | 
+Heavy | Heavy | hi01 | 375 | 11 | 7 | 41 | -13 | -9 | 2 (1) | 0.05 (0.02) | 
+Light > Heavy | Light > Heavy | hi02 | 400x2+700 | 12 | 34 | 40 | -24 | +18 KD | 5 (2.5) | 0.05 (0.02) | 
+Rushing Stab | Forward + Heavy | hi03 | 300+450 | 18 | 19 | 30 | -10 | -4 | 2.75 (1.375) | 0.05 (0.02) | 
+Getsugatensho | Signature | ex01 | 400 | 21 | - | 40 | -8 | +4 | 2.25 (1.125) | 0.05 (0.02) | 
+Getsugatensho (charged) | Hold Signature | ex01c | 700+950 | 52 | - | 45 | -20 | -10 | 1.75 (0.875) | 0.007 (0.003) | 
+Dash Attack | Dash > Light | da01 | 225 | 14 | 5 | 28 | -14 | -9 | 3 (1.5) | 0.05 (0.02) | 
+Breaker | Breaker | gr01 | 750 | 5 | 2 | 69 | Throw | +15 | 5 | 0.25 | 
+Full Swing Strike | SP + Heavy | sp01 | 800x2 | 51 | 8 | 42 | -29 | +15 KD | - | - | DP
+Getsuga Aura | SP + Signature | sp02 | - | - | - | 88 | - | - | - | - | POWER-UP
+Kikon Strike | Kikon | kikon | 1200 | 34 | 5 | 46 | -30 | +27 KD | 1.2 (0.6) | 0.1 (0.04) | 
+Kikon Strike (combo) | Light > Heavy > Kikon | sp_overatk01_u1 | 600 | 34 | 5 | 46 | -30 | KD | 0.4 (0.2) | 0.1 (0.04) | 
+[Awakening]
+Light 1 | Light | evo_lo01 | 330 | 7 | 5 | 28 | +2 | +4 | 4 (2) | 0.038 (0.015) | 
+Light 2 | Light > Light | evo_lo02 | 390 | 9 | 4 | 29 | -2 | +2 | 3 (1.5) | 0.038 (0.015) | 
+Light 3 | Light > Light > Light | evo_lo03 | 390 | 12 | 5 | 30 | -4 | +2 | 6 (3) | 0.038 (0.015) | 
+Heavy | Heavy | evo_hi01 | 408 | 11 | 5 | 43 | -9 | -5 | 2 (1) | - | 
+Light > Heavy | Light > Heavy | evo_hi02 | 360x2+720 | 12 | 34 | 40 | -20 | KD | 5 (2.5) | 0.038 (0.015) | 
+Rushing Stab | Forward + Heavy | evo_hi03 | 360+540 | 18 | 19 | 30 | -10 | -4 | 2.75 (1.375) | 0.038 (0.015) | 
+Getsugatensho | Signature | evo_ex01 | 480 | 21 | - | 40 | -8 | +4 | 2.25 (1.125) | 0.038 (0.015) | 
+Getsugatensho (charged) | Hold Signature | evo_ex01c | 840+1140 | 52 | - | 45 | -19 | 0 | 1.75 (0.875) | 0.006 (0.002) | 
+Dash Attack | Dash > Light | evo_da01 | 270 | 14 | 5 | 28 | -14 | -9 | 3.3 (1.65) | 0.037 (0.015) | 
+Breaker | Breaker | evo_gr01 | 900 | 5 | 2 | 69 | Throw | +15 | 5 | 0.188 | 
+Full Swing Strike | SP + Heavy | evo_sp01 | 960x2 | 51 | 8 | 42 | -29 | +15 KD | - | - | DP
+Getsuga Aura | SP + Signature | evo_sp02 | - | - | - | 88 | - | - | - | - | POWER-UP
+Kikon Strike | Kikon | evo_kikon | 1440 | 34 | 5 | 46 | -30 | +27 KD | 1.2 (0.6) | 0.075 (0.03) | 
+Kikon Strike (combo) | Light > Heavy > Kikon | evo_sp_overatk01_u1 | 720 | 34 | 5 | 46 | -30 | KD | 0.4 (0.2) | 0.075 (0.03) | 
+[Reawakening]
+Light 1 | Light | rev_lo01 | 390 | 6 | 5 | 24 | +2 | +4 | 4 (2) | 0.037 (0.015) | 
+Light 2 | Light > Light | rev_lo02 | 520 | 10 | 3 | 30 | -2 | +2 | 3 (1.5) | 0.038 (0.015) | 
+Light 3 | Light > Light > Light | rev_lo03 | 520 | 12 | 3 | 34 | -2 | 0 | 6 (3) | 0.038 (0.015) | 
+Heavy | Heavy | rev_hi01 | 520 | 14 | 7 | 32 | -14 | -10 | 2 (1) | 0.037 (0.015) | 
+Light > Heavy | Light > Heavy | rev_hi02 | 585x4+780 | 12 | 64 | 49 | -23 | -3 | 11 (5.5) | 0.056 (0.022) | 
+Rush Attack | Forward + Heavy | rev_hi03 | 130x8+390 | 20 | 27 | 19 | -3 | +8 | 3.95 (1.975) | 0.043 (0.017) | 
+Rush Attack (on hit) | Forward + Heavy > on hit | rev_hi03_1 | 650 | 20 | 5 | 28 | -12 | KD | 2 (1) | 0.019 (0.007) | 
+Cero | Signature | rev_ex01 | 390x5 | 28 | - | 56 | -18 | +25 | 5 (2.5) | 0.319 (0.128) | 
+Dash Attack | Dash > Light | rev_da01 | 390 | 12 | 5 | 34 | -16 | -5 | 3.3 (1.65) | 0.037 (0.015) | 
+Breaker | Breaker | rev_gr01 | 2600 | 5 | 2 | 69 | Throw | +20 KD | 5 | 0.188 | 
+Rising Slash | SP + Heavy | rev_sp01 | 520x4 | 56 | 33 | 42 | -27 | +12 KD | - | - | DP
+I Will Protect You | SP + Signature | rev_sp02 | 750x9 | 90 | 13 | 72 | -54 | +12 KD | - | - | 
+Kikon Strike | Kikon | rev_kikon | 1560 | 34 | 5 | 46 | -30 | +27 KD | 1.2 (0.6) | 0.075 (0.03) | 
+Kikon Strike (combo) | Light > Heavy > Kikon | rev_sp_overatk01_u1 | 780 | 34 | 5 | 46 | -30 | KD | 0.4 (0.2) | 0.075 (0.03) | 

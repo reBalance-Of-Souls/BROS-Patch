@@ -1,0 +1,127 @@
+# Tutorial > GUIDES (replay.dll, 2026-11-23): one vignette an entry, the general mechanics and each character's own.
+# Same format as balance_changes.txt: an entry = its name alone on a line, ending in ":" (a playable's name as in
+# model_gallery.txt shows its portrait; any other name: the ReBalance of Souls logo). Its lines under it, one tab a
+# level; a line ending in ":" is a heading (yellow). Blank lines and lines starting with # are skipped. ASCII only.
+# Later: each guide's missions (sorted All / Combo / Hitconfirm / Offense / General / Okizeme), started on a Training map.
+
+Universal Mechanics:
+	Missions :
+		press Confirm to open the universal missions
+		each one starts on a Training map and asks you to perform a specific task
+	Combo :
+		coming soon
+	Hitconfirm :
+		coming soon
+	Offense :
+		coming soon
+	General :
+		[EVO] OS Training 1 to 6, Ichigo against Unohana: the option select
+		an attack + Throw techs a throw and never whiffs one; with Guard held; the Backdash OS
+	Okizeme :
+		coming soon
+
+Gin Ichimaru:
+	Missions :
+		coming soon
+	Combo :
+		coming soon
+	Hitconfirm :
+		coming soon
+	Offense :
+		coming soon
+	General :
+		coming soon
+	Okizeme :
+		coming soon
+
+Rukia Kuchiki:
+	Missions :
+		press Confirm to open Rukia's missions
+		each one starts on a Training map and asks you to perform a specific task
+	Combo :
+		coming soon
+	Hitconfirm :
+		[EVO] Sig -> Sig -> SP1: confirm SP1 only on a hit
+	Offense :
+		coming soon
+	General :
+		coming soon
+	Okizeme :
+		coming soon
+
+Retsu Unohana:
+	Missions :
+		press Confirm to open Unohana's missions
+		each one starts on a Training map and asks you to perform a specific task
+	Combo :
+		coming soon
+	Hitconfirm :
+		[EVO] Light 1 -> Light 1 -> Light 1 -> Sig: Sig only on the Strike Back
+		[EVO] Dash Light -> Sig: Sig only on a hit
+	Offense :
+		coming soon
+	General :
+		coming soon
+	Okizeme :
+		coming soon
+
+Byakuya Kuchiki:
+	Missions :
+		press Confirm to open Byakuya's missions
+		each one starts on a Training map and asks you to perform a specific task
+	Combo :
+		coming soon
+	Hitconfirm :
+		[EVO PETALS] Heavy 1 -> Heavy 2: Heavy 2 only on a hit
+	Offense :
+		coming soon
+	General :
+		coming soon
+	Okizeme :
+		coming soon
+
+Ichigo Kurosaki (Thousand-Year Blood War):
+	Missions :
+		press Confirm to open Ichigo's missions
+		each one starts on a Training map and asks you to perform a specific task
+	Combo :
+		coming soon
+	Hitconfirm :
+		coming soon
+	Offense :
+		[EVO] Tilt -> Tilt: delay the second part to Strike Back the mash
+	General :
+		coming soon
+	Okizeme :
+		coming soon
+
+Tier Halibel:
+	Missions :
+		press Confirm to open Halibel's missions
+		each one starts on a Training map and asks you to perform a specific task
+	Combo :
+		[EVO] Combo 1 (30% HP): Aura Gauge full, Kikon, Hoho, Sig, Heavy
+	Hitconfirm :
+		coming soon
+	Offense :
+		[EVO] Frametrap : Sig -> Grab: the Grab catches the mash
+		[EVO] Shimmy : Sig -> Sig -> Backdash: the dummy's grab whiffs
+	General :
+		coming soon
+	Okizeme :
+		coming soon
+
+Shinji Hirako:
+	Missions :
+		press Confirm to open Shinji's missions
+		each one starts on a Training map and asks you to perform a specific task
+	Combo :
+		[EVO SAKANADE] Combo 1: Heavy 1, Light 2, Heavy 2, then 3 x (SP1, Front step, Heavy 1, Light 2, Tilt, Lights), Kikon, Hoho follow-up
+	Hitconfirm :
+		coming soon
+	Offense :
+		coming soon
+	General :
+		coming soon
+	Okizeme :
+		coming soon

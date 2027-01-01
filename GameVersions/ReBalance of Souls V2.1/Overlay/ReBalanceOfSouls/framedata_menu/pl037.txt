@@ -1,0 +1,64 @@
+# Tutorial > DATA, Nnoitora Gilga -- replay.dll (replay_fdwiki.c) reads this file at the character's opening.
+# Generated 2026-12-08 by tools/framedata/mk_framedata_menu.py from the V2.0 data (Script/Action/pl037.tadjpkg + .tcmbpkg,
+#   Script/CharaStatus.fsv, Script/CommonParam.fsv); the rows (name, input, image, tags) are the previous page's.
+#   Frames are the OPPONENT's frames, counted tick by tick as the game runs the move: its SlowMotionRate, a time stop
+#   (ObjectSpeedChange: the opponent frozen, those frames do not count; tag TIME STOP = the move's ticks it holds it),
+#   a world slow-down (WorldSpeedChange, tag SLOW), hitstop on block / hit. An attack window's last frame is not active.
+#   Each figure rounded half up (a move active inside its own time stop: startup 0). Training's Framedata numbers and
+#   the hitbox page's frame meter (framedata.dll) count the same way.
+#   '-' = not in the data (projectile advantage, grabs on block, a move's held / timed parts). Plugins that change a
+#   move at run time (replay / character DLLs) are not in it.
+# [Stats] / [Stats: Row name~Nom]: label (English~Francais) | Base | Awakening | Reawakening ; a line without values = a heading.
+# [Base] / [Awakening] / [Reawakening]: name | input | image | damage | startup | active | recovery | on block | on hit | SP | FS | tags
+
+[Stats]
+Health~Santé | | |
+HP~PV | 12000 | 15000 | 
+Konpaku | 9 | 9 | 
+Guard HP~PV de garde | 8000 | 8000 | 
+Stun HP~PV d'étourdissement | 2000 | 2000 | 
+Fighting Spirit needed~Fighting Spirit requis | | |
+Base -> Awakening~Base -> Éveil | 3.15 | 3.15 | 
+Awakening -> Kikon Channel~Éveil -> Canalisation de Kikon | 3.50 | 3.50 | 
+Attack and resistance~Attaque et résistance | | |
+Damage dealt~Dégâts infligés | x1.00 | x1.20 | 
+Damage taken~Dégâts reçus | x1.00 | x1.00 | 
+Guts rank~Rang de guts | 0 (x0.60 <= 30% HP) | 0 (x0.60 <= 30% HP) | 
+
+[Stats: Movement~Déplacements]
+Steps (one dash press)~Steps (un appui sur dash) | | |
+Forward step: total / attack from~Step avant : total / attaque dès | 36 / 24 | 36 / 24 | 
+Back step: total / attack from~Step arrière : total / attaque dès | 30 / 22 | 30 / 22 | 
+Back step: invincible~Step arrière : invincible | 3-7 | 3-7 | 
+Back step: no Breaker/Reverse~Step arrière : ni Breaker ni Reverse | 0-7 | 0-7 | 
+Side step: total / attack from~Step latéral : total / attaque dès | 36 / 28 | 36 / 28 | 
+Side step: dodges strikes/shots~Step latéral : esquive coups/tirs | 6-13 / 0-13 | 6-13 / 0-13 | 
+[Base]
+Light 1 | Light | lo01 | 400 | 8 | 3 | 32 | -2 | 0 | 2.5 (1.25) | 0.05 (0.02) | 
+Light 2 | Light > Light | lo02 | 600 | 14 | 2 | 35 | -2 | 0 | 2.5 (1.25) | 0.05 (0.02) | 
+Light 3 | Light > Light > Light | lo03 | 600 | 16 | 2 | 33 | -4 | 0 | 1.2 (0.6) | 0.05 (0.02) | 
+Heavy | Heavy | hi01 | 600 | 23 | 4 | 46 | -19 | -9 | 2 (1) | 0.05 (0.02) | 
+Light > Heavy | Light > Heavy | hi02 | 900x2 | 12 | 18 | 45 | -24 | KD | 5 (2.5) | 0.05 (0.02) | 
+I'm the Strongest! | Forward + Heavy | hi03 | 1000x2 | 23 | 5 | 48 | Throw | KD | 7 | 0.05 | GRAB
+I'm the Strongest! (on hit) | Forward + Heavy > on hit | hi03_1 | 1000x2 | 26 | 26 | 41 | -21 | KD | 7 (3.5) | 0.05 (0.02) | 
+Dash Attack | Dash > Light | da01 | 300x2 | 18 | 12 | 19 | +6 | +10 | 2.5 (1.25) | 0.1 (0.04) | 
+Breaker | Breaker | gr01 | 750 | 5 | 1 | 70 | Throw | +15 | 5 | 0.25 | 
+Guillotina (charged) | Hold SP + Heavy | sp01c | 2500 | 79 | 4 | 42 | -25 | KD | - | - | TIME STOP 1-39
+Guillotina | SP + Heavy | sp01 | 2000 | 67 | 5 | 40 | -18 | KD | - | - | TIME STOP 1-39
+Don't Run Away in Fear Now! (on hit) | SP + Signature > on hit | sp_atk02_1 | 900x3+400x5 | 28 | 71 | 37 | -23 | KD | - | - | TIME STOP 61-98
+Kikon Strike | Kikon | kikon | 1200 | 34 | 4 | 53 | -36 | KD | 1.2 (0.6) | 0.1 (0.04) | 
+Kikon Strike (combo) | Light > Heavy > Kikon | sp_overatk01_u1 | 600 | 16 | 4 | 47 | -30 | KD | 0.8 (0.4) | 0.1 (0.04) | TIME STOP 8-25
+[Awakening]
+Light 1 | Light | evo_lo01 | 480 | 7 | 5 | 31 | -3 | -1 | 2.5 (1.25) | 0.038 (0.015) | 
+Light 2 | Light > Light | evo_lo02 | 360x2 | 14 | 6 | 35 | -2 | 0 | 2.5 (1.25) | 0.038 (0.015) | 
+Light 3 | Light > Light > Light | evo_lo03 | 360x2 | 16 | 6 | 33 | -4 | 0 | 6 (3) | 0.038 (0.015) | 
+Heavy | Heavy | evo_hi01 | 360x2 | 23 | 8 | 55 | -28 | -18 | 2 (1) | 0.075 (0.03) | 
+Light > Heavy | Light > Heavy | evo_hi02 | 360x7 | 12 | 40 | 34 | -15 | KD | 5 (2.5) | 0.045 (0.018) | 
+I'm the Strongest! | Forward + Heavy | evo_hi03 | 360x4+960 | 23 | 7 | 46 | Throw | KD | 7 | 0.038 | GRAB
+Dash Attack | Dash > Light | evo_da01 | 360x2 | 18 | 12 | 16 | +9 | +13 | 2.5 (1.25) | 0.075 (0.03) | 
+Breaker | Breaker | evo_gr01 | 900 | 5 | 1 | 70 | Throw | +15 | 5 | 0.188 | 
+Guillotina (charged) | Hold SP + Heavy | evo_sp01c | 3000 | 80 | 3 | 42 | -24 | KD | - | - | TIME STOP 1-39
+Guillotina | SP + Heavy | evo_sp01 | 1920 | 67 | 5 | 40 | -14 | KD | - | - | TIME STOP 1-39
+Don't Run Away in Fear Now! (on hit) | SP + Signature > on hit | evo_sp_atk02_1 | 420x6+480x5 | 28 | 78 | 29 | -12 | KD | - | - | TIME STOP 70-104
+Kikon Strike | Kikon | evo_kikon | 1440 | 34 | 4 | 57 | -40 | KD | 1.2 (0.6) | 0.075 (0.03) | 
+Kikon Strike (combo) | Light > Heavy > Kikon | evo_sp_overatk01_u1 | 720 | 16 | 4 | 57 | -40 | KD | 0.8 (0.4) | 0.075 (0.03) | TIME STOP 8-25

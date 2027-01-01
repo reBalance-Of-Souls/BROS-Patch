@@ -1,0 +1,77 @@
+# Tutorial > DATA, Sosuke Aizen -- replay.dll (replay_fdwiki.c) reads this file at the character's opening.
+# Generated 2026-12-08 by tools/framedata/mk_framedata_menu.py from the V2.0 data (Script/Action/pl020.tadjpkg + .tcmbpkg,
+#   Script/CharaStatus.fsv, Script/CommonParam.fsv); the rows (name, input, image, tags) are the previous page's.
+#   Frames are the OPPONENT's frames, counted tick by tick as the game runs the move: its SlowMotionRate, a time stop
+#   (ObjectSpeedChange: the opponent frozen, those frames do not count; tag TIME STOP = the move's ticks it holds it),
+#   a world slow-down (WorldSpeedChange, tag SLOW), hitstop on block / hit. An attack window's last frame is not active.
+#   Each figure rounded half up (a move active inside its own time stop: startup 0). Training's Framedata numbers and
+#   the hitbox page's frame meter (framedata.dll) count the same way.
+#   '-' = not in the data (projectile advantage, grabs on block, a move's held / timed parts). Plugins that change a
+#   move at run time (replay / character DLLs) are not in it.
+# [Stats] / [Stats: Row name~Nom]: label (English~Francais) | Base | Awakening | Reawakening ; a line without values = a heading.
+# [Base] / [Awakening] / [Reawakening]: name | input | image | damage | startup | active | recovery | on block | on hit | SP | FS | tags
+
+[Stats]
+Health~Santé | | |
+HP~PV | 9000 | 14500 | 10000
+Konpaku | 8 | 8 | 9
+Guard HP~PV de garde | 8000 | 8000 | 8000
+Stun HP~PV d'étourdissement | 2000 | 2000 | 2000
+Fighting Spirit needed~Fighting Spirit requis | | |
+Base -> Awakening~Base -> Éveil | 1.70 | 1.70 | 1.70
+Awakening -> Kikon Channel~Éveil -> Canalisation de Kikon | 3.00 | 3.00 | 3.00
+Kikon Channel -> Reawakening~Canalisation -> Éveil ultime | 4.00 | 4.00 | 4.00
+Reawakening -> Kikon Channel~Éveil ultime -> Canalisation | 0.10 | 0.10 | 0.10
+Attack and resistance~Attaque et résistance | | |
+Damage dealt~Dégâts infligés | x1.00 | x1.30 | x1.38
+Damage taken~Dégâts reçus | x1.00 | x1.10 | x1.00
+Guts rank~Rang de guts | 3 (x0.48 <= 30% HP) | 3 (x0.48 <= 30% HP) | 3 (x0.48 <= 30% HP)
+
+[Stats: Movement~Déplacements]
+Steps (one dash press)~Steps (un appui sur dash) | | |
+Forward step: total / attack from~Step avant : total / attaque dès | 38 / 30 | 33 / 30 | 28 / 26
+Forward step: invincible~Step avant : invincible | - | - | 5-12
+Back step: total / attack from~Step arrière : total / attaque dès | 55 / 54 | 55 / 54 | 40 / 30
+Back step: invincible~Step arrière : invincible | 1-19 | 1-19 | 1-14
+Back step: no Breaker/Reverse~Step arrière : ni Breaker ni Reverse | 0-32 | 0-32 | 0-16
+Side step: total / attack from~Step latéral : total / attaque dès | 46 / 33 | 46 / 33 | 38 / 26
+Side step: dodges strikes/shots~Step latéral : esquive coups/tirs | 5-12 / 0-22 | 5-12 / 0-22 | 4-13 / 0-13
+[Base]
+Light 1 | Light | lo01 | 350 | 8 | 4 | 23 | -2 | 0 | 1.2 (0.6) | 0.05 (0.02) | 
+Heavy | Heavy | hi01 | 475 | 16 | 6 | 25 | -2 | 0 | - | 0.05 (0.02) | 
+Dash > Light > Light | Dash > Light > Light | lo02 | 450 | 12 | 2 | 25 | -2 | 0 | 1.2 (0.6) | 0.05 (0.02) | 
+Dash > Light > Heavy | Dash > Light > Heavy | hi02 | 595+1105 | 19 | 7 | 39 | -23 | KD | 0.3 (0.15) | 0.1 (0.04) | 
+Dash > Light > Light > Light | Dash > Light > Light > Light | lo03 | 500 | 14 | 2 | 29 | -2 | 0 | 1.2 (0.6) | 0.05 (0.02) | 
+Assault | Forward + Heavy | hi03 | 600 | 34 | 2 | 21 | -2 | KD | 1.5 (0.75) | 0.05 (0.02) | 
+Powerful Spiritual Pressure (charged) | Hold Signature | ex01c | 400 | 190 | 5 | 36 | -8 | KD | 1.5 (0.75) | 0.625 (0.25) | 
+Dash Attack | Dash > Light | da01 | 650 | 13 | 5 | 20 | -2 | +6 | 1.2 (0.6) | 0.05 (0.02) | 
+Breaker | Breaker | gr01 | 750 | 5 | 1 | 70 | Throw | +15 | 5 | 0.25 | 
+Kikon Strike | Kikon | kikon | 1200 | 34 | 4 | 47 | -30 | KD | - | 0.1 (0.04) | 
+Kikon Strike (combo) | Dash > Light > Heavy > Kikon | sp_overatk01_u1 | 600 | 16 | 4 | 47 | -30 | KD | - | 0.1 (0.04) | TIME STOP 8-25
+[Awakening]
+Light 1 | Light | evo_lo01 | 455 | 8 | 4 | 23 | -2 | 0 | 1.2 (0.6) | 0.038 (0.015) | 
+Light 2 | Light > Light | evo_lo02 | 780 | 12 | 2 | 25 | -2 | 0 | 1.2 (0.6) | 0.038 (0.015) | 
+Light 3 | Light > Light > Light | evo_lo03 | 650 | 14 | 2 | 29 | -2 | 0 | 1.2 (0.6) | 0.038 (0.015) | 
+Heavy | Heavy | evo_hi01 | 618 | 14 | 6 | 25 | -2 | 0 | - | 0.038 (0.015) | 
+Light > Heavy | Light > Heavy | evo_hi02 | 884x3 | 18 | 22 | 33 | -6 | KD | 0.9 (0.45) | 0.225 (0.09) | 
+Assault | Forward + Heavy | evo_hi03 | 780 | 28 | 4 | 25 | -2 | KD | 1.5 (0.75) | 0.038 (0.015) | 
+Powerful Spiritual Pressure (charged) | Hold Signature | evo_ex01c | 325x3 | 40 | 15 | 26 | +12 | +30 | 4.5 (2.25) | 1.406 (0.562) | 
+Powerful Spiritual Pressure (fully charged) | Hold Signature | evo_ex01_1c | 520 | 190 | 5 | 36 | -8 | KD | 1.5 (0.75) | 0.469 (0.188) | 
+Dash Attack | Dash > Light | evo_da01 | 845 | 13 | 5 | 20 | -2 | +6 | 1.2 (0.6) | 0.038 (0.015) | 
+Breaker | Breaker | evo_gr01 | 975 | 5 | 1 | 70 | Throw | +15 | 5 | 0.188 | 
+Kikon Strike | Kikon | evo_kikon | 1560 | 34 | 4 | 47 | -30 | KD | - | 0.075 (0.03) | 
+Kikon Strike (combo) | Light > Heavy > Kikon | evo_sp_overatk01_u1 | 780 | 16 | 4 | 47 | -30 | KD | - | 0.075 (0.03) | TIME STOP 8-25
+[Reawakening]
+Light 1 | Light | rev_lo01 | 552 | 6 | 4 | 21 | -2 | 0 | 1.2 (0.6) | 0.038 (0.015) | 
+Light 2 | Light > Light | rev_lo02 | 690 | 12 | 2 | 23 | -4 | -2 | 1.2 (0.6) | 0.038 (0.015) | 
+Light 3 | Light > Light > Light | rev_lo03 | 276x3 | 15 | 32 | 29 | -2 | +1 | 1.2 (0.6) | 0.028 (0.011) | 
+Heavy | Heavy | rev_hi01 | 690 | 14 | 6 | 26 | -3 | -1 | 1.7 (0.85) | 0.038 (0.015) | 
+Light > Heavy | Light > Heavy | rev_hi02 | 552+414x8+1104 | 6 | 90 | 30 | -10 | KD | 6 (3) | 0.103 (0.041) | 
+Sword Pressure | Forward + Heavy | rev_hi03 | 1380 | 22 | - | 26 | - | - | - | - | 
+Dash Attack | Dash > Light | rev_da01 | 897 | 12 | 6 | 23 | -4 | +4 | 1.5 (0.75) | 0.038 (0.015) | 
+Breaker | Breaker | rev_gr01 | 1035 | 5 | 1 | 70 | Throw | +15 | 5 | 0.188 | 
+Power Transcending Soul Reaper and Hollow | SP + Heavy | rev_sp01 | 1656 | 21 | 4 | 73 | -58 | KD | - | - | DP, TIME STOP 1-39
+Power Transcending Soul Reaper and Hollow (o... | SP + Heavy > on hit | rev_sp_atk01_1 | 414x6 | 20 | - | 165 | - | - | - | - | 
+Kikon Strike | Kikon | rev_kikon | 1656 | 34 | 4 | 47 | -30 | KD | - | 0.075 (0.03) | 
+Kikon Strike (combo) | Light > Heavy > Kikon | rev_sp_overatk01_u1 | 828 | 16 | 4 | 47 | -30 | KD | - | 0.075 (0.03) | TIME STOP 8-25
+Hado Number 90: Kurohitsugi | SP + Signature | rev_sp02 | - | - | - | 154 | - | - | - | - | POWER-UP, TIME STOP 1-83

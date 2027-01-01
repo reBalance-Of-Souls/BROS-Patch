@@ -1,0 +1,67 @@
+# Tutorial > DATA, Soi Fon -- replay.dll (replay_fdwiki.c) reads this file at the character's opening.
+# Generated 2026-12-24 by tools/framedata/mk_framedata_menu.py from the V2.0 data (Script/Action/pl017.tadjpkg + .tcmbpkg,
+#   Script/CharaStatus.fsv, Script/CommonParam.fsv); the rows (name, input, image, tags) are the previous page's.
+#   Frames are the OPPONENT's frames, counted tick by tick as the game runs the move: its SlowMotionRate, a time stop
+#   (ObjectSpeedChange: the opponent frozen, those frames do not count; tag TIME STOP = the move's ticks it holds it),
+#   a world slow-down (WorldSpeedChange, tag SLOW), hitstop on block / hit. An attack window's last frame is not active.
+#   Each figure rounded half up (a move active inside its own time stop: startup 0). Training's Framedata numbers and
+#   the hitbox page's frame meter (framedata.dll) count the same way.
+#   '-' = not in the data (projectile advantage, grabs on block, a move's held / timed parts). Plugins that change a
+#   move at run time (replay / character DLLs) are not in it.
+# [Stats] / [Stats: Row name~Nom]: label (English~Francais) | Base | Awakening | Reawakening ; a line without values = a heading.
+# [Base] / [Awakening] / [Reawakening]: name | input | image | damage | startup | active | recovery | on block | on hit | SP | FS | tags
+
+[Stats]
+Health~Santé | | |
+HP~PV | 9000 | 11000 | 
+Konpaku | 9 | 9 | 
+Guard HP~PV de garde | 9000 | 9000 | 
+Stun HP~PV d'étourdissement | 2000 | 2000 | 
+Fighting Spirit needed~Fighting Spirit requis | | |
+Base -> Awakening~Base -> Éveil | 4.00 | 4.00 | 
+Awakening -> Kikon Channel~Éveil -> Canalisation de Kikon | 3.75 | 3.75 | 
+Attack and resistance~Attaque et résistance | | |
+Damage dealt~Dégâts infligés | x1.00 | x1.20 | 
+Damage taken~Dégâts reçus | x1.00 | x1.00 | 
+Guts rank~Rang de guts | 4 (x0.44 <= 30% HP) | 4 (x0.44 <= 30% HP) | 
+
+[Stats: Movement~Déplacements]
+Steps (one dash press)~Steps (un appui sur dash) | | |
+Forward step: total / attack from~Step avant : total / attaque dès | 16 / 8 | 16 / 8 | 
+Back step: total / attack from~Step arrière : total / attaque dès | 30 / 20 | 30 / 20 | 
+Back step: invincible~Step arrière : invincible | 3-9 | 3-9 | 
+Back step: no Breaker/Reverse~Step arrière : ni Breaker ni Reverse | 0-14 | 0-14 | 
+Side step: total / attack from~Step latéral : total / attaque dès | 28 / 16 | 28 / 16 | 
+Side step: dodges strikes/shots~Step latéral : esquive coups/tirs | 4-7 / 0-13 | 4-7 / 0-13 | 
+[Base]
+Light 1 | Light | lo01 | 200 | 6 | 3 | 23 | -4 | -6 | 2.5 (1.25) | 0.037 (0.015) | 
+Light 2 | Light > Light | lo02 | 325 | 8 | 2 | 29 | -4 | 0 | 2.5 (1.25) | 0.037 (0.015) | 
+Light 3 | Light > Light > Light | lo03 | 350 | 12 | 2 | 31 | -4 | 0 | 5 (2.5) | 0.037 (0.015) | 
+Heavy | Heavy | hi01 | 175+125 | 11 | 6 | 26 | -10 | +3 | 2 (1) | 0.05 (0.02) | 
+Light > Heavy | Light > Heavy | hi02 | 150x3+550 | 12 | 34 | 37 | -19 | KD | 4 (2) | 0.062 (0.025) | 
+Hineri Zenchugeri | Forward + Heavy | hi03 | 400 | 21 | 6 | 28 | -5 | +1 | 2.5 (1.25) | 0.05 (0.02) | 
+Dash Attack | Dash > Light | da01 | 450 | 15 | 6 | 22 | +8 | +11 | 2 (1) | 0.05 (0.02) | 
+Breaker | Breaker | gr01 | 750 | 5 | 1 | 70 | Throw | +15 | 5 | 0.25 | 
+Kazaguruma | SP + Heavy | sp01 | 200x3+600 | 58 | 36 | 17 | -2 | KD | - | 0.062 (0.025) | INV 46-54, TIME STOP 1-39
+Kazaguruma (charged) | Hold SP + Heavy | sp01c | 600 | 234 | 5 | 76 | -60 | -8 | - | 0.05 (0.02) | INV 216-226
+Kazaguruma 2 | SP + Heavy | sp_atk01_3 | 200x8+500 | 21 | 69 | 18 | +12 | KD | - | 0.125 (0.05) | INV 46-54, TIME STOP 1-39
+Kazaguruma 3 | SP + Heavy | sp_atk01_2 | 200x5+500 | 21 | 47 | 22 | -2 | KD | - | 0.088 (0.035) | INV 46-54, TIME STOP 1-39
+Bakudo Number 30: Shitotsusansen (on hit) | SP + Signature > on hit | sp_atk02_2 | 1000+1600 | 40 | 8 | 23 | -3 | KD | - | 0.05 (0.02) | 
+Kikon Strike | Kikon | kikon | 1200 | 34 | 4 | 47 | -30 | KD | 1.2 (0.6) | 0.1 (0.04) | 
+Kikon Strike (combo) | Light > Heavy > Kikon | sp_overatk01_u1 | 600 | 16 | 4 | 47 | -30 | KD | 0.8 (0.4) | 0.1 (0.04) | TIME STOP 8-25
+[Awakening]
+Light 1 | Light | evo_lo01 | 240 | 6 | 3 | 20 | -5 | -3 | 2.5 (1.25) | 0.028 (0.011) | 
+Light 2 | Light > Light | evo_lo02 | 390 | 8 | 2 | 29 | -4 | 0 | 2.5 (1.25) | 0.028 (0.011) | 
+Light 3 | Light > Light > Light | evo_lo03 | 420 | 12 | 2 | 31 | -4 | 0 | 5 (2.5) | 0.028 (0.011) | 
+Heavy | Heavy | evo_hi01 | 210+150 | 11 | 6 | 26 | -10 | +3 | 2 (1) | 0.038 (0.015) | 
+Light > Heavy | Light > Heavy | evo_hi02 | 180x3+660 | 12 | 34 | 37 | -19 | KD | 4 (2) | 0.047 (0.019) | 
+Hineri Zenchugeri | Forward + Heavy | evo_hi03 | 480 | 21 | 6 | 28 | -5 | +1 | 1.5 (0.75) | 0.038 (0.015) | 
+Dash Attack | Dash > Light | evo_da01 | 540 | 15 | 6 | 22 | +8 | +11 | 2 (1) | 0.038 (0.015) | 
+Breaker | Breaker | evo_gr01 | 900 | 5 | 1 | 70 | Throw | +15 | 5 | 0.188 | 
+Kazaguruma | SP + Heavy | evo_sp01 | 240x3+720 | 58 | 36 | 59 | -5 | KD | - | 0.047 (0.019) | INV 46-54, TIME STOP 1-39
+Kazaguruma (charged) | Hold SP + Heavy | evo_sp01c | 720 | 234 | 5 | 76 | -60 | -8 | - | 0.038 (0.015) | INV 216-226
+Kazaguruma 2 | SP + Heavy | evo_sp_atk01_3 | 240x8+600 | 21 | 69 | 18 | +12 | KD | - | 0.094 (0.038) | INV 46-54, TIME STOP 1-39
+Kazaguruma 3 | SP + Heavy | evo_sp_atk01_2 | 240x5+600 | 21 | 47 | 62 | -5 | KD | - | 0.066 (0.026) | INV 46-54, TIME STOP 1-39
+Bakudo Number 30: Shitotsusansen (on hit) | SP + Signature > on hit | evo_sp_atk02_2 | 1200+1920 | 40 | 8 | 23 | -3 | KD | - | 0.038 (0.015) | 
+Kikon Strike | Kikon | evo_kikon | 1440 | 34 | 4 | 47 | -30 | KD | 1.2 (0.6) | 0.075 (0.03) | 
+Kikon Strike (combo) | Light > Heavy > Kikon | evo_sp_overatk01_u1 | 720 | 16 | 4 | 47 | -30 | KD | 0.8 (0.4) | 0.075 (0.03) | TIME STOP 8-25

@@ -1,0 +1,62 @@
+# Tutorial > DATA, Izuru Kira -- replay.dll (replay_fdwiki.c) reads this file at the character's opening.
+# Generated 2026-12-08 by tools/framedata/mk_framedata_menu.py from the V2.0 data (Script/Action/pl013.tadjpkg + .tcmbpkg,
+#   Script/CharaStatus.fsv, Script/CommonParam.fsv); the rows (name, input, image, tags) are the previous page's.
+#   Frames are the OPPONENT's frames, counted tick by tick as the game runs the move: its SlowMotionRate, a time stop
+#   (ObjectSpeedChange: the opponent frozen, those frames do not count; tag TIME STOP = the move's ticks it holds it),
+#   a world slow-down (WorldSpeedChange, tag SLOW), hitstop on block / hit. An attack window's last frame is not active.
+#   Each figure rounded half up (a move active inside its own time stop: startup 0). Training's Framedata numbers and
+#   the hitbox page's frame meter (framedata.dll) count the same way.
+#   '-' = not in the data (projectile advantage, grabs on block, a move's held / timed parts). Plugins that change a
+#   move at run time (replay / character DLLs) are not in it.
+# [Stats] / [Stats: Row name~Nom]: label (English~Francais) | Base | Awakening | Reawakening ; a line without values = a heading.
+# [Base] / [Awakening] / [Reawakening]: name | input | image | damage | startup | active | recovery | on block | on hit | SP | FS | tags
+
+[Stats]
+Health~Santé | | |
+HP~PV | 9500 | 10500 | 
+Konpaku | 9 | 9 | 
+Guard HP~PV de garde | 7500 | 7500 | 
+Stun HP~PV d'étourdissement | 2000 | 2000 | 
+Fighting Spirit needed~Fighting Spirit requis | | |
+Base -> Awakening~Base -> Éveil | 3.00 | 3.00 | 
+Awakening -> Kikon Channel~Éveil -> Canalisation de Kikon | 3.00 | 3.00 | 
+Attack and resistance~Attaque et résistance | | |
+Damage dealt~Dégâts infligés | x1.00 | x1.10 | 
+Damage taken~Dégâts reçus | x1.00 | x1.00 | 
+Guts rank~Rang de guts | 3 (x0.48 <= 30% HP) | 3 (x0.48 <= 30% HP) | 
+
+[Stats: Movement~Déplacements]
+Steps (one dash press)~Steps (un appui sur dash) | | |
+Forward step: total / attack from~Step avant : total / attaque dès | 26 / 13 | 26 / 13 | 
+Back step: total / attack from~Step arrière : total / attaque dès | 44 / 35 | 44 / 35 | 
+Back step: invincible~Step arrière : invincible | 4-16 | 4-16 | 
+Back step: no Breaker/Reverse~Step arrière : ni Breaker ni Reverse | 0-21 | 0-21 | 
+Side step: total / attack from~Step latéral : total / attaque dès | 33 / 26 | 33 / 26 | 
+Side step: dodges strikes/shots~Step latéral : esquive coups/tirs | 4-12 / 0-15 | 4-12 / 0-15 | 
+[Base]
+Light 1 | Light | lo01 | 225 | 7 | 4 | 27 | -4 | -2 | 3 (1.5) | 0.05 (0.02) | 
+Light 2 | Light > Light | lo02 | 350 | 10 | 3 | 28 | -4 | -2 | 3 (1.5) | 0.05 (0.02) | 
+Light 3 | Light > Light > Light | lo03 | 200+250 | 12 | 12 | 27 | -4 | 0 | 6 (3) | 0.05 (0.02) | 
+Heavy | Heavy | hi01 | 350+325 | 14 | 6 | 43 | -11 | -7 | 1.75 (0.875) | 0.05 (0.02) | 
+Light > Heavy | Light > Heavy | hi02 | 200+1100 | 18 | 8 | 43 | -14 | KD | 3 (1.5) | 0.05 (0.02) | 
+Bakudo Number 4: Hainawa (on whiff) | Signature > on whiff | ex02 | 500+500x2 | - | - | 70 | - | - | 3 (1.5) | 0.025 (0.01) | 
+Dash Attack | Dash > Light | da01 | 300 | 13 | 4 | 25 | -10 | -4 | 1.75 (0.875) | 0.05 (0.02) | 
+Breaker | Breaker | gr01 | 750 | 5 | 1 | 70 | Throw | +15 | 5 | 0.25 | 
+Jujokenmai | SP + Heavy | sp01 | 400 | 10 | 5 | 53 | -37 | -33 | - | - | TIME STOP 1-39
+Jujokenmai (on hit) | SP + Heavy > on hit | sp_atk01_1 | 400+800 | 4 | 47 | 28 | -12 | KD | - | 0.025 (0.01) | 
+Kikon Strike | Kikon | kikon | 1200 | 34 | 4 | 47 | -30 | KD | 1.2 (0.6) | 0.1 (0.04) | 
+Kikon Strike (combo) | Light > Kikon | sp_overatk01_u1 | 600 | 16 | 4 | 47 | -30 | KD | 0.8 (0.4) | 0.1 (0.04) | TIME STOP 8-25
+[Awakening]
+Light 1 | Light | evo_lo01 | 248 | 7 | 4 | 27 | -4 | -2 | 3 (1.5) | 0.038 (0.015) | 
+Light 2 | Light > Light | evo_lo02 | 385 | 10 | 3 | 28 | -4 | -2 | 3 (1.5) | 0.038 (0.015) | 
+Light 3 | Light > Light > Light | evo_lo03 | 220+275 | 12 | 12 | 27 | -4 | 0 | 6 (3) | 0.038 (0.015) | 
+Heavy | Heavy | evo_hi01 | 605+358 | 14 | 6 | 43 | -11 | -7 | 1.75 (0.875) | 0.038 (0.015) | 
+Light > Heavy | Light > Heavy | evo_hi02 | 440+1540 | 18 | 8 | 43 | -14 | KD | 3 (1.5) | 0.038 (0.015) | 
+Bakudo Number 4: Hainawa (charged) | Hold Signature | evo_ex02c | 550+550x2 | 20 | - | 50 | - | - | 3 (1.5) | 0.019 (0.007) | 
+Dash Attack | Dash > Light | evo_da01 | 330 | 13 | 4 | 25 | -10 | -4 | 1.75 (0.875) | 0.038 (0.015) | 
+Breaker | Breaker | evo_gr01 | 825 | 5 | 1 | 70 | Throw | +15 | 5 | 0.188 | 
+Jujokenmai | SP + Heavy | evo_sp01 | 440 | 10 | 5 | 53 | -37 | -25 | - | - | TIME STOP 1-39
+Jujokenmai (on hit) | SP + Heavy > on hit | evo_sp_atk01_1 | 880x2 | 4 | 50 | 29 | -12 | +10 | - | - | 
+Kikon Strike | Kikon | evo_kikon | 1320 | 34 | 4 | 47 | -30 | KD | 1.2 (0.6) | 0.075 (0.03) | 
+Kikon Strike (combo) | Light > Kikon | evo_sp_overatk01_u1 | 660 | 16 | 4 | 47 | -30 | KD | 0.8 (0.4) | 0.075 (0.03) | TIME STOP 8-25
+Bakudo Number 61: Rikujokoro | SP + Signature | evo_sp02 | - | - | - | 102 | - | - | - | - | POWER-UP, TIME STOP 1-59
