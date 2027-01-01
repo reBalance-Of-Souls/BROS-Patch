@@ -1,0 +1,565 @@
+# Extras > BALANCE CHANGES (replay.dll): the V2.1 patch notes as the website (eclipseworks.org) gives them, compared
+# against V2.0: New Reborn Character, Tag Battle, Universal Changes and Characters, in the website's order and words.
+# Made from the website's page: a change goes on the page first, then this file is made again.
+# An entry: its name alone on a line, ending in ":" (a playable's name as in model_gallery.txt shows its portrait;
+# any other name: the ReBalance of Souls logo, model_gallery\rebalance_logo.png). Its lines under it, one tab a level;
+# a line ending in ":" is a heading (yellow). A change is one line, "Move: what changed. [BUFF]"; its note goes under it,
+# one tab more, after "-> ". Blank lines and lines starting with # are skipped. ASCII only, and no equals sign (the
+# font). Wrapped and cut in pages by replay.dll (15 lines a page).
+
+Sajin Komamura:
+	New Reborn Version - Kokujo Tengen Myo-oh:
+		Reborn version of Komamura that doesn't turn into the giant and has no Weakened state. Pick Komamura on Character Select and press R or Back / Select. [NEW REBORN CHARACTER]
+	What's Different:
+		In Awakening his Bankai stands behind him and attacks together with his Lights, Heavies, Tilt, Signature, SPs and Flash Step follow-ups. [NEW]
+			-> as Komamura you only see its sword or arm, your opponent sees all of it.
+		Awakening still changes the stage, but keeps the normal battle camera. [NEW]
+		His Awakening stage has priority over every other stage change. [NEW]
+			-> Tosen's Bankai still blinds him on it.
+		Charging Signature (Awakening): gives 2 Signature stocks when fully charged, or 1 if you let go early. He can have up to 6. [NEW]
+			-> every Signature attack uses one.
+		Signature (Awakening): can be step cancelled on hit, but whiffs right in front of him unless the opponent is in a combo. [NEW]
+		New Up Signature (Awakening): lunges forward, +4 on block. [NEW]
+		Signature after Heavy 2 or Tilt (Awakening): press Signature again within half a second of it connecting for a 2nd swing that uses another stock. [NEW]
+		New SP2 (Awakening): no longer an attack, gives 4 stocks instead. Can extend a combo after Heavy 2, Tilt and the Signature that follows them. [NEW]
+		Heavy 2 -> Signature -> SP2 (Awakening): the next Up Signature lunges 3x as far if it's used before the opponent recovers. [NEW]
+		New Tilt SP1 (Awakening): Shatter. Armored from frame 1, costs 50 Spiritual Power and 1 stock. [NEW]
+		New Tilt SP2 (Awakening): Rend. Fast whiff punish that costs 100 Spiritual Power and 1 stock. Press SP2 again as it connects for a 2nd hit that uses another stock. [NEW]
+	Original Version:
+		Reverted to vanilla. [REVERTED]
+			-> all of his changes since V1.1.2 are gone. Universal changes still affect him.
+
+Tag Battle Changes:
+	Tagging:
+		Added a tag button: L3 (F on keyboard). [REWORK]
+			-> replaces pressing two attack buttons together. Can be rebound in Input Settings, also to two buttons.
+		Added Super Tag: R3 (G on keyboard). Your partner comes in with SP1, or SP2 if you hold forward, and pays for it with their own Spiritual Power. [NEW FEATURE]
+		Added a tag meter. Every tag uses it up. It refills in 7 seconds, or in 12 after tagging in a combo. [NEW FEATURE]
+		Tagging in a combo now works like a cancel: the opponent is frozen until your partner's first hit lands. [REWORK]
+		Tagging in a combo now costs 1 Reverse bar instead of 1.5, and is no longer limited to once per combo. [BUFF]
+		In combos your partner now comes in faster and right in front of the opponent, and buttons pressed during the tag are buffered. [BUFF]
+		You can now tag while guarding. [BUFF]
+		Tagging in neutral: your partner's recovery reduced from 20 to 10 frames. [BUFF]
+		Added Blue Overattack: forward + R2. Does half the damage, but keep holding R2 on hit to force the opponent to switch. [REWORK]
+			-> replaces holding Heavy during a Kikon. Locks the opponent's tag for 25 seconds instead of 10.
+		Fighting Spirit required to Awaken reduced by 30% in Tag Battle. [BUFF]
+		A team can no longer have the same character twice. [CHANGE]
+	Soul Crystals & Spirit Talismans:
+		Added 32 new Soul Crystals and 12 new Spirit Talismans. All of them are in Urahara's Shop from the start. [NEW FEATURE]
+		Every character on your team now wears their own Soul Crystals. [NEW FEATURE]
+			-> only the Starter did before. Offline, both characters use the set picked in Match Options.
+		Spirit Talismans now work for every character you control, no matter who is in front. [NEW FEATURE]
+
+Universal Changes:
+	Pushback:
+		Pushback on block is now the same on every character. [CHANGE]
+			-> it used to depend on the size of the character blocking.
+	Reverse:
+		A Reverse used while the opponent is in hitstun is now always a Yellow (Chain) Reverse, no matter what you are doing. [CHANGE]
+			-> White Reverse still comes out during and after SP moves and Kikon.
+		Diminishing returns no longer reduce the Reverse gained from Flash Step follow-ups. [BUFF]
+	Flash Step & Steps:
+		Flash Step can now be buffered in the last 3 frames of hitstun, same as in blockstun. [QUALITY OF LIFE]
+		Added step run cancel (cancelling the end of a step into a run) to Ichigo (Dangai), Ichigo (TYBW), Rangiku, Isane, Kira, Shuhei, Soi Fon, Unohana, Aizen and Starrk. Ichigo (Shikai) and Ichigo (Bankai) now also have it in Awakening. [BUFF]
+			-> frames are listed under each character.
+	Grabs:
+		Grab tech can now be pressed up to 3 frames before getting grabbed instead of 6. [NERF]
+		Online grab tech window reduced from 12 to 8 frames (133 ms) in Ranked Match and Free Match. [NERF]
+			-> rooms can use 133, 150 or 167 ms (133 by default).
+		Grabs can now be buffered in the last 4 frames of blockstun. [QUALITY OF LIFE]
+	Combos & Healing:
+		Launching the opponent more than 10 times in one combo now ends it with a grab clash and resets to neutral. [CHANGE]
+			-> replaces the forced air recovery.
+		Attacks no longer heal the attacker. Affects Ichigo (Bankai), Zangetsu, Aizen, Byakuya and Nnoitora. Unohana's Blood is not affected. [FIX]
+
+Ichigo Kurosaki:
+	Common:
+		Can no longer White Reverse out of a Hakugeki while it's still hitting him. [NERF]
+	Initial Stage:
+		SP1: blockstun reduced by 2 frames. [NERF]
+			-> now -12 on block instead of -10.
+		White Reverse: damage bonus reduced from 25% to 17.5%. [NERF]
+	Awakening:
+		SP1 (last hit): blockstun reduced by 5 frames. [NERF]
+			-> now -12 on block instead of -7.
+		Added step run cancel to his front step (frames 16-25) and side steps (frames 18-26). [BUFF]
+			-> same as Initial Stage.
+
+Ichigo Kurosaki (Bankai):
+	Initial Stage:
+		Light 2: now does the same guard damage as Light 1 and Light 3. [FIX / BUFF]
+			-> it was doing almost none.
+	Awakening:
+		Maximum HP increased by ~9%. [BUFF]
+			-> from 11,000 to 12,000.
+		Added step run cancel to his front step (frames 19-25) and side steps (frames 18-26). [BUFF]
+			-> same as Initial Stage.
+	Reawakening:
+		Grab: can now be cancelled into SP2 right after the slam, and it combos. [BUFF]
+		SP2: no longer unblockable. [BUFF]
+			-> now -54 on block.
+		SP2: damage increased by ~15%. [BUFF]
+		SP2: guaranteed damage reduced by ~34%. [NERF]
+		Light -> Heavy and Rush Attack: no longer heal him on hit. [FIX]
+
+Ichigo Kurosaki (Final Getsugatensho):
+	Common:
+		Added step run cancel to his front step (frames 18-36) and side steps (frames 24-33). [BUFF]
+		Kikon: now fills the opponent's whole Fighting Spirit gauge if they are in Initial Stage, and gives them none if they are Awakened. [CHANGE]
+		Conclusion: every level now makes the opponent's Reverse gauge regenerate faster, as if they had lost 3 Konpaku. [NERF]
+			-> they don't actually lose any.
+		SP2 (level 1): guaranteed damage reverted to vanilla. [BUFF]
+			-> levels 2 and 3 are unchanged.
+
+Ichigo Kurosaki (Thousand-Year Blood War):
+	Common:
+		Signature -> Light: reverted to vanilla. [BUFF]
+			-> 28 frames of startup instead of 30, with a longer input window.
+		Signature (3rd part): blockstun increased by 1 frame. [BUFF]
+		SP2: fixed his invincibility running out mid-hit. [FIX / BUFF]
+		Added step run cancel to his side steps (frames 28-30). [BUFF]
+
+Uryu Ishida:
+	New Moves:
+		New Tilt: Sammler. A long-range arrow that aims vertically and can be charged. [REWORK]
+			-> homes in on the opponent from Awakening on, and hits more times during Reishi Concentration State.
+		New gauge: Sammlung. Holds up to 9 stocks. Sammler and SP1 give 1 on hit, SP2 gives 2. [REWORK]
+			-> a charged Sammler gives 1 more when it's fired. Stocks carry over between rounds and forms.
+		Der heilige Pfeil: with 9 stocks, the next Sammler in Awakening or Reawakening uses all of them for a homing arrow that destroys projectiles. [REWORK]
+		New Tilt SP1: Licht Regen. Teleports above the opponent and fires 10 arrows down at them. [REWORK]
+			-> he lands far away on hit and close to the opponent on block.
+		Reishi Concentration State: now charged by holding Signature and by landing SP1 or Licht Regen. Lasts 15 seconds. [REWORK]
+	Common:
+		Light 1 (on whiff): the follow-up arrows come out 10 frames faster, track the opponent and are -5 on block, but recovery is increased by 7 frames. [BUFF]
+			-> dodging Light 1 with a perfect side step gives the old arrows instead.
+		Dash Light: startup 20% faster, more range and now tracks side steps. Hitstun increased by 13 frames and blockstun by 10. [BUFF]
+			-> no longer moves him forward and can be made a true block string as well as a frametrap if needed instead of always being a frametrap.
+		Light 2, Light 3, Heavy 2 and Signature: guard damage increased by 5%. [BUFF]
+		SP2 and enhanced Heavy 2: Fighting Spirit gain increased by 15%. [BUFF]
+			-> also SP1 and charged Signature in Initial Stage and Reawakening.
+		SP2: whiff recovery reduced by 32 frames (24 in Reawakening), but he can no longer Reverse out of it and it gives a red Strike Back when punished. [CHANGE]
+	Awakening:
+		Fighting Spirit required to reach Sublimation and Reawakening increased by ~14%. [NERF]
+		SP1: Fighting Spirit gain reduced by 42%. [NERF]
+		SP2: damage increased by ~43%. [BUFF]
+		Light 2: hitstun increased by 12 frames. [BUFF]
+			-> now combos into charged Sammler.
+		Grab and perfect Flash Step follow-up: hitstun increased by 10 frames, and Signature comes out faster after them. [BUFF]
+		Flash Step follow-up finisher (up): hitstun increased by 10 frames. [BUFF]
+	Reawakening:
+		Heavy 1: startup reduced by 3 frames. [BUFF]
+		Light 2: hitstun increased by 16 frames. [BUFF]
+			-> now combos into charged Sammler.
+		Grab and perfect Flash Step follow-up: hitstun increased by 10 frames, and Signature comes out faster after them. [BUFF]
+		SP2: he can't use Heavies for 20 frames after it lands. [NERF]
+		Backstep: distance reduced by 7%. [NERF]
+		Flash Step follow-up finisher: can no longer go into Yellow Reverse. [NERF]
+			-> same as in his other forms.
+
+Yasutora Sado:
+	Common:
+		Tilt -> SP1 on block is back and is now always -4, no matter when you cancel into it. [BUFF]
+		Tilt: can only be used once per combo. SP1 resets it, so Tilt -> SP1 -> Tilt still works. [NERF]
+			-> removes the Tilt -> Signature -> step cancel -> Tilt loop.
+
+Zangetsu:
+	Common:
+		Light 1, Light 2 and Light 3: can now be cancelled into SP1 on hit and on block. [BUFF]
+			-> was only Light 3 on hit.
+		Tilt and back Signature: the last hit can now be cancelled into SP1 on hit. [BUFF]
+			-> after back Signature -> SP1 he can go straight into Tilt.
+		SP1: recovery reduced to 90 frames in a combo and increased to 105 in neutral and on block. [CHANGE]
+			-> was 100.
+		Light 2 (during SP1): now -4 on block. [NERF]
+			-> was up to +5.
+		Light 3: guard damage reduced by 40%. [NERF]
+		Now takes less damage at low HP. [BUFF]
+		Kikon: no longer gives moon stocks if it gets denied. [NERF]
+		Fixed an issue where his automatic follow-ups would stall while holding the SP menu button. [FIX]
+	Initial Stage:
+		Backstep: attacks come out 9 frames faster while SP1 is active. [BUFF]
+		Grab / perfect Flash Step -> back Signature -> SP1 -> Tilt -> Signature: the last Signature comes out 10 frames faster and has more range. [BUFF]
+		Back Signature: landing it while SP1 is on cooldown reduces the cooldown by 10%. [BUFF]
+		Heavy 1: range reduced by 5%. [NERF]
+		Flash Step follow-up finishers (up / down): recovery increased by 3 frames. [NERF]
+			-> the oki after them can now be backstepped.
+	Awakening:
+		Heavy 2, Tilt, Signature and SP2: damage and guaranteed damage reduced by 20%. [NERF]
+		Dash Light: recovery increased by 12 frames. Now -10 on block and -7 on hit. The SP1 version is unchanged. [NERF]
+		Grab / perfect Flash Step -> back Signature -> SP1 -> Tilt: the Tilt comes out 7 frames faster and has more range. [BUFF]
+		Back Signature: now gives 2 moon stocks while SP1 is active, and reduces SP1's cooldown by 15% when landed during it. [BUFF]
+		Enhanced SP2: its 2 moon stocks are now given on the first hit. [BUFF]
+			-> a kill on the first hit no longer loses them.
+	Awakening & Reawakening:
+		Signature: startup increased by 3 frames. [NERF]
+		Tilt: blockstun reduced by 10 frames on both hits. [NERF]
+		Light 3: now -4 on block, and pushback on block reduced by 80%. [CHANGE]
+		Heavy 2 (only the enhanced one in Awakening): Blue Reverse now hits him during the teleport. [NERF]
+		Heavy 2: no longer heals him. [FIX]
+	Reawakening:
+		Added back Signature, same as in his other forms. [NEW]
+			-> landing it reduces SP1's cooldown by 25% and refills 25% of its gauge.
+		Maximum HP increased by ~7%. [BUFF]
+			-> from 13,500 to 14,500.
+		Heavy 2: startup reduced to 15 frames. Was 22, and 19 for the enhanced one. [BUFF]
+		Heavy 2: damage reduced by ~30% and guard damage by 25%. [NERF]
+		Damage reduced on the Flash Step follow-up finisher (~37%), SP2 (~32%), enhanced Signature (~25%), Heavy 4 (~16%), Tilt and Signature (15%). [NERF]
+		Backstep: attacks come out 8 frames faster while SP1 is active. [BUFF]
+		Light 3: can no longer be cancelled before its 2nd hit. [FIX]
+		Hakugeki: timestop removed. [NERF]
+		Cero (enhanced Signature and Flash Step follow-up finisher): now wins every projectile clash. [BUFF]
+	Presentation:
+		New intro cutscene and a longer Awakening cutscene. [NEW]
+		Updated the animations of his moves and cutscenes. [NEW]
+		A new Kikon cutscene for Awakening is in the works, so stay tuned!
+
+Kisuke Urahara:
+	Common:
+		Tilt (during SP2): side steps are no longer immune to the beam for the whole step. [BUFF]
+			-> V2.0's change now only applies to his normal Tilt.
+
+Yoruichi Shihoin:
+	Awakening:
+		Tilt (Flash Master version): explosion hitbox reverted to its vanilla size. [BUFF]
+
+Renji Abarai:
+	Initial Stage:
+		Heavy 1: range increased by 10%. [BUFF]
+		Heavy 2 (last hit): hitstun increased by 24 frames. [BUFF]
+			-> SP2's follow-up now combos after it.
+	Weakened:
+		Maximum HP increased by ~16%. [BUFF]
+			-> from 9,500 to 11,000.
+		Dash Light: startup reduced by 3 frames. [BUFF]
+		Heavy 2 (last hit): hitstun increased by 24 frames. [BUFF]
+		Tilt: hitstun increased by 5 frames. [BUFF]
+		Signature (counter): now invincible to attacks and SP moves until frame 33, but can still be grabbed. [BUFF]
+
+Shuhei Hisagi:
+	Fear:
+		SP1: now gives 2 Fear on hit instead of 1 on use, and 1 more for every later SP1 hit in the same combo. [REWORK]
+		SP2: now gives 1 Fear on use instead of 2, and 4 more if the counter lands. [REWORK]
+		Awakening: his own now gives 2 Fear instead of 3, and the opponent's no longer gives any. [NERF]
+		Losing a Konpaku no longer gives him Fear or health. [NERF]
+		Every Fear level (5 / 10 / 15 / 20) now also gives him 5% more Fighting Spirit gain. [BUFF]
+		Kikon (Initial Stage): now takes 1 more Konpaku at every Fear level. 2 at white, 3 at yellow and 4 at red, plus 1 on a kill. [BUFF]
+		Kikon (Awakening): no longer takes 1 extra Konpaku at 20 Fear. [NERF]
+			-> now takes the same as in Initial Stage.
+	Common:
+		Tenran (Signature): blockstun reduced by 9 frames. [NERF]
+			-> can be punished on block up close again.
+		Tenran: guard damage reduced by 30%, and he no longer turns while firing it. [NERF]
+		Tenran: can now go into a Flash Step follow-up on hit. [BUFF]
+		Tenran: clash strength now increases at 10 and 20 Fear, and pushback on block is halved from 10 Fear. [BUFF]
+		Tilt: now immune to projectiles on frames 6-26. [BUFF]
+		Tilt: can now be cancelled into Tenran before the rising slash from 10 Fear. [BUFF]
+		Tilt: the 1st hit now has a narrower hitbox in front of him, and the 2nd hit is -7 on block (-4 from 10 Fear). [CHANGE]
+		Tilt: Strike Back's extra hitstun now comes on the 2nd hit. [BUFF]
+			-> a Strike Back Tilt now combos.
+		SP2 (counter): the opponent is now frozen until its first hit, and the attack can no longer be blocked. [BUFF]
+		Backstep: attacks come out 10 frames faster and recovery reduced by 2 frames. [BUFF]
+		Added step run cancel to his front step (frames 16-27) and side steps (frames 20-32, 20-34 in Awakening). [BUFF]
+	Initial Stage:
+		Tilt (1st hit): hitstun increased by 10 frames. [BUFF]
+			-> the 2nd hit can no longer be blocked after it, same as in Awakening.
+		Side steps: recovery reduced by 2 frames. [BUFF]
+	Awakening:
+		Heavy 2: fixed hits 2 to 4 not connecting up close. [FIX / BUFF]
+		Dash Light: now pulls the opponent in on every hit. [BUFF]
+			-> follow-up Lights now connect.
+
+Rangiku Matsumoto:
+	Common:
+		SP1: no longer scales down the combo after it. [BUFF]
+			-> was 80%, and 60% in Awakening.
+		Added step run cancel to her front step (frames 16-30). [BUFF]
+	Awakening:
+		Light 1 and Light 2 through the ash: blockstun increased by 5 frames. [BUFF]
+			-> now -7 on block instead of -12.
+		SP2: timestop reverted to vanilla (full timestop) when cast in a combo, and higher recovery when cast in neutral. [CHANGE]
+			-> recovery increased by 10 frames in neutral.
+
+Izuru Kira:
+	Common:
+		Tilt (counter): no longer misses attacks because of his own step back, and its range now matches the slash. [FIX / BUFF]
+		SP2: timestop reverted to vanilla (full timestop). [BUFF]
+		Added step run cancel to his front step (frames 13-26). [BUFF]
+
+Ikkaku Madarame:
+	Common:
+		Signature -> Heavy: hitstun increased by 5 frames. [BUFF]
+			-> the Flash Step follow-up no longer drops.
+		Signature (counter): fixed the 1st hit dropping, and the 2nd hit can now go into a Flash Step follow-up. [FIX / BUFF]
+		Hakugeki: guard damage reduced by 50%. [NERF]
+	Awakening:
+		Kikon: no longer takes 1 extra Konpaku with a full dragon gauge. [NERF]
+
+Genryusai Shigekuni Yamamoto:
+	Common:
+		SP2: invincibility increased from 72 to 80 frames. [BUFF]
+			-> no longer loses to a grab right as the blast comes out.
+		SP2: now turns to the opponent on its first frame. [BUFF]
+			-> an imperfect Flash Step still beats it.
+		Signature: now snaps to the opponent on its first frame and stops tracking after that. [CHANGE]
+			-> an imperfect Flash Step still beats it.
+		Signature: hitstun increased by 2 frames. [BUFF]
+			-> more consistent confirms into Light 1.
+	Awakening:
+		Hellfire: now ends when his Kikon gets denied by Kyoka Suigetsu or The Almighty. [BUFF]
+
+Soi Fon:
+	Common:
+		Dash Light: whiff recovery increased by 5 frames. [NERF]
+			-> now -27 on whiff.
+		Signature (Anken): can only be step cancelled on hit or block, no longer on whiff. [NERF]
+		Added step run cancel to her front step (frames 8-36). [BUFF]
+		SP1 (fully charged): removed the unblockable visual effect. [FIX]
+	Awakening:
+		Now gains 0.6 Fighting Spirit for every Konpaku she loses, but the Fighting Spirit required to reach Spirit Drive increases by the amount she gained this way. Doesn't apply against Ichigo (Dangai). [NERF]
+		Signature charge after landing SP1: comes out 6 frames faster, and recovery reduced by 12 frames (20 when fully charged). [BUFF]
+			-> still doesn't combo.
+
+Gin Ichimaru:
+	Common:
+		SP1 (counter): now active from frame 1 instead of 3. [BUFF]
+	Awakening:
+		Tilt: recovery reduced by 21 frames. [BUFF]
+		Longer step run cancel window on his front step (frames 16-36) and side steps (frames 20-36). [BUFF]
+
+Retsu Unohana:
+	Common:
+		Backstep: recovery reduced by 3 frames (5 in Awakening). [BUFF]
+		Added step run cancel to her front step (frames 16-26) and side steps (frames 24-38, 20-36 in Awakening). [BUFF]
+	Initial Stage:
+		Fighting Spirit gained when being hit increased by 20%. [BUFF]
+	Awakening:
+		Fighting Spirit required to go from Awakening to Sublimation increased by 30%. [NERF]
+		Fighting Spirit required to go from Sublimation to Spirit Drive increased by 70%. [NERF]
+		Signature -> Light: input window increased by 3 frames. [BUFF]
+		SP2 (in Sublimation and Spirit Drive): now gives a red Strike Back. [BUFF]
+		Blood: blocked hits no longer heal her and no longer use up the gauge. [CHANGE]
+		Run speed increased in Spirit Drive. [BUFF]
+		Fixed an issue where her attacks would hit twice or her Signature would drop when the Blood gauge ran out. [FIX]
+
+Sosuke Aizen:
+	Initial Stage:
+		Time required to transform into Cocoon form reverted to vanilla. [NERF]
+			-> 120 seconds instead of 70.
+		Signature: landing the small hit now brings Cocoon form 10 seconds closer, and a successful counter 20 seconds. [BUFF]
+			-> not on block. Shown on the Fighting Spirit gauge.
+		Flash Step follow-up: landing it now brings Cocoon form 3 seconds closer. [BUFF]
+		White Reverse: using it now brings Cocoon form 15 seconds closer, and up to 5 more while it's active. [BUFF]
+			-> spending a bar during it cuts it short.
+		Light 3 -> Signature: now comes out faster and combos on hit if you tap Signature. [BUFF]
+			-> holding Signature still gives the normal stance. Doesn't work in Cocoon.
+		Kikons on him can no longer be skipped while he has 5 flames. [QUALITY OF LIFE]
+			-> he can still deny them with Kyoka Suigetsu.
+		SP1 (Escudo): removed the timestop when it breaks his own guard. [NERF]
+	Initial Stage & Cocoon:
+		Dash Light: hitbox is now centered instead of leaning to his right. [BUFF]
+		Dash Light: now tracks the opponent for 11 frames instead of 7. [BUFF]
+		SP2: startup increased from 3 to 6 frames. [NERF]
+			-> same as in Awakening.
+		Added step run cancel to his front step (frames 30-38). [BUFF]
+	Initial Stage, Cocoon & Awakening:
+		Dash Light: startup reduced from 18 to 13 frames. [BUFF]
+		Dash Light: range reverted to vanilla. [BUFF]
+			-> it was 25% shorter in V2.0.
+	Reawakening:
+		Light -> Heavy: no longer heals him. [FIX]
+
+Byakuya Kuchiki:
+	Awakening - Reworked:
+		New gauge: Sakura Gauge. He now starts his Awakening in Sakura Stance (petals) with a full gauge, and goes into Senkei (swords) when it runs out. [REWORK]
+		Senkei now has its own background with rings of swords. Can be turned off in Options > DISPLAY > Senkei Background. [NEW]
+		Grab: now turns toward the opponent on its first 5 frames. [BUFF]
+	Awakening - Sakura Stance:
+		New SP1: Ikka Issen. Flash steps to the opponent from any range and spends the rest of the gauge on an extra slash. Goes into Senkei. Does more damage the more gauge he has. [REWORK]
+		Ikka Issen Cancel: press Signature during Ikka Issen to stay in Sakura Stance and get 25% of the gauge back. [REWORK]
+		New SP2: Gokei. The counter-attack now comes out in 30 frames instead of 58 and recovers 40 frames faster. Its damage scales with the gauge and it uses all of it. [REWORK]
+		Tilt (Byakurai): can now be cancelled into SP1. [BUFF]
+		Heavy 2: recovery increased by 8 frames, blockstun of the last hit reduced by 7 frames and guard damage reduced by 25%. [NERF]
+	Awakening - Senkei:
+		New Tilt: Tenkoken. Swords fall on the opponent from above. Same range as Byakurai, unlimited against an opponent in hitstun. Can be held for a 2nd wave. [REWORK]
+			-> it's -19 on block, -11 when held.
+		New Signature: Senka. A quick dash attack with a 2nd hit from behind. Goes into SP2 on hit. Replaces the command grab. It's faster, but can be blocked (-5) and only comes out in neutral. [REWORK]
+		New SP1: Hanaarashi. Swords spin around him, fully invincible until frame 46. Puts him back in Sakura Stance on hit. [REWORK]
+			-> only the inner ring comes out outside of combos. -66 on block and gives a red Strike Back when punished.
+		New SP2: Ikka Senjinka. Binds the opponent with one hit, followed by 10 waves of swords that refill the Sakura Gauge. Can be cancelled into from Lights, Heavies, Dash Light, Tilt and Signature. [REWORK]
+			-> replaces the counter. No longer invincible, and no waves on block.
+		Light 1: damage reduced by ~12%. Heavy 1: damage reduced by ~33%. [NERF]
+		Light 1 and Light 2: can now be cancelled into Kikon. [BUFF]
+	Common:
+		Tilt (Byakurai): now aims at the center of the opponent. [FIX / BUFF]
+		Flash Step follow-ups: no longer need the first hit to land, and the finisher comes out 4 frames faster. [BUFF]
+		Light -> Heavy: no longer heals him. [FIX]
+	Initial Stage:
+		SP1 (sword form): startup reduced by 1 frame, but blockstun of the last hit reduced by 5 frames. [CHANGE]
+			-> V2.0's startup nerf is reverted. -10 on block.
+		Light 3: cancel window reverted to vanilla. [NERF]
+		SP2 (counter): the counter-attack now hits on frame 30 instead of 75. [BUFF]
+
+Shunsui Kyoraku:
+	Awakening:
+		Blue game: the circle no longer moves after a White Reverse, only after a Kikon. [FIX]
+		Yellow game: a parried grab no longer triggers the win/lose, a grab only counts if the throw lands. [FIX]
+
+Kaname Tosen:
+	Common:
+		SP1: no longer invincible, and recovery increased by 14 frames. [NERF]
+		SP1: Strike Back's extra hitstun now comes on the last hit, which also has 16 more frames of hitstun. [BUFF]
+		Dash Light: range reduced by 18% to match his blade. [NERF]
+	Awakening:
+		Maximum HP reverted to vanilla. [NERF]
+			-> from 11,000 to 10,000.
+		Damage resistance reverted to vanilla. [NERF]
+
+Toshiro Hitsugaya:
+	Common:
+		SP2: now a true DP (invincible for 76 frames), and gives a red Strike Back when punished. [BUFF]
+	Awakening:
+		SP2: recovery increased by 20 frames. [NERF]
+			-> now -45 on block.
+
+Kenpachi Zaraki:
+	Common:
+		SP2: invincible during its whole startup again (72 frames), grabs included. The fully charged version now also goes through armor. [BUFF]
+			-> V2.0 nerf reverted.
+	Initial Stage:
+		SP1: Fighting Spirit gain increased by 40%. [BUFF]
+		Signature: Fighting Spirit gain on hit increased. [BUFF]
+		Tilt: blockstun increased by 1 frame. [BUFF]
+	Awakening:
+		SP1: Fighting Spirit gain increased by 30%. [BUFF]
+		SP1: now tracks the opponent after the first swing lands, but the first swing can be side-stepped. [CHANGE]
+			-> no longer drops against a wall.
+		SP2 (fully charged): the follow-up now staggers the opponent instead of knocking them away. [BUFF]
+			-> he can keep the combo going, same as in Spirit Drive.
+		Front step: startup reduced by 1 frame. [BUFF]
+	Awakening - Sublimation:
+		SP2: now also invincible to grabs, follow-ups included. [BUFF]
+
+Mayuri Kurotsuchi:
+	Common:
+		Poison: no longer spent on block. [BUFF]
+		Dash Light: hitbox reduced to match its slash. [NERF]
+		SP1: whiff recovery increased by 15 frames. [NERF]
+
+Kaien Shiba:
+	Common:
+		SP1: fixed his invincibility running out mid-hit (53 frames instead of 48). [FIX / BUFF]
+		SP2: now gives his water gauge even if the hit kills. [FIX / BUFF]
+		Light 1, Light 2 and Light 3: guard damage reduced by 10%. [NERF]
+
+Aaroniero Arruruerie:
+	Designed by Stella
+	Awakening - Reworked:
+		New buff: Red Water. Use back + SP2 or back + Signature. His hits do 15% more damage and heal him for 20% of the damage dealt. [REWORK]
+		Red Water and Violet Water can be active at the same time. [REWORK]
+			-> 32% more damage and 30% healing.
+		SP1 (Metastacia): every hit now debuffs the opponent for 15 seconds. They take 20% more damage from him and deal 50% less to him. [REWORK]
+		With both waters and the debuff active: another 20% damage and 36% healing. [REWORK]
+		Each of the three has its own gauge. Landing SP2 or a Kikon refills the ones that are active. [REWORK]
+		SP1: can now be cancelled from Light 3 while a water is active, and it combos. [BUFF]
+	Common:
+		Signature: landing it adds 1 second to its water gauge. [BUFF]
+		SP1: fixed his invincibility running out mid-hit (53 frames instead of 48). [FIX / BUFF]
+		Violet Water: no longer runs out in the middle of an enhanced attack, and SP2 now gives it even if the hit kills. [FIX / BUFF]
+		Light 1, Light 2 and Light 3: guard damage reduced by 10%. [NERF]
+		Fighting Spirit required to reach Awakening increased by 15%. [NERF]
+		Now takes more damage at low HP. [NERF]
+		New water effects, HUD gauges and Awakening theme. All of his voice lines and subtitles are now his own. [NEW]
+		New outfit: Arrancar Garb (Kaien). [NEW]
+		Fixed his coat staying stiff in his cutscenes. [FIX]
+	Initial Stage:
+		Maximum HP reduced by ~18% and damage by 10%. [NERF]
+			-> from 11,000 to 9,000 HP.
+	Awakening:
+		Maximum HP reduced by ~23% and damage by ~8%. [NERF]
+			-> from 13,000 to 10,000 HP.
+
+Shinji Hirako:
+	Common:
+		Light 1: pushback on block increased by ~67%. [NERF]
+			-> he can still grab after two blocked Light 1s, but not after three.
+		Signature (3rd part): can no longer go into SP2. [NERF]
+			-> it only combos with Yellow Reverse, a Flash Step follow-up or on Strike Back.
+	Awakening:
+		Kikon: reverted to vanilla. It uses the Cero again, takes 3 Konpaku and no longer gives Sakanade. [REVERTED]
+		Kikon (Kikon Channel): takes 4 Konpaku again, same as vanilla. [BUFF]
+	Sakanade:
+		Dash Light: Fighting Spirit gain reduced by 20%. Light 3: reduced by 15%. [NERF]
+
+Coyote Starrk:
+	Designed and made by Ohkora
+	Common:
+		Brand new rework with an original moveset for each form. Replaces the old Starrk. [REWORK]
+		Added step run cancel to his side steps (frames 24-34 to the left, 24-32 to the right). [BUFF]
+	Initial Stage:
+		New gauge: Motivation. Gained from dodging with his Dodge (+25), perfect side step (+15) and perfect Flash Step (+25), and when Lilinette gets hit (+10). [REWORK]
+		Signature changes with his Motivation and uses all of it: taunt at 0 (gives 50), Lilinette's Cero from 1, his own Cero from 50 and Cero Without Warning at 100. [REWORK]
+		Dodge: replaces his backstep. [REWORK]
+		New counter: I Envy Your Weakness. Gives 50 Motivation and reduces the opponent's Fighting Spirit. [REWORK]
+		Lilinette fights next to him and attacks with a kick, her sword and a Cero. [REWORK]
+	Awakening:
+		New stance: Draw! Can go into Alma Carma (restores Motivation and Spiritual Power), Cero Rainstorm, Retreating Cero, Light, Heavy or a step. [REWORK]
+		SP2: A Thousand Shots from 50 Motivation, Cero Akimbo below 50. [REWORK]
+		At 100 Motivation, Signature powers him up for a short time. [REWORK]
+	Reawakening:
+		Two wolves fight with him and change his moves while he has Blue Flame Wolf Stocks: Lobos Combinacion, Camarada and Whirl of Death. [REWORK]
+		Lilinette's Sacrifice: survives a lethal Kikon once with 1 Konpaku, but loses his wolves for the rest of the match. [REWORK]
+			-> needs at least 2 Konpaku and 2 Reverse bars.
+	Presentation:
+		New intro, Awakening, Kikon and victory cutscenes. [NEW]
+		New outfit: Beyond Resurreccion, unlocked by clearing the Adventure event 1 vs. #1. [NEW]
+
+Nnoitora Gilga:
+	Common:
+		SP2: startup increased from 3 to 6 frames. [NERF]
+			-> same as a tier 1 light.
+	Awakening:
+		Light -> Heavy: no longer heals him. [FIX]
+
+Grimmjow Jaegerjaquez:
+	Common:
+		Heavy 2 (during SP2): HP cost reduced by 30%. [BUFF]
+		Light 2 (during SP2): bigger hitbox, and the slash now matches it. [BUFF]
+		Signature (release, outside SP2): hitstun increased by 18 frames. [BUFF]
+			-> +4 on hit and +8 on Strike Back. Its Strike Back is now grey instead of red.
+		Signature (release): no longer invincible. [NERF]
+	Initial Stage:
+		Light 3 -> Signature (release): can now be cancelled into Tilt on hit. [BUFF]
+
+Szayelaporro Granz:
+	Common:
+		Signature: Fighting Spirit gain doubled, but the opponent also gains 30% more. [CHANGE]
+	Awakening:
+		Gabriel: fixed him sometimes getting stuck in place after his revive. [FIX]
+
+Isane Kotetsu:
+	Common:
+		Added step run cancel to her front step (frames 16-30). [BUFF]
+
+Nelliel Tu Odelschwanck:
+	Common:
+		Heavy 1: combo and Flash Step follow-up window increased by 8 frames. [BUFF]
+			-> can now be confirmed on Strike Back.
+
+Ichibe Hyosube:
+	Initial Stage:
+		Fighting Spirit required to reach Awakening increased by 20%. [NERF]
+
+Yhwach:
+	Common:
+		Sankt Altar (SP1 Tilt Up): now -4 on block instead of +4, and does a fixed 80 guard damage. [NERF]
+		Sankt Altar (SP1 Tilt Up): follow-up damage reduced by 10% and guaranteed damage by 20%. [NERF]
+		SP1 Tilt Down (last hit): now -1 on hit. [NERF]
+			-> can no longer go into Yellow Reverse.
+	Awakening:
+		Tilt: hitstun reduced by 5 frames. [NERF]
+			-> no longer combos into Light.
+		Tilt: its recovery can now be cancelled into SP2 on hit. [BUFF]
+			-> Light combos after that SP2.
+	Reawakening:
+		Signature (neutral): blockstun reduced by 6 frames. [NERF]
+			-> now -8 on block instead of -2.
