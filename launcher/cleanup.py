@@ -35,7 +35,7 @@ from pathlib import Path
 STEAM_APPID = "1689620"
 
 VANILLA_SNAPSHOT = "Bleach Rebirth of Souls"
-PATCHED_SNAPSHOT = "ReBalance of Souls V2.0"        # the main version (the Community Patch until the V1.5 rework)
+PATCHED_SNAPSHOT = "ReBalance of Souls V2.1"        # the main version (the Community Patch until the V1.5 rework)
 
 # Cap the work. Detection has to feel instant on the launcher's startup
 # path; conclusive evidence turns up in the first handful of files or the

@@ -33,7 +33,7 @@ except:
 try:
     BASE_DIR = os.path.dirname(os.path.abspath(__file__))
     # own taskbar identity, before ANY window (the update window below comes first): without it Windows groups the
-    # launcher's windows under python.exe and the taskbar shows Python's icon instead of pimplin.ico
+    # launcher's windows under python.exe and the taskbar shows Python's icon instead of the launcher's own
     try: ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("BROS.CommunityPatch.Launcher")
     except Exception: pass
 
@@ -76,7 +76,7 @@ try:
     except Exception:
         _maintenance = None
 
-    # ReBalance of Souls V2.0 is the root version; V1.6 and V1.7 are thin layers
+    # ReBalance of Souls V2.1 is the root version; V1.6 and V1.7 are thin layers
     # over it (GameVersions/<v>/inherit.json and base.txt), and their copies of
     # the shared tables keep the parent's rows plus their own
     # (launcher/version_inherit.py, GameVersions/INHERITANCE.md). Optional the
@@ -86,10 +86,10 @@ try:
     except Exception:
         _version_inherit = None
 
-    # The "New netcode" switch on the Advanced settings page: the game's own online
-    # netcode or the Rebalance netcode (PART 41), written into bros_net.txt when
-    # it is switched and at every launch (launcher/netcode_mode.py). Optional the
-    # same way; without it a launch leaves bros_net.txt as the version put it.
+    # bros_net.txt beside the game (launcher/netcode_mode.py): the "New netcode"
+    # switch is gone (RL-5e) -- the netcode is chosen in the game's room; each
+    # launch that installs the master moves aside a bros_net.txt the switch wrote.
+    # Optional the same way; without it a launch leaves bros_net.txt as it is.
     try:
         from launcher import netcode_mode as _netcode_mode
     except Exception:
@@ -126,28 +126,21 @@ try:
     except Exception:
         _rapidreverse_mode = None
 
-    # The "Komamura rework" switch on the Advanced settings page (launcher/komamura_rework.py, pass kr 2026-11-14;
-    # Berg: "Turn this new rework off by default in the launcher's advanced settings, so it can be toggled on"): OFF
-    # unless switched on. ON, at every launch of a patched version: Komamura's files from Reworks/Komamura over the
-    # version's, his rows of the shared tables and his CPU tables edited, and ReBalanceOfSouls\komamura_rework.txt
-    # written (pl023rework.dll's switch); OFF: none of it. Optional the same way; without the module the rework never
-    # installs.
+    # The "Komamura rework" switch (launcher/komamura_rework.py, pass kr 2026-11-14) was retired on 2026-12-11: the
+    # rework is a character of its own now, the reborn Komamura (Kokujo Tengen Myo-oh), id 46 -- his files in the
+    # version (GameVersions/ReBalance of Souls V2.1) and his plugin in Files/Matchmaking/Plugins (pl046rw.dll) --
+    # beside Komamura as the version ships him; the Advanced settings card is gone (Berg, 2026-11-23: "Remove it", the
+    # way Starrk's was). What the module still does, at every launch of a patched version: it takes away what a launch
+    # with the switch ON left in the game folder (the rework's files at new paths the version does not install,
+    # ReBalanceOfSouls\komamura_rework.txt and ReBalanceOfSouls\pl023rework.dll).
     try:
         from launcher import komamura_rework as _komamura_rework
     except Exception:
         _komamura_rework = None
-    # NOT IN THE PUBLIC LAUNCHER (Berg, 2026-11-29: "the Komamura Rework toggle from the advanced settings public
-    # launcher removed as it is not supposed to be there"): no card on the Advanced settings page, and the rework is
-    # OFF at every launch whatever Json/komamura_rework.json says -- launch()'s install_data and launch_step then take
-    # their OFF branch, so a player who switched it on before gets Komamura as the version ships him again (the
-    # rework's files, ReBalanceOfSouls\komamura_rework.txt and pl023rework.dll removed). launcher/komamura_rework.py
-    # stays the Dev repo's file byte for byte: the Dev launcher keeps its switch.
-    if _komamura_rework is not None:
-        _komamura_rework.load_choice = lambda base_dir: False
 
     # The "Starrk rework (beta)" switch (launcher/starrk_rework.py, 2026-11-15) was retired on 2026-11-22: the rework
     # is a character of its own now, the reborn Coyote Starrk (Primera), id 54 -- his files in the version
-    # (GameVersions/ReBalance of Souls V2.0) and his plugin in Files/Matchmaking/Plugins (pl054rw.dll) -- beside
+    # (GameVersions/ReBalance of Souls V2.1) and his plugin in Files/Matchmaking/Plugins (pl054rw.dll) -- beside
     # Starrk as the version ships him; the Advanced settings card is gone (Berg, 2026-11-22). What the module still
     # does, at every launch of a patched version: it takes away what a launch with the switch ON left in the game
     # folder (the rework's files at new paths the version does not install, and ReBalanceOfSouls\pl033rw.dll).
@@ -338,6 +331,23 @@ try:
         from launcher import quick_menu as _quick_menu
     except Exception:
         _quick_menu = None
+    # The launcher's icon (launcher/app_icon.py, 2027-01-01): the game's logo (ressources/taskbar.ico, as taskicon.dll
+    # shows it on the game's window) unless the Advanced page's "Launcher icon" card chose another.
+    try:
+        from launcher import app_icon as _app_icon
+    except Exception:
+        _app_icon = None
+
+    def _launcher_ico():
+        """The launcher's icon as an .ico file: the windows' and the right-click Quick Launch menu's."""
+        try:
+            if _app_icon is not None:
+                p = _app_icon.ico_path(BASE_DIR)
+                if p:
+                    return p
+        except Exception:
+            pass
+        return os.path.join(BASE_DIR, "ressources", "taskbar.ico")
     _QUICK = None
     if len(sys.argv) > 1:
         try:
@@ -399,10 +409,10 @@ try:
     # armed, another commit -- gives another pool, so two different builds never meet and cannot desync. The code is
     # made in launch(), after the last switch file is written and before the start. A game mode keeps its own pool, as
     # before. This replaces the fixed shared pool 603966 of 2026-10-16, which paired different builds.
-    # 2026-11 (the V1.5 rework): the version is ReBalance of Souls V2.0, which replaces the Community Patch folder;
+    # 2026-11 (the V1.5 rework): the version is ReBalance of Souls V2.1, which replaces the Community Patch folder;
     # the public beta is rebuilt from it (V1.5 delivery D). Until then a beta built from the old Community Patch has
     # other content, so it meets no V1.5 player -- by this same rule, never a desync.
-    CONTENT_POOLS = ("ReBalance of Souls V2.0",)
+    CONTENT_POOLS = ("ReBalance of Souls V2.1",)
     # 2026-11-06 (MATCHFIND, Berg: "a lot of time even people on the same build ... can't find each other"): EVERY
     # version and EVERY game mode now plays in the content pool (launcher/content_pool.py FORMAT 2), made in launch()
     # with this launch's plan and the build's labels. The commit's crc32, kept above for the versions only, split
@@ -651,7 +661,11 @@ try:
     except:
         pass
     window.title("Bleach Community Patch")
-    try: window.iconbitmap(os.path.join(BASE_DIR,"ressources/pimplin.ico"))
+    try:                                  # the chosen icon on this window and every window opened after it
+        if _app_icon is not None:
+            print(_app_icon.apply(window, BASE_DIR))
+        else:
+            window.iconbitmap(default=_launcher_ico())
     except Exception: pass
 
     # ── Palette ──────────────────────────────────────────────────────────────
@@ -945,15 +959,8 @@ try:
                     if _install_guard and _install_guard.overlay_skip(src, rel):
                         continue
                     out.append((src, rel))
-        # The Komamura rework's files outside Script / Motion (launcher/komamura_rework.py), while its switch is ON
-        # and the version is a patched one: last, so they win; the stock file is backed up the first time and put
-        # back by the first launch without them, as for any overlay. A rework whose files are not right adds nothing
-        # here: launch() has already refused to start on it (komamura_rework.preflight).
-        if _komamura_rework and _komamura_rework.wanted(BASE_DIR, gameVersion):
-            try:
-                out.extend(_komamura_rework.overlay_pairs(BASE_DIR))
-            except _komamura_rework.KomamuraReworkError as e:
-                print(f"[komamura] {e}")
+        # (The Komamura rework's files came here while its switch was ON; retired 2026-12-11,
+        # launcher/komamura_rework.py. The first launch without them puts the stock files back, as for any overlay.)
         # (The Starrk rework's files came here while its switch was ON; retired 2026-11-22, launcher/starrk_rework.py.)
         return out
 
@@ -1747,6 +1754,11 @@ try:
     def _install_check_dialog(title, text, problem):
         """launcher/install_guard.finish()'s screen, and vanilla_revert's: True carries on (the game is started; under
         --prepare the install finishes), False stops."""
+        if _QUICK is not None and _QUICK["cmd"] != "prepare":
+            # Quick Launch = a developer's test build (user, 2026-12-06: "le build est fait pour tester des choses"):
+            # no dialog, the report goes to the console and the game starts
+            print("[install check] %s\n%s" % (title, text))
+            return True
         if problem:
             if _QUICK is not None and _QUICK["cmd"] == "prepare":
                 # --prepare starts nothing: OK lets the tool that asked carry on (as the Quick Launch scripts' console
@@ -1783,7 +1795,7 @@ try:
         return repr((gameVersion, head, st.st_size, st.st_mtime_ns,
                      json.dumps(g.get("config"), sort_keys=True, default=str),
                      json.dumps(g.get("admin_config"), sort_keys=True, default=str),
-                     [g.get(n) for n in ("gameMode", "reworks", "netcodeOn", "diagnosticsOn", "fulldiagOn",
+                     [g.get(n) for n in ("gameMode", "reworks", "diagnosticsOn", "fulldiagOn",
                                          "zangetsuManualOn", "rapidReverseOn", "devStudioOn",
                                          "devF9On")]))
 
@@ -1877,7 +1889,7 @@ try:
 
     def _launch_beta(boot_mode=None):
         """The beta version: its build (downloaded first when needed) installed by launcher/beta.py, then the same
-        FPS booster files, netcode switch and start as any other version. Game modes and Team Battle stay off for it:
+        FPS booster files, netcode step and start as any other version. Game modes and Team Battle stay off for it:
         their tables are this repository's CharaStatus.fsv, not the beta's, and would replace its roster."""
         if not _beta.is_active(BASE_DIR):
             messagebox.showerror("Beta", "This install is not activated for the beta.")
@@ -1927,7 +1939,7 @@ try:
             except _netcode_mode.NetcodeError as e:
                 messagebox.showerror(
                     "Launch Error",
-                    f"The New netcode switch could not be applied:\n\n{e}\n\n"
+                    f"bros_net.txt could not be tidied (the netcode is chosen in the game's room now):\n\n{e}\n\n"
                     "The game was NOT started. Fix the cause and launch again.")
                 return
         # The online match recorder's switches, as for every patched launch: never stops a launch.
@@ -2062,17 +2074,6 @@ try:
                 for _sub in ("Script","Motion","00HIGH","01MIDDLE"):
                     if os.path.isdir(os.path.join(BASE_DIR,"GameVersions",_child,_sub)):
                         injectFolder(_child,_sub,False)
-            # The Komamura rework's own files, before anything of it is installed (launcher/komamura_rework.py): a
-            # missing or half-pulled file, or no pl023rework.dll in this checkout, stops the launch here.
-            if _komamura_rework and _komamura_rework.wanted(BASE_DIR, gameVersion):
-                try:
-                    _komamura_rework.preflight(BASE_DIR, game_path)
-                except _komamura_rework.KomamuraReworkError as e:
-                    messagebox.showerror(
-                        "Launch Error",
-                        f"The Komamura rework cannot be installed:\n\n{e}\n\nThe game was NOT started. Switch the "
-                        "rework OFF on the Advanced settings page, or fix the cause, and launch again.")
-                    return
             install_overlay(gameVersion)
             # Every file of the install against its source; a mismatch is copied again once.
             if _install_guard:
@@ -2160,21 +2161,20 @@ try:
                     if os.path.exists(srcPath):
                         shutil.copytree(srcPath, dstPath, dirs_exist_ok=True)
 
-            # The Komamura rework's data (launcher/komamura_rework.py), on a patched version. Switch ON: pl023's acts,
-            # combo tables and motion from Reworks/Komamura over the version's, his rows of CharaStatus / WepVisible /
-            # CharaAttackHitColl and his CPU tables -- after the version, the reworks and the game mode's files,
-            # before the game mode's CharaStatus cells (still the last word). OFF: the version's mirror and the
-            # overlay revert have just put their own files back; the rework's files at paths the Steam game does not
-            # have are removed. If it cannot be applied, the game is not started: a half-reworked Komamura is broken.
+            # The retired Komamura rework switch (launcher/komamura_rework.py, retired 2026-12-11: the rework is the
+            # reborn Komamura, 46, in the version), on a patched version -- after the version, the reworks and the
+            # game mode's files, before the game mode's CharaStatus cells: the version's mirror and the overlay revert
+            # have just put their own files back; the files a launch with the switch ON left at paths the Steam game
+            # does not have are removed -- never a path this version installs itself. It does not raise; if it ever
+            # does, the game is not started.
             if _komamura_rework and not vanilla_data:
                 try:
-                    _komamura_rework.install_data(BASE_DIR, game_path,
-                                                  _komamura_rework.wanted(BASE_DIR, gameVersion))
+                    _komamura_rework.install_data(BASE_DIR, game_path, False, gameVersion)
                 except _komamura_rework.KomamuraReworkError as e:
                     messagebox.showerror(
                         "Launch Error",
-                        f"The Komamura rework could not be installed:\n\n{e}\n\nThe game was NOT started. Switch "
-                        "the rework OFF on the Advanced settings page, or fix the cause, and launch again.")
+                        f"The old Komamura rework's files could not be cleared:\n\n{e}\n\nThe game was NOT started. "
+                        "Fix the cause and launch again.")
                     return
             # The retired Starrk rework switch (launcher/starrk_rework.py, retired 2026-11-22: the rework is the reborn
             # Starrk, 54, in the version), on a patched version, right after the Komamura rework's: the files a launch
@@ -2238,10 +2238,10 @@ try:
                 if _parked:                    # switching fix 3: never stops a launch (tidy_quietly)
                     _parked.tidy_quietly(game_path, print)
                 setup_matchmaking(game_path, gameVersion)
-                # The New netcode switch, once the loader is in: it rewrites the
-                # bros_net.txt the Overlay may just have put down. If it cannot,
-                # the game is not started -- a game on a netcode the switch does
-                # not show is the "works for me, not for them" bug again.
+                # bros_net.txt, once the loader is in (RL-5e): a file the old "New
+                # netcode" switch wrote is moved aside -- the netcode is chosen in
+                # the game's room now; a player's own file stays. If it cannot be
+                # read or moved, the game is not started, as for the switch.
                 if _netcode_mode:
                     try:
                         _netcode_mode.launch_step(BASE_DIR, game_path, version_chain(gameVersion),
@@ -2249,11 +2249,11 @@ try:
                     except _netcode_mode.NetcodeError as e:
                         messagebox.showerror(
                             "Launch Error",
-                            f"The New netcode switch could not be applied:\n\n{e}\n\n"
+                            f"bros_net.txt could not be tidied (the netcode is chosen in the game's room now):\n\n{e}\n\n"
                             "The game was NOT started. Fix the cause and launch again.")
                         return
                 else:
-                    print("[netcode] launcher/netcode_mode.py is missing: bros_net.txt is left as the version put it")
+                    print("[netcode] launcher/netcode_mode.py is missing: bros_net.txt is left as it is")
                 # The Developer tools switches, once the plugins are in. Same rule
                 # as the netcode: if they cannot be applied, the game is not
                 # started -- a tool running that the switch shows off (or the
@@ -2297,20 +2297,22 @@ try:
                 else:
                     print("[rapidreverse] launcher/rapidreverse_mode.py is missing: "
                           "ReBalanceOfSouls\\rapidreverse.txt is left as it is")
-                # The Komamura rework switch, once the plugins are in: ReBalanceOfSouls\komamura_rework.txt
-                # (pl023rework.dll's switch) written while ON, removed while OFF -- the data went in above. ON with no
-                # pl023rework.dll installed is refused. Same rule: if it cannot be applied, the game is not started.
+                # The retired Komamura rework switch's file and plugin, once the plugins are in: a
+                # ReBalanceOfSouls\komamura_rework.txt and a pl023rework.dll (the rework's build) a launch with the
+                # switch ON left are removed (the reborn's pl046rw.dll came with the plugins above). Same rule: if it
+                # cannot be applied, the game is not started.
                 if _komamura_rework:
                     try:
                         _komamura_rework.launch_step(BASE_DIR, game_path)
                     except _komamura_rework.KomamuraReworkError as e:
                         messagebox.showerror(
                             "Launch Error",
-                            f"The Komamura rework switch could not be applied:\n\n{e}\n\n"
+                            f"The old Komamura rework's switch file or plugin could not be removed:\n\n{e}\n\n"
                             "The game was NOT started. Fix the cause and launch again.")
                         return
                 else:
-                    print("[komamura] launcher/komamura_rework.py is missing: the Komamura rework is not installed")
+                    print("[komamura] launcher/komamura_rework.py is missing: a komamura_rework.txt or pl023rework.dll "
+                          "from the retired Komamura rework switch is not checked")
                 # The retired Starrk rework switch's plugin, once the plugins are in: a ReBalanceOfSouls\pl033rw.dll a
                 # launch with the switch ON left is removed (the reborn's pl054rw.dll came with the plugins above).
                 # Same rule: if it cannot be applied, the game is not started.
@@ -2678,7 +2680,7 @@ try:
 
     # Version panel. Each pill shows a short explanation on hover (reuses the
     # Tooltip class) so the numbers are not confusing.
-    COMMUNITY_VERSION = "ReBalance of Souls V2.0"
+    COMMUNITY_VERSION = "ReBalance of Souls V2.1"
     LATEST_STRING = get_latest() if _QUICK is None else "unknown"     # no window shown: no fetch for its pill
     _have_latest  = LATEST_STRING not in ("", "unknown")
     _up_to_date   = _have_latest and (VERSION_STRING == LATEST_STRING)
@@ -2701,7 +2703,7 @@ try:
     # Folders only: GameVersions also holds INHERITANCE.md, which is no version.
     gameVersionsList = sorted(f for f in os.listdir(gameVersionsPath)
                               if os.path.isdir(os.path.join(gameVersionsPath, f)))
-    # COMMUNITY_VERSION is the build everyone plays (ReBalance of Souls V2.0
+    # COMMUNITY_VERSION is the build everyone plays (ReBalance of Souls V2.1
     # since the V1.5 rework, 2026-11; V1.7 from 2026-10-14, V1.3 on 2026-10-13,
     # the Community Patch before): list it first and preselect it, instead of
     # vanilla.
@@ -2786,6 +2788,7 @@ try:
 
     def preLauncher():
         if brosVersionList.get() != "Choose a game version":
+            os.environ.pop("BROS_QUICKBOOT", None)
             launch_with_screen(brosVersionList.get())
 
     # Quick Launch: the normal Community Patch launch plus a boot shortcut, so
@@ -2795,10 +2798,17 @@ try:
     # goes through Steam with no loader, and with no loader there is nothing to
     # read BROS_BOOT_MODE, so the shortcut would silently do nothing.
     def quickLaunchTraining():
+        os.environ.pop("BROS_QUICKBOOT", None)
         launch_with_screen(COMMUNITY_VERSION, boot_mode="training")
 
     def quickLaunchRoomMatch():
+        os.environ.pop("BROS_QUICKBOOT", None)
         launch_with_screen(COMMUNITY_VERSION, boot_mode="roommatch")
+
+    def quickLaunchGuides():
+        # replay.dll: Title > Tutorial > GUIDES by keys (as Quick Boot Guides.bat); the other launches clear it
+        os.environ["BROS_QUICKBOOT"] = "guides"
+        launch_with_screen(COMMUNITY_VERSION)
 
     def performanceSettingsMenu():
         settingsPage.tkraise()
@@ -3151,13 +3161,16 @@ try:
                                           tooltip="Launch the Community Patch straight into the training character select, skipping the title screen.")
     quickLaunchRoomMatchButton = mkbutton(quickLaunchInner, "Quick Launch Room Match", quickLaunchRoomMatch, icon="🌐",
                                            tooltip="Launch the Community Patch straight into the online room match menu (create / find room), skipping the title screen.")
+    quickLaunchGuidesButton = mkbutton(quickLaunchInner, "Quick Launch Guides", quickLaunchGuides, icon="📖",
+                                        tooltip="Launch the Community Patch straight into the Tutorial's Guides menu, skipping the title screen.")
     quickLaunchTrainingButton.pack(pady=(0,paddingYvalue), fill=X)
+    quickLaunchGuidesButton.pack(pady=(0,paddingYvalue), fill=X)
     quickLaunchRoomMatchButton.pack(fill=X)
     quickLaunchOuter.pack(fill=X, pady=(0,5))
 
     customizeOuter, customizeInner = make_card(mainPage, "Customize")
     advancedButton = mkbutton(customizeInner, "Advanced settings", advancedMenu, icon="🔧",
-                               tooltip="Zangetsu's manual Reawakening, the New netcode switch and the developer tools. "
+                               tooltip="Zangetsu's manual Reawakening and the developer tools. "
                                        "The game modes are in Room Match now: the Create room dialog's Game Mode row.")
     lowSpecButton = mkbutton(customizeInner, "FPS Booster settings", performanceSettingsMenu, icon="⚡",
                               tooltip="Toggle per-effect FPS booster settings to improve performance on lower-end PCs.")
@@ -3351,58 +3364,18 @@ try:
         rapidReverseOuter.pack(fill=X, pady=(0,5))
     set_toggle_visual(rapidReverseButton, rapidReverseOn)
 
-    # (The "Komamura rework" card stood here, 2026-11-14 .. 2026-11-29. Not in the public launcher (Berg,
-    # 2026-11-29): the switch is OFF here at every launch -- see the import of launcher/komamura_rework.py.)
+    # (The "Komamura rework" card stood here, 2026-11-14 .. 2026-12-11. The switch is retired: the rework is the
+    # reborn Komamura (Kokujo Tengen Myo-oh), 46, in the version for everyone -- launcher/komamura_rework.py.)
 
     # (The "Starrk rework (beta)" card stood here, 2026-11-15 .. 2026-11-22. The switch is retired: the rework is the
     # reborn Coyote Starrk (Primera), 54, in the version for everyone -- launcher/starrk_rework.py.)
 
-    # Netcode -- the New netcode switch (launcher/netcode_mode.py). Kept in
-    # Json/netcode.json, not config.json: a new config key would reset every
-    # player's settings (the template check near the top of this file).
-    netcodeOuter, netcodeInner = make_card(advancedPage, "Netcode")
-    netcodeOn = _netcode_mode.load_choice(BASE_DIR) if _netcode_mode else False
-
-    def actualiseNetcodeButton():
-        netcodeButton.config(text=f'New netcode : (Currently {"ON" if netcodeOn else "OFF"})')
-        set_toggle_visual(netcodeButton, netcodeOn)
-
-    def netcodeFunc():
-        global netcodeOn
-        if not _netcode_mode:
-            return
-        try:
-            _netcode_mode.save_choice(BASE_DIR, not netcodeOn)
-        except _netcode_mode.NetcodeError as e:
-            messagebox.showerror("New netcode", f"The switch could not be saved:\n\n{e}")
-            return
-        netcodeOn = not netcodeOn
-        actualiseNetcodeButton()
-        # Written into the game folder now, for the version installed there, so a
-        # game started from the exe or from BalanceLaunch runs it too. Every launch
-        # writes it again for the version it installs.
-        try:
-            installed = read_patch_state().get("version")
-            shipped = (_netcode_mode.shipped_file(BASE_DIR, version_chain(installed))
-                       if netcodeOn and installed else None)
-            print("[netcode] " + _netcode_mode.apply(game_path, netcodeOn, shipped, BASE_DIR))
-        except _netcode_mode.NetcodeError as e:
-            messagebox.showwarning(
-                "New netcode",
-                f"The switch is saved, but bros_net.txt could not be written now:\n\n{e}\n\n"
-                "The next launch writes it again, and does not start the game if it still cannot.")
-
-    netcodeButton = mkbutton(
-        netcodeInner,
-        text=f'New netcode : (Currently {"ON" if netcodeOn else "OFF"})',
-        command=netcodeFunc,
-        tooltip="ON: the Rebalance netcode -- a lock around the send queues, the network thread every 1 ms and 8 inputs per packet, plus the test settings of the version you launch (V1.2's bros_net.txt). OFF: the game's own netcode. Takes effect at the next game start. When testing, both players should use the same setting; a match between ON and OFF is safe."
-    )
-    netcodeButton.pack(pady=(paddingYvalue,0), fill=X)
-    if not _netcode_mode:
-        netcodeButton.config(state=DISABLED)
-    netcodeOuter.pack(fill=X, pady=(0,5))
-    set_toggle_visual(netcodeButton, netcodeOn)
+    # (The "Netcode" card -- the "New netcode" switch, launcher/netcode_mode.py -- stood here until RL-5e, 2026-12:
+    # the netcode is chosen in the game's room now (Create room, ranked and free battle). Its Json/netcode.json is
+    # read no more, and each launch moves aside a bros_net.txt the switch wrote (netcode_mode.launch_step). It kept
+    # its choice out of config.json for the reason the other switches' cards still name after it ("the netcode
+    # switch's reason"): a new config key would reset every player's settings (the template check near the top of
+    # this file).)
 
     # (The Tournament diagnostics switch was here until 2026-10-31; it is on the Diagnostics page now.)
 
@@ -3485,7 +3458,7 @@ try:
         if _quick_menu.load_choice(BASE_DIR):
             return _quick_menu.install(me, _quick_versions(), first=[COMMUNITY_VERSION] + ([_beta.BETA_NAME] if _beta else []), label="Quick Launch",
                                        app_name="Bleach Community Patch",
-                                       icon=os.path.join(BASE_DIR, "ressources", "pimplin.ico"))
+                                       icon=_launcher_ico())
         return _quick_menu.remove(me)
 
     def _run_quick():
@@ -3502,7 +3475,7 @@ try:
             else:
                 line = _quick_menu.install(me, _quick_versions(), first=[COMMUNITY_VERSION] + ([_beta.BETA_NAME] if _beta else []), label="Quick Launch",
                                            app_name="Bleach Community Patch",
-                                           icon=os.path.join(BASE_DIR, "ressources", "pimplin.ico"),
+                                           icon=_launcher_ico(),
                                            flat=q["flat"], match=q["match"])
             print(line)
             q["done"] = not any(w in line for w in ("not made", "not removed", "unknown"))
@@ -3574,6 +3547,53 @@ try:
         quickMenuButton.config(state=DISABLED)
     quickMenuOuter.pack(fill=X, pady=(0,5))
     set_toggle_visual(quickMenuButton, quickMenuOn)
+
+    # ── The launcher's icon (launcher/app_icon.py, 2027-01-01): the game's logo, the earlier icon or the player's own
+    iconOuter, iconInner = make_card(advancedPage, "Launcher icon")
+    iconRow = Frame(iconInner, bg=PANEL)
+    iconRow.pack(fill=X, pady=(paddingYvalue,0))
+    iconButtons = {}
+
+    def actualiseIconButtons():
+        cur = _app_icon.load_choice(BASE_DIR) if _app_icon else "rebalance"
+        for key, btn in iconButtons.items():
+            set_toggle_visual(btn, key == cur)
+
+    def chooseIcon(key):
+        if not _app_icon:
+            return
+        try:
+            if key == "own":
+                src = filedialog.askopenfilename(parent=window, title="The launcher's icon: an .ico, .png or .gif picture",
+                                                 filetypes=list(_app_icon.FILE_TYPES))
+                if not src:
+                    return
+                _app_icon.set_own(BASE_DIR, src, test=lambda p: _app_icon.show(window, p, True))
+            else:
+                _app_icon.save_choice(BASE_DIR, key)
+        except _app_icon.IconError as e:
+            print(_app_icon.apply(window, BASE_DIR))            # the icon before, shown again
+            messagebox.showerror("Launcher icon", f"The icon was not changed:\n\n{e}")
+            return
+        print(_app_icon.apply(window, BASE_DIR))
+        actualiseIconButtons()
+        if _quick_menu and _quick_menu.load_choice(BASE_DIR):     # the right-click menu takes the new icon too
+            import threading
+            threading.Thread(target=lambda: print(_quick_menu_apply()), daemon=True).start()
+
+    for key, text, tip in (
+            ("rebalance", "ReBalance", "The game's own logo, as the game's window shows it. The default."),
+            ("classic", "Classic", "The launcher's earlier icon."),
+            ("own", "Your own...", "Choose an .ico, .png or .gif picture. A copy of it goes into the launcher's Json "
+                                   "folder, so moving the original later changes nothing. The right-click Quick Launch "
+                                   "menu needs an .ico: with a .png or .gif it shows the ReBalance icon.")):
+        btn = mkbutton(iconRow, text=text, command=lambda k=key: chooseIcon(k), tooltip=tip)
+        btn.pack(side=LEFT, expand=YES, fill=X, padx=(0 if key == "rebalance" else 4, 0))
+        iconButtons[key] = btn
+        if not _app_icon:
+            btn.config(state=DISABLED)
+    iconOuter.pack(fill=X, pady=(0,5))
+    actualiseIconButtons()
 
     advancedMenuButton = mkbutton(advancedPage, "Main Menu", backToMainMenu, kind="ghost", icon="←",
                                    tooltip="Return to the main menu.")

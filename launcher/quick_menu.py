@@ -65,7 +65,7 @@ VANILLA = "Bleach Rebirth of Souls"
 VANILLA_LABEL = "Vanilla (the Steam game)"
 BOOTS = (("title", "Title screen"), ("roommatch", "Room Match"), ("training", "Training"))
 # Guides (2026-11-26): Tutorial > GUIDES = the title boot + BROS_QUICKBOOT=guides, replay.dll going through the menus by
-# keys (as Quick Boot Guides.bat). Offered on the version(s) the window lists first only: the Guides are V2.0 content.
+# keys (as Quick Boot Guides.bat). Offered on the version(s) the window lists first only: the Guides are V2.1 content.
 GUIDES = ("guides", "Guides")
 BOOT_ENV = {"title": None, "roommatch": "roommatch", "training": "training", "guides": None}
 MATCHES = ("path", "folder", "name")
@@ -346,7 +346,7 @@ def menu_items(versions, first=None):
     order = head + sorted(v for v in vs if v not in head)
     # shortcut: Guides by list position (the first versions), not by content; check each version's guides.txt when
     # another version gets Guides of its own.
-    items = [(v, v, BOOTS) for v in order]
+    items = [(v, v, BOOTS + (GUIDES,) if v in head else BOOTS) for v in order]
     if VANILLA in versions:
         items.append((VANILLA, VANILLA_LABEL, BOOTS[:1]))
     return items

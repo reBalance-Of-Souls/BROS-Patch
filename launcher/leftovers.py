@@ -669,7 +669,7 @@ def main(argv):
         return 0
     game = argv[0]
     here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    ov = os.path.join(here, "GameVersions", "ReBalance of Souls V2.0", "Overlay")
+    ov = os.path.join(here, "GameVersions", "ReBalance of Souls V2.1", "Overlay")
     keep_txt = os.listdir(os.path.join(ov, PLUGINS)) if os.path.isdir(os.path.join(ov, PLUGINS)) else []
     keep_root = [n for n in os.listdir(ov) if os.path.isfile(os.path.join(ov, n))] if os.path.isdir(ov) else []
     todo = plan(game, keep_txt, keep_root)
@@ -677,7 +677,7 @@ def main(argv):
         print("would move %s (%s)" % (rel, why))
     print("%d file(s)" % len(todo))
     gv = os.path.join(here, "GameVersions")
-    others = other_demos(gv, ["ReBalance of Souls V2.0"])
+    others = other_demos(gv, ["ReBalance of Souls V2.1"])
     cut = demo_plan(game, others)
     for rel in cut:
         print("another version's cutscene: %s (put back from a proven copy, else Steam's verify)" % rel)

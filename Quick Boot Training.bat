@@ -14,5 +14,6 @@ if not defined PY (
   exit /b 1
 )
 set BROS_QUICKBOOT=1
-%PY% "Bleach Rebirth of Souls Community Patch.py" --quick "ReBalance of Souls V2.0" --boot training
+%PY% "Bleach Rebirth of Souls Community Patch.py" --quick "ReBalance of Souls V2.1" --boot training
 if errorlevel 1 pause
+dans 

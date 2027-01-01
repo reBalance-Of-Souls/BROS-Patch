@@ -5,7 +5,7 @@ tracks and it produces everything the game process needs, touching only
 the loader DLL in the game folder.
 
     result = launcher.prepare(BASE_DIR, game_path, config,
-                              game_version="ReBalance of Souls V2.0",
+                              game_version="ReBalance of Souls V2.1",
                               game_mode="EightKonpakus",
                               reworks=["OFF"])
     subprocess.Popen([exe], cwd=game_path, env=result.env)

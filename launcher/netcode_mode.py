@@ -1,54 +1,47 @@
-"""netcode_mode.py -- the "New netcode" switch: the game's own online netcode (CLASSIC) or the Rebalance netcode (NEW).
+"""netcode_mode.py -- <game>\\bros_net.txt, now that the launchers' "New netcode" switch is gone (RL-5e, 2026-12; r4).
 
-IN THE LAUNCHER. The Advanced settings page has a "New netcode" switch, independent of the one-game-mode slot. The choice is
-kept in Json/netcode.json and applied to <game>\\bros_net.txt when it is switched and at every launch that installs the
-master dinput8.dll (the launcher and its right-click Quick Launch; BalanceInit through its --prepare):
+The battle's netcode is chosen in the game's room (RL-5): the host's choice in Create room's Netcode row and in ranked
+and free battle's (Classic, Improved delay based, Rollback). Berg, 2026-12-01: "the new netcode switch in the launcher
+would go away, and switching will simply be done in game."
 
-  ON (the default)   NEW: lock 1, sleep 1, window 8, delay 0, probe 1 (build 3) and scheme 2 (protocol v2, NETUP part
-                     2, 2026-11-07: the master agrees one delay with the other player at every battle's start and
-                     falls back to this NEW against a player without it). A player who switched ON themselves
-                     gets the launched version's own bros_net.txt instead, if its Overlay ships one (V1.2's, which
-                     carries the current delay test block); the default never hands out a version's test block.
-  OFF                CLASSIC is written: lock 0, sleep 8, window 3, delay 0, probe 0 -- the shipped game's values.
+The master (dinput8.dll, PART 41) still reads one file, <game>\\bros_net.txt, once, as the game starts. A file read
+gives the battles of its mode its values (lock 1: Improved delay based -- and Rollback until its barrier --; lock 0:
+Classic), so an expert's own keys (capture, demodt, tempo, resend, v2's ...) still reach the game; its mode is also the
+fallback used when the room plug-in does not answer (a lab sitting). With no file every mode plays its own values
+(the master's NET_MODE_TABLE: RL-5e D2, in TR-3c's master), protocol v2 included.
+
+IN THE LAUNCHER. At every launch that installs the master (the launcher and its right-click Quick Launch; BalanceInit
+through its --prepare), launch_step() tidies what the old switch left: a bros_net.txt that is exactly one the launcher
+wrote -- CLASSIC's text, NEW's, NEW as it was written before (EARLIER), or a version's shipped file: its values one of
+them and no line of the player's own -- is moved aside once, to bros_net.txt.launcher-<date>-<time> (never deleted,
+never over another file), with one console line. Comments do not count, as for the switch (its older texts had
+other comments), but one: a comment line starting with the word `keep` ("# keep: a lab's fallback") makes any file
+its writer's. Any other file stays as it is -- NEW with a player's own lines, a hand edit, a file marked `# keep` --
+and gets one line at each launch; one without protocol v2 (lock 1 with no `scheme 2`) is told that its Rollback battles
+play Improved delay based (TR-3c drops a Rollback battle whose seat has no v2). No file: nothing. A file that cannot be
+read or moved stops the launch (NetcodeError), as the switch's step did.
 
 BY HAND, for a game started from BLEACH_Rebirth_of_Souls.exe:
 
-    python launcher\\netcode_mode.py status  [<game folder>]    which netcode the next game start will use (changes nothing)
-    python launcher\\netcode_mode.py classic [<game folder>]    the game's own netcode; also sets the launcher's switch OFF
-    python launcher\\netcode_mode.py new     [<game folder>]    the Rebalance netcode; also sets the launcher's switch ON
+    python launcher\\netcode_mode.py status [<game folder>]    what the next game start reads (changes nothing)
+    python launcher\\netcode_mode.py classic [<game folder>]   the backup netcode: CLASSIC's values
+    python launcher\\netcode_mode.py new [<game folder>]       the backup netcode: NEW's values, protocol v2
 
 The game folder defaults to Json\\config.json's GAME_PATH, then to D:\\SteamLibrary\\steamapps\\common\\BLEACH Rebirth of Souls.
+`classic` and `new` stay as a backup option (r4, 2026-12-11; Rollback, chosen in the room, is the main one): each
+writes its text under a `# keep: written by netcode_mode.py <command>` line, so the launchers leave the file. Its mode
+is the fallback netcode, used when the room plug-in does not answer (a lab sitting), and its values go to the battles
+of its mode; the room's choice still decides every battle it answers. `new` keeps a player's own lines for the master's
+other keys, as the switch did; any other file of the player's is kept first, as bros_net.txt.user-<date>-<time>. To
+go back to no file, move bros_net.txt away by hand.
 
-HOW IT WORKS. The master (dinput8.dll, PART 41 "NETTEST") reads one file, <game>\\bros_net.txt, once, as the game
-starts -- before the game has any thread -- and never again. A missing file means the master's built-in values, which
-are NEW at delay 0; that is why OFF is written out explicitly. A switch takes effect at the next game start.
+THE FILES THE OLD SWITCH WROTE (kept here to recognise them):
 
-  CLASSIC  lock 0, sleep 8, window 3, delay 0, probe 0 -- the shipped game's values. Nothing about the network changes:
-           no lock around the send queues, the network thread sleeps 8 ms between passes, 3 inputs per packet, the input
-           delay the game computes, no determinism check. The master still MEASURES (its NET lines in patch_ranked.log:
-           stalls, the network thread's period), so the two netcodes can be compared like for like.
-  NEW      lock 1, sleep 1, window 8, delay 0, probe 1 -- build 3 (NETCODE 04) with NETUP part 1 (2026-11-06): one
-           lock around the send queues, the network thread every 1 ms (with the timer at 1 ms), 8 inputs per packet,
-           the input delay the game computes, the guest's determinism check; with the lock on, the master also raises
-           the speed-up threshold by one record and sends resend requests after 34 ms and every 50 ms (never at
-           frame 0) -- its `tempo` and `resend` keys, which this file leaves at their defaults. scheme 2 (NETUP part
-           2, 2026-11-07): protocol v2, the symmetric delay -- at every battle's setup both players agree on one
-           delay from both lobbies' measured round trips, the host plays one frame less than it and the guest two, so
-           both have the same margin; a master without v2 ignores the key, and against a player without v2 the battle
-           plays this NEW. Its other keys (vmargin, pctl, dmin, dmax, optb, hash, vtempo, fallback, nsched, late) are
-           left at the master's defaults. The public patch wrote
-           sleep 8 from 2026-10-15 to 2026-11-06, and NEW was written with delay -1 from 2026-09-29 to 2026-10-14; a
-           file with those values (EARLIER) is still the launcher's own, never a hand edit.
-
-Both seats of a match may use different netcodes: every packet stays readable by the other side (window: the receivers
-skip entries they already have; lock and sleep are local; each seat computes and uses its own input delay -- NETCODE 04
-section 5; protocol v2's records start with a count of 0, which a master without v2 reads as an empty record, and its
-seat then plays NEW). To compare the two, both players use the same. Only the master has PART 41: a game mode that ships its own
-dinput8.dll runs the game's own netcode whatever the switch says (the launchers print a note when that happens).
-
-Nothing of yours is lost: a bros_net.txt whose values are neither mode's nor those of a file some version ships (edited
-by hand) is kept as bros_net.txt.user-<date>-<time> before it is replaced. Every write goes through a temporary file (the file is always
-wholly old or wholly new) and is read back and checked with this module's copy of the master's own parser.
+  CLASSIC  lock 0, sleep 8, window 3, delay 0, probe 0 -- the shipped game's values.
+  NEW      lock 1, sleep 1, window 8, delay 0, probe 1 -- build 3 (NETCODE 04) with NETUP part 1 (2026-11-06) -- and
+           scheme 2 (NETUP part 2, 2026-11-07: protocol v2). The public patch wrote sleep 8 from 2026-10-15 to
+           2026-11-06, and NEW was written with delay -1 from 2026-09-29 to 2026-10-14 (EARLIER). With a player's own
+           lines for the master's other keys (EXTRA_KEYS) the file is the player's: it stays.
 """
 import datetime
 import json
@@ -58,32 +51,6 @@ import sys
 DEFAULT_GAME = r"D:\SteamLibrary\steamapps\common\BLEACH Rebirth of Souls"
 EXE = "BLEACH_Rebirth_of_Souls.exe"
 NAME = "bros_net.txt"
-
-# The launcher's switch. ON by default since 2026-09-29, for everyone who never touched it; a player who switched keeps
-# their own choice. The A/B benchmark on the self-hosted rig (DataChakka, Nilsix researches/Netcode Benchmark) measured
-# NEW smoother at the same input delay, and with 2 % packet loss the frozen time fell from ~2 % to 0.1 %. It was OFF by
-# default before that (Berg, 2026-09-24: "a simple toggle instead of always on"). The default is NEW as measured,
-# delay 0: a version's own test block (V1.2's delay -2) goes only to players who switched ON themselves -- measured the
-# same day, delay -2 froze the game ~7 % of the time against 0.1 % at delay 0 (40 ms + 2 % loss). Later that day NEW
-# itself moved to delay -1 (the user's call): one frame off the input delay for ~0.3 % more frozen time on the rig
-# (Netcode Benchmark §9). Back to delay 0 if real matches show more than ~1 % frozen time or more than one felt stall
-# per minute (their NET/match lines in patch_ranked.log).
-# 2026-10-14: BACK TO DELAY 0. Real matches crossed that line: an NA player (10-05, 42 battles as guest, RTT' 68-128)
-# froze 1.1-3 % of the time with 5-18 felt freezes a minute and 0 frames of the host's input in hand 90-98 % of the
-# time, and NA players reported it again after their tournament. Each seat lowers only its own delay, so a player
-# who switched OFF still froze against an ON opponent -- the switch could not protect anyone; the default had to move.
-DEFAULT_ON = True
-
-# Real-match comparison switch. True: the main version and every thin layer built on it (a launch whose base.txt chain
-# holds CP_VERSION) run the game's own netcode for EVERYONE, whatever the switch says. It was True for one comparison
-# session on 2026-09-29 (250ebbb): against the same opponent, CLASSIC played at 7 frames of input delay where NEW at
-# delay -1 had played at 5, both smooth, and the user felt the new one a little more responsive -- so it is False again
-# and the New netcode is back.
-# 2026-11 (the V1.5 rework): CP_VERSION is ReBalance of Souls V2.0, the root of every version (V1.6 and V1.7 layer on
-# it); it was the Community Patch, whose folder V1.5 replaces. With the switch False this changes nothing.
-CP_FORCE_CLASSIC = False
-CP_VERSION = "ReBalance of Souls V2.0"
-CHOICE_NAME = "netcode.json"                 # Json/netcode.json: {"NETCODE": "ON"} or {"NETCODE": "OFF"}
 
 # this module lives in <repo>/launcher/; the repo's Json/ folder is where the launcher keeps its settings
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -121,7 +88,6 @@ TEXT = {
         "# player without it, the battle plays the netcode above.\n"
         "lock 1\nsleep 1\nwindow 8\ndelay 0\nprobe 1\nscheme 2\n"),
 }
-WANT = {"classic": CLASSIC, "new": NEW}
 # The master's keys the switch does not set -- capture, demodt, demolag, and NETUP part 1's tempo and resend: when the
 # switch writes NEW it keeps a player's own lines for them (so `tempo 0` or `demodt 0` survives a launcher start; the
 # launcher dropped them before 2026-11-06). CLASSIC never carries them: it is the game's own netcode.
@@ -162,7 +128,8 @@ def _key(line):
 
 
 class NetcodeError(Exception):
-    """The switch could not be applied; nothing was changed. A launcher must not start the game on this."""
+    """The launch step could not tidy bros_net.txt (it is where it was, unless the message says it was moved). A launcher
+    must not start the game on this."""
 
 
 def c_atoi(b, i):
@@ -267,9 +234,10 @@ def describe(v):
         return "CLASSIC (the game's own netcode)"
     if v == NEW:
         return "NEW (the Rebalance netcode, build 3), delay %d" % NEW[3]
-    if v in EARLIER:
-        return "NEW (the Rebalance netcode, build 3) at delay %d, an earlier setting%s" % (
-            v[3], " (the master's built-in values)" if v == DEFAULTS else "")
+    if v in EARLIER:                                   # r3 (hx113 N2): the value that differs from NEW's
+        return "NEW (the Rebalance netcode, build 3) at %s, an earlier setting%s" % (
+            "sleep %d ms" % v[1] if v[1] != NEW[1] else "delay %d" % v[3],
+            " (the master's built-in values)" if v == DEFAULTS else "")
     return "CUSTOM -- lock %d, sleep %d ms, window %d, delay %d, probe %d (neither classic nor new)" % v
 
 
@@ -290,62 +258,6 @@ def current(game):
         return "unreadable", DEFAULTS, e
     v = parse(raw)
     return ("classic" if v == CLASSIC else "new" if v == NEW or v in EARLIER else "custom"), v, raw
-
-
-# ---------------------------------------------------------------------------------------------------------------------
-# The launcher's switch
-# ---------------------------------------------------------------------------------------------------------------------
-
-def choice_path(base_dir):
-    return os.path.join(base_dir, "Json", CHOICE_NAME)
-
-
-def load_choice(base_dir):
-    """True = the switch is ON. A missing, unreadable or unexpected Json/netcode.json reads as DEFAULT_ON."""
-    try:
-        with open(choice_path(base_dir), "r", encoding="utf-8") as f:
-            v = json.load(f).get("NETCODE")
-    except Exception:
-        return DEFAULT_ON
-    if v == "ON":
-        return True
-    if v == "OFF":
-        return False
-    return DEFAULT_ON
-
-
-def save_choice(base_dir, on):
-    """Keep the switch's position in Json/netcode.json (through a temporary file). Raises NetcodeError if it does not
-    read back."""
-    path = choice_path(base_dir)
-    tmp = path + ".tmp"
-    try:
-        os.makedirs(os.path.dirname(path), exist_ok=True)
-        with open(tmp, "w", encoding="utf-8") as f:
-            json.dump({"NETCODE": "ON" if on else "OFF"}, f)
-            f.flush()
-            os.fsync(f.fileno())
-        os.replace(tmp, path)
-    except OSError as e:
-        try:
-            if os.path.exists(tmp):
-                os.remove(tmp)
-        except OSError:
-            pass
-        raise NetcodeError("could not save the netcode switch in %s (%s)" % (path, e))
-    if load_choice(base_dir) != bool(on):
-        raise NetcodeError("the netcode switch did not read back from %s" % path)
-
-
-def shipped_file(base_dir, chain):
-    """The bros_net.txt a version ships -- GameVersions/<v>/Overlay/bros_net.txt -- along its base.txt chain (root
-    first), the last one winning, the order install_overlay copies Overlay files in. None if the chain ships none."""
-    found = None
-    for v in chain or ():
-        p = os.path.join(base_dir, "GameVersions", v, "Overlay", NAME)
-        if os.path.isfile(p):
-            found = p
-    return found
 
 
 def shipped_contents(base_dir):
@@ -374,6 +286,168 @@ def loader_reads_it(dll):
             return NAME.encode() in f.read()
     except OSError:
         return None
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# The launch step: the old switch's file moved aside (RL-5e)
+# ---------------------------------------------------------------------------------------------------------------------
+
+FIVE = (b"lock", b"sleep", b"window", b"delay", b"probe")       # the values the switch wrote
+
+
+def own_lines(raw):
+    """The lines of `raw` that set a key other than the switch's five values, as written, in file order -- the
+    player's own (extra_lines' EXTRA_KEYS and any other key) -- with the NEW file's own `scheme 2` left out once.
+    Comments and blank lines are not lines of a key."""
+    out = []
+    if not isinstance(raw, bytes):
+        return out
+    if raw.startswith(b"\xef\xbb\xbf"):
+        raw = raw[3:]
+    own = [x.strip(b" \t") for x in TEXT["new"].encode().split(b"\n") if _key(x) and _key(x) not in FIVE]
+    for line in raw.split(b"\0", 1)[0].replace(b"\r\n", b"\n").replace(b"\r", b"\n").split(b"\n"):
+        s = line.strip(b" \t")
+        if not s or s.startswith(b"#") or _key(line) in FIVE:
+            continue
+        if s in own:
+            own.remove(s)
+            continue
+        out.append(s)
+    return out
+
+
+def keys_set(raw):
+    """The keys `raw`'s lines set (comments and blank lines left out), as the master reads them."""
+    if raw.startswith(b"\xef\xbb\xbf"):
+        raw = raw[3:]
+    return {_key(x) for x in raw.split(b"\0", 1)[0].replace(b"\r", b"\n").split(b"\n")
+            if x.strip(b" \t") and not x.strip(b" \t").startswith(b"#")}
+
+
+def keep_marked(raw):
+    """True if a comment line of `raw` starts with the word `keep` ("# keep", "# Keep: lab a0d's fallback"): its
+    writer's way to say the file is his, whatever its values -- for a lab's or an expert's file that the tidy step
+    would otherwise take for the old switch's (session 3's hx108 N2)."""
+    if not isinstance(raw, bytes):
+        return False
+    for line in raw.split(b"\0", 1)[0].replace(b"\r", b"\n").split(b"\n"):
+        s = line.strip(b" \t").lstrip(b"\xef\xbb\xbf")
+        if s.startswith(b"#"):
+            w = s.lstrip(b"# \t").lower()
+            if w.startswith(b"keep") and not w[4:5].isalpha():
+                return True
+    return False
+
+
+BY_HAND = ("classic", "new")
+KEEP_LINE = "# keep: written by netcode_mode.py %s -- the backup netcode, set by hand; the launchers leave this file\n"
+
+
+def by_hand_of(raw):
+    """'classic' or 'new' when `raw` begins with the line write_by_hand() puts first, else None (r4)."""
+    if isinstance(raw, bytes):
+        for which in BY_HAND:
+            if raw.startswith((KEEP_LINE % which).encode()):
+                return which
+    return None
+
+
+def launcher_wrote(raw, base_dir=None):
+    """True if `raw` is a bros_net.txt the launcher's old switch wrote as it wrote it: a version's shipped file byte for
+    byte, or values the switch wrote (CLASSIC, NEW, EARLIER, a shipped file's), all five set, and no line of the
+    player's own. Comments do not count, as for the switch (an older text of NEW, with other comments, is still NEW);
+    an empty file or one of comments only is not the switch's (it wrote the five values every time), nor a file
+    with a `# keep` line (keep_marked)."""
+    if not isinstance(raw, bytes) or keep_marked(raw):
+        return False
+    shipped = shipped_contents(base_dir) if base_dir else set()
+    if raw in shipped:
+        return True
+    known = {CLASSIC, NEW} | EARLIER | {parse(c) for c in shipped}
+    return parse(raw) in known and not own_lines(raw) and set(FIVE) <= keys_set(raw)
+
+
+class MovedNotReadBack(OSError):
+    """The rename was done, but the moved file did not read back as bros_net.txt's bytes (r3, hx113 N3)."""
+    def __init__(self, keep):
+        OSError.__init__(self, "the moved file %s did not read back" % os.path.basename(keep))
+        self.keep = keep
+
+
+def _move_aside(path, raw):
+    """Rename <path> to <name>.launcher-<date>-<time> (-2, -3 ... when the name is taken), never over another file;
+    the moved file is read back (MovedNotReadBack) and <path> must be gone. Returns the new path."""
+    base = path + ".launcher-" + datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
+    keep, k = base, 1
+    while os.path.lexists(keep):
+        k += 1
+        keep = "%s-%d" % (base, k)
+    os.rename(path, keep)
+    # r4 (session 3's hx125 N1): any error of the read-back says the file was moved, as a wrong read does
+    try:
+        with open(keep, "rb") as f:
+            same = f.read() == raw
+    except OSError:
+        raise MovedNotReadBack(keep)
+    if not same:
+        raise MovedNotReadBack(keep)
+    if os.path.lexists(path):
+        raise OSError("%s is still there after the move" % os.path.basename(path))
+    return keep
+
+
+def mode_of(v, raw=None):
+    """The battles a file's values go to (the master: the file's mode is lock 1 Improved delay based, lock 0 Classic;
+    a Rollback battle plays Improved delay based's values until its barrier -- r3: only with protocol v2 in the file,
+    for without it TR-3c's master drops a Rollback battle to Improved delay based, v2_note)."""
+    if not v[0]:
+        return "Classic battles"
+    if raw is not None and scheme_of(raw) != 2:
+        return "Improved delay based battles"
+    return "Improved delay based battles, and Rollback battles until their barrier"
+
+
+def v2_note(v, raw):
+    """r3 (session 3's hx113 S2): what a kept file without protocol v2 costs now -- its Rollback battles play Improved
+    delay based (TR-3c drops them at the setup, and the peer's at v2's HELLO)."""
+    if v[0] and scheme_of(raw) != 2:
+        return ("; protocol v2 is off in it, so your Rollback battles play Improved delay based -- add `scheme 2`, or "
+                "move the file away")
+    return ""
+
+
+def tidy(game, base_dir=None):
+    """RL-5e's step: a bros_net.txt the old switch wrote is moved aside once; any other file stays. `base_dir` (the
+    repo) says which files the versions ship. Returns one line for the console, or None when there is no file.
+    Raises NetcodeError -- with bros_net.txt where it was -- if the folder is not the game's or the file cannot be
+    read or moved."""
+    if not os.path.isfile(os.path.join(game, EXE)):
+        raise NetcodeError("%s is not the game folder (no %s)" % (game, EXE))
+    path = os.path.join(game, NAME)
+    state, v, raw = current(game)
+    if state == "absent":
+        return None
+    if state == "unreadable":
+        raise NetcodeError("%s cannot be read (%s) -- close whatever holds it, or move or remove it by hand"
+                           % (path, raw))
+    if launcher_wrote(raw, base_dir):
+        try:
+            keep = _move_aside(path, raw)
+        except MovedNotReadBack as e:
+            raise NetcodeError("moved the launcher's old %s to %s, but its copy did not read back -- look at that file "
+                               "before the next launch" % (path, os.path.basename(e.keep)))
+        except OSError as e:
+            raise NetcodeError("could not move the launcher's old %s aside (%s)" % (path, e))
+        return ("the launcher's netcode switch is gone: the netcode is chosen in the game's room (Create room, ranked "
+                "and free battle). The %s it wrote (%s) was moved to %s" % (NAME, describe(v), os.path.basename(keep)))
+    mine = own_lines(raw)
+    hand = by_hand_of(raw)
+    mark = ""
+    if keep_marked(raw):
+        mark = " (netcode_mode.py %s's backup netcode, its # keep line)" % hand if hand else " (its # keep line)"
+    return ("your own %s stays%s: the master gives its values (%s) to %s%s%s"
+            % (NAME, mark, values(v), mode_of(v, raw),
+               "; your lines: " + ", ".join(x.decode("latin-1") for x in mine) if mine else "", v2_note(v, raw)))
 
 
 def _keep_copy(path, raw):
@@ -419,77 +493,67 @@ def _write(path, data):
             raise OSError("%s did not read back as written" % os.path.basename(path))
 
 
-def apply(game, on, shipped=None, base_dir=None):
-    """Write <game>/bros_net.txt for the switch: CLASSIC when off; when on, the version's own file (`shipped`, a path
-    from shipped_file()) or, if the version ships none, NEW. A file whose values are neither mode's nor any version's
-    shipped file's (edited by hand; `base_dir` says where the versions are) is kept first. Returns one line for the
-    console. Raises NetcodeError -- with bros_net.txt unchanged -- if the folder is not the game's, or a file cannot be
-    read or written."""
+def write_by_hand(game, which, base_dir=None):
+    """r4: `classic` / `new` by hand -- the backup netcode. Writes <game>\\bros_net.txt with CLASSIC's or NEW's text
+    under KEEP_LINE, so the launchers' tidy step leaves it (keep_marked). Its values go to the battles of its mode, and
+    its mode is the fallback netcode, used when the room plug-in does not answer (a lab sitting). `new` keeps a
+    player's own lines for the master's other keys (EXTRA_KEYS), as the switch did. The file there is kept first, as
+    <name>.user-<date>-<time>, unless it is one this command or the launcher wrote (values known, no `# keep` line of
+    another's) and every line of the player's goes into the new file. Returns one line for the console. Raises
+    NetcodeError -- with bros_net.txt unchanged -- if the folder is not the game's or a file cannot be read or
+    written."""
+    if which not in BY_HAND:
+        raise NetcodeError("by hand: classic or new, not %r" % (which,))
     if not os.path.isfile(os.path.join(game, EXE)):
         raise NetcodeError("%s is not the game folder (no %s)" % (game, EXE))
     path = os.path.join(game, NAME)
     state, _v, raw = current(game)
     if state == "unreadable":
-        raise NetcodeError("%s cannot be read (%s) -- close whatever holds it, or fix or remove it by hand"
+        raise NetcodeError("%s cannot be read (%s) -- close whatever holds it, or move or remove it by hand"
                            % (path, raw))
-    extras = []
-    if on and shipped:
-        try:
-            with open(shipped, "rb") as f:
-                want = f.read()
-        except OSError as e:
-            raise NetcodeError("cannot read the version's %s (%s)" % (shipped, e))
-        what = "ON -- the version's own %s" % NAME
-    elif on:
-        extras = extra_lines(raw)
-        want = TEXT["new"].encode() + b"".join(x + b"\n" for x in extras)
-        what = "ON -- NEW, build 3"
-    else:
-        want = TEXT["classic"].encode()
-        what = "OFF -- CLASSIC, the game's own netcode"
+    extras = extra_lines(raw) if which == "new" else []
+    want = (KEEP_LINE % which).encode() + TEXT[which].encode() + b"".join(x + b"\n" for x in extras)
     kept = None
-    if raw is not None and raw != want:
-        # a hand edit is a file whose VALUES are none the launcher writes: comments do not count (an older revision of
-        # a version's own file, with other comments, is still that version's file), as for CLASSIC and NEW by hand
-        known = {CLASSIC, NEW} | EARLIER | ({parse(c) for c in shipped_contents(base_dir)} if base_dir else set())
-        if parse(raw) not in known:
-            try:
-                kept = _keep_copy(path, raw)
-            except OSError as e:
-                raise NetcodeError("could not keep a copy of your hand-edited %s (%s)" % (NAME, e))
     if raw != want:
+        if raw is not None:
+            known = {CLASSIC, NEW} | EARLIER | ({parse(c) for c in shipped_contents(base_dir)} if base_dir else set())
+            ours = bool(by_hand_of(raw)) or (parse(raw) in known and not keep_marked(raw))
+            lost = [x for x in own_lines(raw) if x not in extras]
+            if not ours or lost:
+                try:
+                    kept = _keep_copy(path, raw)
+                except OSError as e:
+                    raise NetcodeError("could not keep a copy of your own %s (%s)" % (NAME, e))
         try:
             _write(path, want)
         except OSError as e:
             raise NetcodeError("could not write %s (%s)" % (path, e))
     got = parse(want)
-    if (not on and got != CLASSIC) or (on and not shipped and got != NEW):
+    if got != (CLASSIC if which == "classic" else NEW) or by_hand_of(want) != which:
         raise NetcodeError("%s reads back as %s -- check it" % (NAME, describe(got)))
-    line = "%s (%s%s)%s" % (what, values(got), ", protocol v2" if scheme_of(want) == 2 else "",
-                             "" if raw != want else ", already in place")
+    line = ("%s set by hand to %s (%s%s)%s -- the fallback netcode when the room plug-in does not answer, and the "
+            "values of %s; marked `# keep`, so the launchers leave it"
+            % (NAME, which.upper(), values(got), ", protocol v2" if scheme_of(want) == 2 else "",
+               ", already in place" if raw == want else "", mode_of(got, want)))
     if kept:
-        line += "; your hand-edited %s was kept as %s" % (NAME, os.path.basename(kept))
+        line += "; the file that was there is kept as %s" % os.path.basename(kept)
     if extras:
         line += "; your own line(s) kept: %s" % ", ".join(x.decode("latin-1") for x in extras)
     return line
 
 
-def launch_step(base_dir, game, chain, loader=None):
-    """The launch-time step for the launchers: applies the saved switch for the version whose base.txt chain (root
-    first) is `chain`, prints what it did, and returns that line. `loader` is the dinput8.dll installed for this launch;
-    one without PART 41 gets a note. Raises NetcodeError -- the caller must then not start the game."""
-    forced = CP_FORCE_CLASSIC and CP_VERSION in (chain or ())
-    on = False if forced else load_choice(base_dir)
-    chose = os.path.exists(choice_path(base_dir))      # a version's test block only for a player who switched ON
-    line = apply(game, on, shipped_file(base_dir, chain) if on and chose else None, base_dir)
-    if forced:
-        line += " -- forced on %s and every version built on it, whatever the switch says (CP_FORCE_CLASSIC)" \
-            % CP_VERSION
-    print("[netcode] " + line)
+def launch_step(base_dir, game, chain=None, loader=None):
+    """The launch-time step for the launchers: tidy() for this game folder, its line printed and returned ("" when
+    there is no file). `chain` (the version's base.txt chain) is kept for the launchers' calls and not used. `loader`
+    is the dinput8.dll installed for this launch; one without PART 41 gets a note. Raises NetcodeError -- the caller
+    must then not start the game."""
+    line = tidy(game, base_dir)
+    if line:
+        print("[netcode] " + line)
     if loader and loader_reads_it(loader) is False:
-        print("[netcode] note: the dinput8.dll installed for this launch has no netcode switch (a game mode's own "
-              "loader), so this game runs the game's own netcode whatever the switch says")
-    return line
+        print("[netcode] note: the dinput8.dll installed for this launch is a game mode's own loader (no PART 41), so "
+              "this game runs the game's own netcode whatever the room chooses")
+    return line or ""
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -519,81 +583,46 @@ def default_game():
 def status(game):
     state, v, raw = current(game)
     print("game folder: %s%s" % (game, "" if os.path.isfile(os.path.join(game, EXE)) else "   !! %s not found here" % EXE))
+    print("  the netcode: chosen in the game's room (Create room, ranked and free battle), the host's choice")
     if state == "absent":
-        print("  %s: none -- the master uses its built-in values" % NAME)
+        print("  %s: none -- every netcode plays its own values (protocol v2 in Improved delay based)" % NAME)
     elif state == "unreadable":
-        print("  %s: cannot be read (%s) -- the master uses its built-in values" % (NAME, raw))
+        print("  %s: cannot be read (%s) -- the master reads none" % (NAME, raw))
     else:
-        print("  %s: %d bytes%s" % (NAME, len(raw), "" if raw in (TEXT["classic"].encode(), TEXT["new"].encode())
-                                     else " (not written by the netcode toggle)"))
-    print("  => the next game start uses: %s" % describe(v))
-    print("  protocol v2 (NETUP part 2): %s" % ("on (scheme 2)" if scheme_of(raw if isinstance(raw, bytes) else b"") == 2
-                                                 else "off"))
-    if _repo_json():
-        print("  the launcher's New netcode switch: %s%s" % ("ON" if load_choice(REPO) else "OFF",
-              "" if os.path.exists(choice_path(REPO)) else " (never switched: the default)"))
+        repo = REPO if _repo_json() else None
+        if launcher_wrote(raw, repo):
+            print("  %s: %d bytes, written by the launcher's old switch (%s) -- the next launcher start moves it aside"
+                  % (NAME, len(raw), describe(v)))
+        else:
+            mine = own_lines(raw)
+            hand = by_hand_of(raw)
+            print("  %s: %d bytes, %s -- its values (%s) go to %s%s%s" % (
+                NAME, len(raw), "set by hand (netcode_mode.py %s, the backup netcode)" % hand if hand else "your own",
+                values(v), mode_of(v, raw), "; your lines: " + ", ".join(x.decode("latin-1") for x in mine)
+                if mine else "", v2_note(v, raw)))
+        print("  protocol v2 (NETUP part 2) in the file: %s" % ("on (scheme 2)" if scheme_of(raw) == 2 else "off"))
+        print("  the fallback netcode, when the room plug-in does not answer (a lab sitting): %s"
+              % ("Improved delay based" if v[0] else "Classic"))
     return state
 
 
-def _record_choice(on):
-    """After a switch by hand, set the launcher's switch the same way, so the two cannot disagree."""
-    if not _repo_json():
-        return
-    try:
-        save_choice(REPO, on)
-        print("the launcher's New netcode switch is now %s" % ("ON" if on else "OFF"))
-    except NetcodeError as e:
-        print("!! %s -- the launcher's switch was not changed" % e)
-
-
-def switch(game, mode):
-    path = os.path.join(game, NAME)
-    if not os.path.isfile(os.path.join(game, EXE)):
-        print("NOTHING CHANGED: %s is not the game folder (no %s)" % (game, EXE))
-        return 1
-    state, v, raw = current(game)
-    if state == "unreadable":
-        print("NOTHING CHANGED: %s cannot be read (%s) -- fix or remove it by hand first" % (path, raw))
-        return 1
-    want = TEXT[mode].encode()
-    if raw == want:
-        print("Already %s. Nothing to do." % describe(v))
-        _record_choice(mode == "new")
-        return 0
-    if state == "custom" or (raw is not None and parse(raw) not in {CLASSIC, NEW} | EARLIER):
-        try:
-            keep = _keep_copy(path, raw)
-        except OSError as e:
-            print("NOTHING CHANGED: could not keep a copy of your %s (%s)" % (NAME, e))
-            return 1
-        print("kept   your %s as %s" % (NAME, os.path.basename(keep)))
-    try:
-        _write(path, want)
-    except OSError as e:
-        print("NOTHING CHANGED: could not write %s (%s)" % (path, e))
-        return 1
-    got = parse(open(path, "rb").read())
-    if got != WANT[mode]:
-        print("!! %s was written but reads back as %s -- check it" % (NAME, describe(got)))
-        return 1
-    print("wrote  %s: %s" % (NAME, describe(got)))
-    _record_choice(mode == "new")
-    print("It takes effect at the next game start (launcher or exe). For a fair comparison, both players use the same.")
-    return 0
-
-
 def main(argv):
-    if len(argv) < 2 or argv[1] not in ("status", "classic", "new"):
+    if len(argv) < 2 or argv[1] not in ("status",) + BY_HAND:
         print(__doc__)
         return 2
     game = argv[2] if len(argv) > 2 else default_game()
     if not os.path.isdir(game):
         print("no such folder: %s -- pass the game folder as the second argument" % game)
         return 2
-    if argv[1] == "status":
-        status(game)
+    if argv[1] in BY_HAND:
+        try:
+            print(write_by_hand(game, argv[1], REPO if _repo_json() else None))
+        except NetcodeError as e:
+            print("netcode_mode: %s" % e)
+            return 1
         return 0
-    return switch(game, argv[1])
+    status(game)
+    return 0
 
 
 if __name__ == "__main__":

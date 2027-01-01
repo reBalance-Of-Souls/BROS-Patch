@@ -1,10 +1,10 @@
-"""Thin layers on ReBalance of Souls V2.0: every layer keeps its parent's rows in its own copies of the shared tables.
+"""Thin layers on ReBalance of Souls V2.1: every layer keeps its parent's rows in its own copies of the shared tables.
 
 THE MODEL (Berg, 2026-11-01: inheritance from V1.5 -- "all a dev has to do is push changes onto [it] to get said
 changes for everyone, but they would be able to add changes to a specific version ... if they want it to be exclusive
 to it"; V1.6 (was V1.2) carries Orihime, V1.7 (was V1.3) inherits from V1.6 and adds Yumichika)
 -------------------------------------------------------------------------------------------------------------------
-    ReBalance of Souls V2.0            the root: the balance, every feature, Zangetsu, the Reborn
+    ReBalance of Souls V2.1            the root: the balance, every feature, Zangetsu, the Reborn
     ReBalance of Souls V1.6            a layer over V1.5 (base.txt + inherit.json): Orihime, and V1.6's own changes
     ReBalance of Souls V1.7            a layer over V1.6 (base.txt + inherit.json): Yumichika, and V1.7's own changes
 

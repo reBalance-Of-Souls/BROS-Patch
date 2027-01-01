@@ -475,10 +475,18 @@ class _Window(object):
         t.title(parent.title() or "ReBalance of Souls")
         t.configure(bg=BG)
         t.resizable(False, False)
-        try:
-            ico = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "ressources", "pimplin.ico")
-            if WINDOWS and os.path.exists(ico):
-                t.iconbitmap(ico)
+        try:                              # the launcher's icon (launcher/app_icon.py: the game's logo unless changed)
+            base = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+            try:
+                from launcher import app_icon
+            except Exception:
+                app_icon = None
+            if app_icon is not None:
+                app_icon.apply_to(t, base)
+            else:
+                ico = os.path.join(base, "ressources", "taskbar.ico")
+                if WINDOWS and os.path.exists(ico):
+                    t.iconbitmap(ico)
         except Exception:
             pass
         try:

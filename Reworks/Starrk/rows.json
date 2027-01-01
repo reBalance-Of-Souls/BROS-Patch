@@ -1,0 +1,113 @@
+{
+ "about": "Starrk rework (beta, 2026-11-15): Starrk's rows of the shared tables, applied by launcher/starrk_rework.py at launch over the version's tables -- the cells the rework's version folder (branch starrk-rework, GameVersions/Bleach Rebalance of Souls V1.7 Starrk Rework) changed in V1.7's rows, and its one renamed row (MdlDefaultVisible: his weapon 0's visibility row, pl033_wep00_00 -> pl033_wep00_01). chara_bgm needs the rework's music bank: left as the version's without it.",
+ "tables": {
+  "Script/CharaStatus.fsv": {
+   "pl033": {
+    "cells": {
+     "rev_max_reishi": "12500",
+     "evo_fighting_param": "3.25",
+     "rev_fighting_param": "3",
+     "evo_kikonsyouka_param": "2.25",
+     "ura_transform_mothod": "1",
+     "dash_speed": "0.15",
+     "rev_dash_speed": "0.165"
+    }
+   }
+  },
+  "Script/CharaModelVisible.fsv": {
+   "pl033": {
+    "cells": {
+     "cosA": "pl033_cos00",
+     "faceA": "pl033_face00",
+     "hairA": "pl033_hair00",
+     "cosB": "pl033_cos01",
+     "faceB": "pl033_face01",
+     "hairB": "pl033_hair01",
+     "scaleB": "1.05",
+     "cosC": "pl033_cos01",
+     "faceC": "pl033_face01",
+     "hairC": "pl033_hair01"
+    }
+   }
+  },
+  "Script/MdlDefaultVisible.fsv": {
+   "pl033_wep00_00": {
+    "replace": [
+     [
+      "_csv0",
+      "pl033_wep00_01"
+     ],
+     [
+      "off_select",
+      "選択非表示"
+     ],
+     [
+      "off_0",
+      "0"
+     ],
+     [
+      "off_1",
+      ""
+     ],
+     [
+      "off_2",
+      ""
+     ],
+     [
+      "off_3",
+      ""
+     ],
+     [
+      "off_4",
+      ""
+     ],
+     [
+      "off_5",
+      ""
+     ],
+     [
+      "off_6",
+      ""
+     ],
+     [
+      "off_7",
+      ""
+     ],
+     [
+      "tgt_cos_id",
+      ""
+     ]
+    ]
+   }
+  },
+  "Script/WepVisible.fsv": {
+   "pl033": {
+    "cells": {
+     "wep0_vis0": "通常状態",
+     "wep0_vis1": "特殊デモ中",
+     "wep1_vis0": "覚醒状態",
+     "wep3_vis0": "裏覚醒状態"
+    }
+   }
+  },
+  "Script/additional_status_effect.fsv": {
+   "pl033_0": {
+    "cells": {
+     "LV4": "COM_tm_EvolveAura00",
+     "LV4_Component": "body"
+    }
+   }
+  },
+  "Script/chara_bgm.tbl": {
+   "_needs": [
+    "Overlay/Sound/bgm.bnk"
+   ],
+   "pl033": {
+    "cells": {
+     "bgm_evo": "bgm_pl033_evo",
+     "bgm_rev": "bgm_rev_0290"
+    }
+   }
+  }
+ }
+}

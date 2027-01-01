@@ -9,7 +9,7 @@ current FORMAT; the plugin's test t_online_pool3.py, ROOMMATCH 2026-12-01, after
 
 WHY (Berg, 2026-10-24: "make sure that there would be no chance of desync between public beta and dev patch CP")
   The public beta ("ReBalance of Souls V1.5 (beta)", BROS-Patch launcher/beta.py) is the Dev launcher's install of
-  "ReBalance of Souls V2.0", captured and encrypted. A fixed shared pool (603966, 2026-10-16) also paired DIFFERENT
+  "ReBalance of Souls V2.1", captured and encrypted. A fixed shared pool (603966, 2026-10-16) also paired DIFFERENT
   builds, and where those differ a match desyncs. So both launchers derive the code from the installed game itself,
   with this one function: the same content gives the same code; any difference gives another code, so two different
   builds never meet.

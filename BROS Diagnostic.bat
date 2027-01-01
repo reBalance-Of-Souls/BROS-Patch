@@ -319,8 +319,8 @@ if ($cfg) {
     }
     $inst.Add('Launcher settings: ' + ($keep -join ', '))
 }
-$nj = Join-Path $root 'Json\netcode.json'
-if (Test-Path $nj) { $inst.Add('New netcode switch saved by the player: ' + ((Get-Content $nj -Raw) -replace '\s+', ' ')) } else { $inst.Add('New netcode switch: never touched (default)') }
+$nj = Join-Path $game 'bros_net.txt'
+if (Test-Path $nj) { $inst.Add('bros_net.txt beside the game (the netcode is chosen in the game''s room; this file''s values go to battles of its mode): ' + ((Get-Content $nj -Raw) -replace '\s+', ' ')) } else { $inst.Add('bros_net.txt beside the game: none (every netcode plays its own values; the netcode is chosen in the game''s room)') }
 
 $exe = Get-Item (Join-Path $game 'BLEACH_Rebirth_of_Souls.exe')
 $inst.Add(("Game exe: {0} bytes, file version {1}, {2}" -f $exe.Length, $exe.VersionInfo.FileVersion, $exe.LastWriteTime.ToString('yyyy-MM-dd HH:mm')))

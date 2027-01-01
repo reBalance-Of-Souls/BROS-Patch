@@ -1,0 +1,1002 @@
+{
+ "about": "Starrk rework (beta, 2026-11-15): every file of Reworks/Starrk that a launch installs, with its game path; launcher/starrk_rework.py refuses a file that is not these bytes. Script/ and Motion/ go over the version's mirror; Overlay/ goes through the launcher's overlay pairs (stock backed up, put back when the switch is OFF); Plugin/ is installed by the launch step while ON only (never from Files/Matchmaking/Plugins). steam_path false: a path the Steam game does not have -- a launch with the switch OFF removes it when it holds these bytes; register: while ON its launch registers it in Fnames/file_exist.htable (the rework's version folder registered these 57; its 27 new CPU attack files it did not, nor are they here). optional (the music bank): left out, with what needs it, when it is not in the checkout or the version's bank is not base_md5, the one it was built from.",
+ "files": [
+  {
+   "src": "Motion/pl033.tactpkg",
+   "path": "Motion/pl033.tactpkg",
+   "md5": "7de82811ad5ae0141d932f3da4f4936d",
+   "size": 48838508,
+   "steam_path": true
+  },
+  {
+   "src": "Overlay/00HIGH/Effect/spfx/pl033/P033_BlueCero.desktop.vfxt",
+   "path": "00HIGH/Effect/spfx/pl033/P033_BlueCero.desktop.vfxt",
+   "md5": "467b3417bc649de588e7535d0e0e13c2",
+   "size": 4640300,
+   "steam_path": false,
+   "register": true
+  },
+  {
+   "src": "Overlay/00HIGH/Effect/spfx/pl033/P033_BlueCero.vfxb",
+   "path": "00HIGH/Effect/spfx/pl033/P033_BlueCero.vfxb",
+   "md5": "ee4e14f1be9fe7b99614b004cfaacb18",
+   "size": 676022,
+   "steam_path": false,
+   "register": true
+  },
+  {
+   "src": "Overlay/00HIGH/Effect/spfx/pl033/P033_FSmoke.desktop.vfxt",
+   "path": "00HIGH/Effect/spfx/pl033/P033_FSmoke.desktop.vfxt",
+   "md5": "c3bf053d850d2b155a2930dd688603ee",
+   "size": 9246152,
+   "steam_path": false,
+   "register": true
+  },
+  {
+   "src": "Overlay/00HIGH/Effect/spfx/pl033/P033_FSmoke.vfxb",
+   "path": "00HIGH/Effect/spfx/pl033/P033_FSmoke.vfxb",
+   "md5": "13765ad12f937961e1b889d221e7442e",
+   "size": 358876,
+   "steam_path": false,
+   "register": true
+  },
+  {
+   "src": "Overlay/00HIGH/Effect/spfx/pl033/P033_Metra_Orb.desktop.vfxt",
+   "path": "00HIGH/Effect/spfx/pl033/P033_Metra_Orb.desktop.vfxt",
+   "md5": "ad804e90e9655fba620e5c1699b06359",
+   "size": 139126,
+   "steam_path": false,
+   "register": true
+  },
+  {
+   "src": "Overlay/00HIGH/Effect/spfx/pl033/P033_Metra_Orb.vfxb",
+   "path": "00HIGH/Effect/spfx/pl033/P033_Metra_Orb.vfxb",
+   "md5": "b7a8549bb4b849f1139f6795b223a004",
+   "size": 2329,
+   "steam_path": false,
+   "register": true
+  },
+  {
+   "src": "Overlay/00HIGH/Effect/spfx/pl033/P033_Metra_Out.desktop.vfxt",
+   "path": "00HIGH/Effect/spfx/pl033/P033_Metra_Out.desktop.vfxt",
+   "md5": "ad804e90e9655fba620e5c1699b06359",
+   "size": 139126,
+   "steam_path": false,
+   "register": true
+  },
+  {
+   "src": "Overlay/00HIGH/Effect/spfx/pl033/P033_Metra_Out.vfxb",
+   "path": "00HIGH/Effect/spfx/pl033/P033_Metra_Out.vfxb",
+   "md5": "a3c1fb4ed9557ef21f3bf35184546899",
+   "size": 2310,
+   "steam_path": false,
+   "register": true
+  },
+  {
+   "src": "Overlay/00HIGH/Effect/spfx/pl033/P033_SFA_Stab.desktop.vfxt",
+   "path": "00HIGH/Effect/spfx/pl033/P033_SFA_Stab.desktop.vfxt",
+   "md5": "84a3f6ddef37c3645e8ea47532e10c20",
+   "size": 750567,
+   "steam_path": false,
+   "register": true
+  },
+  {
+   "src": "Overlay/00HIGH/Effect/spfx/pl033/P033_SFA_Stab.vfxb",
+   "path": "00HIGH/Effect/spfx/pl033/P033_SFA_Stab.vfxb",
+   "md5": "7997e2067ef30c3283b80c81742e7ef4",
+   "size": 287125,
+   "steam_path": false,
+   "register": true
+  },
+  {
+   "src": "Overlay/00HIGH/Effect/spfx/pl033/P033_Wall_00.desktop.vfxt",
+   "path": "00HIGH/Effect/spfx/pl033/P033_Wall_00.desktop.vfxt",
+   "md5": "aafdf9a7c896295e7f17d8c790400978",
+   "size": 3146385,
+   "steam_path": false,
+   "register": true
+  },
+  {
+   "src": "Overlay/00HIGH/Effect/spfx/pl033/P033_Wall_00.vfxb",
+   "path": "00HIGH/Effect/spfx/pl033/P033_Wall_00.vfxb",
+   "md5": "1892ce11bc7445f4ea8674567b96f0ec",
+   "size": 80796,
+   "steam_path": false,
+   "register": true
+  },
+  {
+   "src": "Overlay/00HIGH/Model/chara/pl033_wep02_01_00.lds",
+   "path": "00HIGH/Model/chara/pl033_wep02_01_00.lds",
+   "md5": "5c1e8fc1a8834369e14ca83766eb5153",
+   "size": 109268,
+   "steam_path": false,
+   "register": true
+  },
+  {
+   "src": "Overlay/00HIGH/Model/chara/pl033_wep02_01_00.tmd2",
+   "path": "00HIGH/Model/chara/pl033_wep02_01_00.tmd2",
+   "md5": "73aef2993ba8178bbf454c033a5da8b0",
+   "size": 889979,
+   "steam_path": false,
+   "register": true
+  },
+  {
+   "src": "Overlay/00HIGH/Model/chara/sp003_cos00_01.lds",
+   "path": "00HIGH/Model/chara/sp003_cos00_01.lds",
+   "md5": "1d1d1c412e262f80e4c13b802b72ccc6",
+   "size": 1067839,
+   "steam_path": false,
+   "register": true
+  },
+  {
+   "src": "Overlay/00HIGH/Model/chara/sp003_cos00_01.tmd2",
+   "path": "00HIGH/Model/chara/sp003_cos00_01.tmd2",
+   "md5": "ce926ee5bdf3a11d9cf4d95d39927a8e",
+   "size": 2092669,
+   "steam_path": false,
+   "register": true
+  },
+  {
+   "src": "Overlay/00HIGH/ui/swap/spirit_chara_icon/pl033_pic2.lds",
+   "path": "00HIGH/ui/swap/spirit_chara_icon/pl033_pic2.lds",
+   "md5": "5dfa7e37649518edc74a768b1d9885ad",
+   "size": 121053,
+   "steam_path": false,
+   "register": true
+  },
+  {
+   "src": "Overlay/00HIGH/ui/ui_ActionUniquePl033_0_mdl.cat",
+   "path": "00HIGH/ui/ui_ActionUniquePl033_0_mdl.cat",
+   "md5": "8508601010df1909d12546e4fec67b66",
+   "size": 1869637,
+   "steam_path": true
+  },
+  {
+   "src": "Overlay/00HIGH/ui/ui_ActionUniquePl033_1_mdl.cat",
+   "path": "00HIGH/ui/ui_ActionUniquePl033_1_mdl.cat",
+   "md5": "6cac910008f1c0824c669df1193a6352",
+   "size": 1873704,
+   "steam_path": true
+  },
+  {
+   "src": "Overlay/01MIDDLE/Effect/spfx/pl033/P033_BlueCero.desktop.vfxt",
+   "path": "01MIDDLE/Effect/spfx/pl033/P033_BlueCero.desktop.vfxt",
+   "md5": "d681eff568de291c59343f104c55f15c",
+   "size": 1438913,
+   "steam_path": false,
+   "register": true
+  },
+  {
+   "src": "Overlay/01MIDDLE/Effect/spfx/pl033/P033_BlueCero.vfxb",
+   "path": "01MIDDLE/Effect/spfx/pl033/P033_BlueCero.vfxb",
+   "md5": "ee4e14f1be9fe7b99614b004cfaacb18",
+   "size": 676022,
+   "steam_path": false,
+   "register": true
+  },
+  {
+   "src": "Overlay/01MIDDLE/Effect/spfx/pl033/P033_FSmoke.desktop.vfxt",
+   "path": "01MIDDLE/Effect/spfx/pl033/P033_FSmoke.desktop.vfxt",
+   "md5": "e67f1bd334f22f9f76d885a0e182d423",
+   "size": 4667187,
+   "steam_path": false,
+   "register": true
+  },
+  {
+   "src": "Overlay/01MIDDLE/Effect/spfx/pl033/P033_FSmoke.vfxb",
+   "path": "01MIDDLE/Effect/spfx/pl033/P033_FSmoke.vfxb",
+   "md5": "a80fbe80a4666652b90d285c741a30ca",
+   "size": 358851,
+   "steam_path": false,
+   "register": true
+  },
+  {
+   "src": "Overlay/01MIDDLE/Effect/spfx/pl033/P033_Metra_Orb.desktop.vfxt",
+   "path": "01MIDDLE/Effect/spfx/pl033/P033_Metra_Orb.desktop.vfxt",
+   "md5": "ad804e90e9655fba620e5c1699b06359",
+   "size": 139126,
+   "steam_path": false,
+   "register": true
+  },
+  {
+   "src": "Overlay/01MIDDLE/Effect/spfx/pl033/P033_Metra_Orb.vfxb",
+   "path": "01MIDDLE/Effect/spfx/pl033/P033_Metra_Orb.vfxb",
+   "md5": "b7a8549bb4b849f1139f6795b223a004",
+   "size": 2329,
+   "steam_path": false,
+   "register": true
+  },
+  {
+   "src": "Overlay/01MIDDLE/Effect/spfx/pl033/P033_Metra_Out.desktop.vfxt",
+   "path": "01MIDDLE/Effect/spfx/pl033/P033_Metra_Out.desktop.vfxt",
+   "md5": "ad804e90e9655fba620e5c1699b06359",
+   "size": 139126,
+   "steam_path": false,
+   "register": true
+  },
+  {
+   "src": "Overlay/01MIDDLE/Effect/spfx/pl033/P033_Metra_Out.vfxb",
+   "path": "01MIDDLE/Effect/spfx/pl033/P033_Metra_Out.vfxb",
+   "md5": "a3c1fb4ed9557ef21f3bf35184546899",
+   "size": 2310,
+   "steam_path": false,
+   "register": true
+  },
+  {
+   "src": "Overlay/01MIDDLE/Effect/spfx/pl033/P033_SFA_Stab.desktop.vfxt",
+   "path": "01MIDDLE/Effect/spfx/pl033/P033_SFA_Stab.desktop.vfxt",
+   "md5": "9d812933d1d1dc74731366cc4f318830",
+   "size": 413807,
+   "steam_path": false,
+   "register": true
+  },
+  {
+   "src": "Overlay/01MIDDLE/Effect/spfx/pl033/P033_SFA_Stab.vfxb",
+   "path": "01MIDDLE/Effect/spfx/pl033/P033_SFA_Stab.vfxb",
+   "md5": "7997e2067ef30c3283b80c81742e7ef4",
+   "size": 287125,
+   "steam_path": false,
+   "register": true
+  },
+  {
+   "src": "Overlay/01MIDDLE/Effect/spfx/pl033/P033_Wall_00.desktop.vfxt",
+   "path": "01MIDDLE/Effect/spfx/pl033/P033_Wall_00.desktop.vfxt",
+   "md5": "33b91fffba6193e1a42758cc412ef855",
+   "size": 1392850,
+   "steam_path": false,
+   "register": true
+  },
+  {
+   "src": "Overlay/01MIDDLE/Effect/spfx/pl033/P033_Wall_00.vfxb",
+   "path": "01MIDDLE/Effect/spfx/pl033/P033_Wall_00.vfxb",
+   "md5": "1892ce11bc7445f4ea8674567b96f0ec",
+   "size": 80796,
+   "steam_path": false,
+   "register": true
+  },
+  {
+   "src": "Overlay/01MIDDLE/Model/chara/pl033_wep02_01_00.lds",
+   "path": "01MIDDLE/Model/chara/pl033_wep02_01_00.lds",
+   "md5": "aa049e9db78f049a470003e3923fee78",
+   "size": 61678,
+   "steam_path": false,
+   "register": true
+  },
+  {
+   "src": "Overlay/01MIDDLE/Model/chara/pl033_wep02_01_00.tmd2",
+   "path": "01MIDDLE/Model/chara/pl033_wep02_01_00.tmd2",
+   "md5": "c76eda14a9de523418babe25ea11e8f0",
+   "size": 325074,
+   "steam_path": false,
+   "register": true
+  },
+  {
+   "src": "Overlay/01MIDDLE/Model/chara/sp003_cos00_01.lds",
+   "path": "01MIDDLE/Model/chara/sp003_cos00_01.lds",
+   "md5": "36a073b89e1a1ab0cdc712096fc3b85f",
+   "size": 590937,
+   "steam_path": false,
+   "register": true
+  },
+  {
+   "src": "Overlay/01MIDDLE/Model/chara/sp003_cos00_01.tmd2",
+   "path": "01MIDDLE/Model/chara/sp003_cos00_01.tmd2",
+   "md5": "34a27c7f88dc6bd7d4a20cb503b3290a",
+   "size": 1267429,
+   "steam_path": false,
+   "register": true
+  },
+  {
+   "src": "Overlay/01MIDDLE/ui/swap/spirit_chara_icon/pl033_pic2.lds",
+   "path": "01MIDDLE/ui/swap/spirit_chara_icon/pl033_pic2.lds",
+   "md5": "d52ae7dab3d85babf709a49f00848bb9",
+   "size": 29831,
+   "steam_path": false,
+   "register": true
+  },
+  {
+   "src": "Overlay/01MIDDLE/ui/ui_ActionUniquePl033_0_mdl.cat",
+   "path": "01MIDDLE/ui/ui_ActionUniquePl033_0_mdl.cat",
+   "md5": "a5996cbf561772d23d698f476871a824",
+   "size": 602055,
+   "steam_path": true
+  },
+  {
+   "src": "Overlay/01MIDDLE/ui/ui_ActionUniquePl033_1_mdl.cat",
+   "path": "01MIDDLE/ui/ui_ActionUniquePl033_1_mdl.cat",
+   "md5": "da567489c099fa846392ddf84f5eae4c",
+   "size": 603092,
+   "steam_path": true
+  },
+  {
+   "src": "Overlay/AiAttackData/pl033/pl033_aff.bin",
+   "path": "AiAttackData/pl033/pl033_aff.bin",
+   "md5": "68620917ff7b380677def1912f48ae5e",
+   "size": 5168,
+   "steam_path": true
+  },
+  {
+   "src": "Overlay/AiAttackData/pl033/pl033_evo_atk_da01.bin",
+   "path": "AiAttackData/pl033/pl033_evo_atk_da01.bin",
+   "md5": "49b2ff0b31f04770a2b98d8161f083d1",
+   "size": 511552,
+   "steam_path": true
+  },
+  {
+   "src": "Overlay/AiAttackData/pl033/pl033_evo_atk_dx01.bin",
+   "path": "AiAttackData/pl033/pl033_evo_atk_dx01.bin",
+   "md5": "bc58e6732571004cfc8270a57163a68d",
+   "size": 112,
+   "steam_path": false
+  },
+  {
+   "src": "Overlay/AiAttackData/pl033/pl033_evo_atk_gr01.bin",
+   "path": "AiAttackData/pl033/pl033_evo_atk_gr01.bin",
+   "md5": "65428272abf64212cc15a92b87aa3494",
+   "size": 61360,
+   "steam_path": true
+  },
+  {
+   "src": "Overlay/AiAttackData/pl033/pl033_evo_atk_gr02_1.bin",
+   "path": "AiAttackData/pl033/pl033_evo_atk_gr02_1.bin",
+   "md5": "1085661f67f8a7c4ab164c9c27b4a835",
+   "size": 112,
+   "steam_path": true
+  },
+  {
+   "src": "Overlay/AiAttackData/pl033/pl033_evo_atk_hi01.bin",
+   "path": "AiAttackData/pl033/pl033_evo_atk_hi01.bin",
+   "md5": "f93dc134de4731ebd8ca5bdc99ca432f",
+   "size": 616048,
+   "steam_path": true
+  },
+  {
+   "src": "Overlay/AiAttackData/pl033/pl033_evo_atk_hi02.bin",
+   "path": "AiAttackData/pl033/pl033_evo_atk_hi02.bin",
+   "md5": "809db1ff3e4f31b864eae3a7901ac8c9",
+   "size": 960112,
+   "steam_path": true
+  },
+  {
+   "src": "Overlay/AiAttackData/pl033/pl033_evo_atk_hi03.bin",
+   "path": "AiAttackData/pl033/pl033_evo_atk_hi03.bin",
+   "md5": "5a0c4ff1bef9cddb2d85d91a24decfbd",
+   "size": 112,
+   "steam_path": true
+  },
+  {
+   "src": "Overlay/AiAttackData/pl033/pl033_evo_atk_hi03_1.bin",
+   "path": "AiAttackData/pl033/pl033_evo_atk_hi03_1.bin",
+   "md5": "0802ff27c34e5494526bf35bec33e6da",
+   "size": 960112,
+   "steam_path": true
+  },
+  {
+   "src": "Overlay/AiAttackData/pl033/pl033_evo_atk_hi03_2.bin",
+   "path": "AiAttackData/pl033/pl033_evo_atk_hi03_2.bin",
+   "md5": "22a8152603acf72c3f16f971afc9cfae",
+   "size": 960112,
+   "steam_path": true
+  },
+  {
+   "src": "Overlay/AiAttackData/pl033/pl033_evo_atk_lo01.bin",
+   "path": "AiAttackData/pl033/pl033_evo_atk_lo01.bin",
+   "md5": "26eb7e8bf2aae2d4867d55212c19851e",
+   "size": 104512,
+   "steam_path": true
+  },
+  {
+   "src": "Overlay/AiAttackData/pl033/pl033_evo_atk_lo02.bin",
+   "path": "AiAttackData/pl033/pl033_evo_atk_lo02.bin",
+   "md5": "10c400b4fab140063c08cae1326e2d27",
+   "size": 401728,
+   "steam_path": true
+  },
+  {
+   "src": "Overlay/AiAttackData/pl033/pl033_evo_atk_lo03_d.bin",
+   "path": "AiAttackData/pl033/pl033_evo_atk_lo03_d.bin",
+   "md5": "437660f82b57f8a67734ebadd0946e2a",
+   "size": 960112,
+   "steam_path": true
+  },
+  {
+   "src": "Overlay/AiAttackData/pl033/pl033_evo_atk_lo03_u.bin",
+   "path": "AiAttackData/pl033/pl033_evo_atk_lo03_u.bin",
+   "md5": "6cc780e09d51e4670334ccbcd40f1acd",
+   "size": 960112,
+   "steam_path": true
+  },
+  {
+   "src": "Overlay/AiAttackData/pl033/pl033_evo_sp_atk01.bin",
+   "path": "AiAttackData/pl033/pl033_evo_sp_atk01.bin",
+   "md5": "339cd31ffa5431d72bacb149b611333b",
+   "size": 960112,
+   "steam_path": true
+  },
+  {
+   "src": "Overlay/AiAttackData/pl033/pl033_evo_sp_atk01_1.bin",
+   "path": "AiAttackData/pl033/pl033_evo_sp_atk01_1.bin",
+   "md5": "5fcdb16045d2e37e2f3d0a004fbf80f5",
+   "size": 960112,
+   "steam_path": true
+  },
+  {
+   "src": "Overlay/AiAttackData/pl033/pl033_evo_sp_atk01_2.bin",
+   "path": "AiAttackData/pl033/pl033_evo_sp_atk01_2.bin",
+   "md5": "6138460ae58673624d36028a66397dd7",
+   "size": 960112,
+   "steam_path": true
+  },
+  {
+   "src": "Overlay/AiAttackData/pl033/pl033_evo_sp_atk02.bin",
+   "path": "AiAttackData/pl033/pl033_evo_sp_atk02.bin",
+   "md5": "764605535f46b995e5afcc40524337df",
+   "size": 112,
+   "steam_path": true
+  },
+  {
+   "src": "Overlay/AiAttackData/pl033/pl033_rev_atk_da01.bin",
+   "path": "AiAttackData/pl033/pl033_rev_atk_da01.bin",
+   "md5": "2783252bd514baae4b2a08211e55e5e7",
+   "size": 142672,
+   "steam_path": false
+  },
+  {
+   "src": "Overlay/AiAttackData/pl033/pl033_rev_atk_da01w.bin",
+   "path": "AiAttackData/pl033/pl033_rev_atk_da01w.bin",
+   "md5": "92a50becda78bd5aa881fd13a00a935a",
+   "size": 142672,
+   "steam_path": false
+  },
+  {
+   "src": "Overlay/AiAttackData/pl033/pl033_rev_atk_ex01_l.bin",
+   "path": "AiAttackData/pl033/pl033_rev_atk_ex01_l.bin",
+   "md5": "26cc0503fa3e9599aca4553028ae4818",
+   "size": 593824,
+   "steam_path": false
+  },
+  {
+   "src": "Overlay/AiAttackData/pl033/pl033_rev_atk_ex01_r.bin",
+   "path": "AiAttackData/pl033/pl033_rev_atk_ex01_r.bin",
+   "md5": "c7549a4e697408f1346d0e20e0e97ea5",
+   "size": 541600,
+   "steam_path": false
+  },
+  {
+   "src": "Overlay/AiAttackData/pl033/pl033_rev_atk_ex02.bin",
+   "path": "AiAttackData/pl033/pl033_rev_atk_ex02.bin",
+   "md5": "6bd26ae3b2880ced4bee3d297eb3a646",
+   "size": 112,
+   "steam_path": false
+  },
+  {
+   "src": "Overlay/AiAttackData/pl033/pl033_rev_atk_ex02_1.bin",
+   "path": "AiAttackData/pl033/pl033_rev_atk_ex02_1.bin",
+   "md5": "e15a429fec199e5a33c9f65beb821659",
+   "size": 112,
+   "steam_path": false
+  },
+  {
+   "src": "Overlay/AiAttackData/pl033/pl033_rev_atk_gr01.bin",
+   "path": "AiAttackData/pl033/pl033_rev_atk_gr01.bin",
+   "md5": "dabbd93a3c84e6f133fcfd499d177ae0",
+   "size": 61360,
+   "steam_path": false
+  },
+  {
+   "src": "Overlay/AiAttackData/pl033/pl033_rev_atk_gr01_1.bin",
+   "path": "AiAttackData/pl033/pl033_rev_atk_gr01_1.bin",
+   "md5": "a8a2ba4a9373a40cffaefed013487926",
+   "size": 61360,
+   "steam_path": false
+  },
+  {
+   "src": "Overlay/AiAttackData/pl033/pl033_rev_atk_gr02_1.bin",
+   "path": "AiAttackData/pl033/pl033_rev_atk_gr02_1.bin",
+   "md5": "b8151bab2cd23ff13710f949ddc884de",
+   "size": 112,
+   "steam_path": false
+  },
+  {
+   "src": "Overlay/AiAttackData/pl033/pl033_rev_atk_hi01.bin",
+   "path": "AiAttackData/pl033/pl033_rev_atk_hi01.bin",
+   "md5": "bd286cb755773fdb9d821be2d9a873f1",
+   "size": 139792,
+   "steam_path": false
+  },
+  {
+   "src": "Overlay/AiAttackData/pl033/pl033_rev_atk_hi02.bin",
+   "path": "AiAttackData/pl033/pl033_rev_atk_hi02.bin",
+   "md5": "7cfb37ccf0675a67f1fafd83ad60ecb5",
+   "size": 182272,
+   "steam_path": false
+  },
+  {
+   "src": "Overlay/AiAttackData/pl033/pl033_rev_atk_hi02_1.bin",
+   "path": "AiAttackData/pl033/pl033_rev_atk_hi02_1.bin",
+   "md5": "491ec7aa38bc596e5a1ca0a9f1bb2708",
+   "size": 846208,
+   "steam_path": false
+  },
+  {
+   "src": "Overlay/AiAttackData/pl033/pl033_rev_atk_hi02_2.bin",
+   "path": "AiAttackData/pl033/pl033_rev_atk_hi02_2.bin",
+   "md5": "a387beecc6fd02382f9ecabc80c450f7",
+   "size": 104752,
+   "steam_path": false
+  },
+  {
+   "src": "Overlay/AiAttackData/pl033/pl033_rev_atk_hi03.bin",
+   "path": "AiAttackData/pl033/pl033_rev_atk_hi03.bin",
+   "md5": "bf3e43a66eb8e8ec5879f1cd06ca4688",
+   "size": 112,
+   "steam_path": false
+  },
+  {
+   "src": "Overlay/AiAttackData/pl033/pl033_rev_atk_hi03_1.bin",
+   "path": "AiAttackData/pl033/pl033_rev_atk_hi03_1.bin",
+   "md5": "ef8af6a68fe75d9188468c448c77ab2b",
+   "size": 195712,
+   "steam_path": false
+  },
+  {
+   "src": "Overlay/AiAttackData/pl033/pl033_rev_atk_hi03_2.bin",
+   "path": "AiAttackData/pl033/pl033_rev_atk_hi03_2.bin",
+   "md5": "49439e0b1bfd8cce6ccb957543cbbf89",
+   "size": 351712,
+   "steam_path": false
+  },
+  {
+   "src": "Overlay/AiAttackData/pl033/pl033_rev_atk_lo01.bin",
+   "path": "AiAttackData/pl033/pl033_rev_atk_lo01.bin",
+   "md5": "2251fba1363378dc7e2828e42f531d98",
+   "size": 112912,
+   "steam_path": false
+  },
+  {
+   "src": "Overlay/AiAttackData/pl033/pl033_rev_atk_lo01w.bin",
+   "path": "AiAttackData/pl033/pl033_rev_atk_lo01w.bin",
+   "md5": "96bf3099ead1c6ebb8fa676e5730d855",
+   "size": 112912,
+   "steam_path": false
+  },
+  {
+   "src": "Overlay/AiAttackData/pl033/pl033_rev_atk_lo02.bin",
+   "path": "AiAttackData/pl033/pl033_rev_atk_lo02.bin",
+   "md5": "f6e849a5a4a269b2e969a060da55486f",
+   "size": 99952,
+   "steam_path": false
+  },
+  {
+   "src": "Overlay/AiAttackData/pl033/pl033_rev_atk_lo02w.bin",
+   "path": "AiAttackData/pl033/pl033_rev_atk_lo02w.bin",
+   "md5": "0f47ddced9b5d62cefaa2cb0c23d2966",
+   "size": 99952,
+   "steam_path": false
+  },
+  {
+   "src": "Overlay/AiAttackData/pl033/pl033_rev_atk_lo03_d.bin",
+   "path": "AiAttackData/pl033/pl033_rev_atk_lo03_d.bin",
+   "md5": "be5680364d001aa0188cbef1cd64a43e",
+   "size": 197872,
+   "steam_path": false
+  },
+  {
+   "src": "Overlay/AiAttackData/pl033/pl033_rev_atk_lo03_u.bin",
+   "path": "AiAttackData/pl033/pl033_rev_atk_lo03_u.bin",
+   "md5": "4f0108005c11235daaf3638009873080",
+   "size": 197872,
+   "steam_path": false
+  },
+  {
+   "src": "Overlay/AiAttackData/pl033/pl033_rev_sp_atk01.bin",
+   "path": "AiAttackData/pl033/pl033_rev_sp_atk01.bin",
+   "md5": "0d6718fc14f155f8a0759e59f4a86c2a",
+   "size": 194032,
+   "steam_path": false
+  },
+  {
+   "src": "Overlay/AiAttackData/pl033/pl033_rev_sp_atk01_1.bin",
+   "path": "AiAttackData/pl033/pl033_rev_sp_atk01_1.bin",
+   "md5": "89cd0dbd3c36d68a6e9767c7dbf86f56",
+   "size": 960112,
+   "steam_path": false
+  },
+  {
+   "src": "Overlay/AiAttackData/pl033/pl033_rev_sp_atk01_2.bin",
+   "path": "AiAttackData/pl033/pl033_rev_sp_atk01_2.bin",
+   "md5": "7632671b7d5239e8deb66a0d4c3149f5",
+   "size": 321712,
+   "steam_path": false
+  },
+  {
+   "src": "Overlay/AiAttackData/pl033/pl033_rev_sp_atk02.bin",
+   "path": "AiAttackData/pl033/pl033_rev_sp_atk02.bin",
+   "md5": "c0ef357b4d0dc599311c62e2fdf1deea",
+   "size": 112,
+   "steam_path": false
+  },
+  {
+   "src": "Overlay/Demo/pl033_ct_evolve.tdemopkg",
+   "path": "Demo/pl033_ct_evolve.tdemopkg",
+   "md5": "39b6f3694d0109024781ee5a9ce1a7e1",
+   "size": 3067017,
+   "steam_path": true
+  },
+  {
+   "src": "Overlay/Demo/pl033_ct_sp_break01.tdemopkg",
+   "path": "Demo/pl033_ct_sp_break01.tdemopkg",
+   "md5": "bbc80053f1976229d9353b24deb74cd4",
+   "size": 155137,
+   "steam_path": true
+  },
+  {
+   "src": "Overlay/Demo/pl033_ct_start.tdemopkg",
+   "path": "Demo/pl033_ct_start.tdemopkg",
+   "md5": "889f9011d19a862c9ebcc0a6d75dfced",
+   "size": 444708,
+   "steam_path": true
+  },
+  {
+   "src": "Overlay/Demo/pl033_ct_syunpo_out_just.tdemopkg",
+   "path": "Demo/pl033_ct_syunpo_out_just.tdemopkg",
+   "md5": "eafe4a88babacf7bb42b70201599776f",
+   "size": 776818,
+   "steam_path": true
+  },
+  {
+   "src": "Overlay/Demo/pl033_evo_ct_revolut.tdemopkg",
+   "path": "Demo/pl033_evo_ct_revolut.tdemopkg",
+   "md5": "c9800b4f6e37ab0e2a450f4b3dd07568",
+   "size": 3486257,
+   "steam_path": false,
+   "register": true
+  },
+  {
+   "src": "Overlay/Demo/pl033_evo_ct_sp_break01.tdemopkg",
+   "path": "Demo/pl033_evo_ct_sp_break01.tdemopkg",
+   "md5": "405a6b89577cbec3bb7eead50e7c8a9e",
+   "size": 1418838,
+   "steam_path": true
+  },
+  {
+   "src": "Overlay/Demo/pl033_evo_ct_sp_break01_maxout.tdemopkg",
+   "path": "Demo/pl033_evo_ct_sp_break01_maxout.tdemopkg",
+   "md5": "26d6efe2aa0b5b654fbf56609747e46c",
+   "size": 507163,
+   "steam_path": true
+  },
+  {
+   "src": "Overlay/Demo/pl033_evo_ct_sp_break02.tdemopkg",
+   "path": "Demo/pl033_evo_ct_sp_break02.tdemopkg",
+   "md5": "1fcfea8903741460c7cfcc92fae727db",
+   "size": 1186777,
+   "steam_path": true
+  },
+  {
+   "src": "Overlay/Demo/pl033_evo_ct_sp_break02_maxout.tdemopkg",
+   "path": "Demo/pl033_evo_ct_sp_break02_maxout.tdemopkg",
+   "md5": "7349be3ad99ea8911ffd8f621f8e1a5b",
+   "size": 507181,
+   "steam_path": true
+  },
+  {
+   "src": "Overlay/Demo/pl033_evo_ct_stage_atk_r_out.tdemopkg",
+   "path": "Demo/pl033_evo_ct_stage_atk_r_out.tdemopkg",
+   "md5": "0d1236d8578f09dddb32893fdc1ee83f",
+   "size": 78599,
+   "steam_path": true
+  },
+  {
+   "src": "Overlay/Demo/pl033_evo_ct_stage_atk_u_out.tdemopkg",
+   "path": "Demo/pl033_evo_ct_stage_atk_u_out.tdemopkg",
+   "md5": "184cda9242da6fab99559e569e29c4c3",
+   "size": 78503,
+   "steam_path": true
+  },
+  {
+   "src": "Overlay/Demo/pl033_evo_ct_stage_dam_r_out.tdemopkg",
+   "path": "Demo/pl033_evo_ct_stage_dam_r_out.tdemopkg",
+   "md5": "b990dce967ee3c7808e4e050ef34c38d",
+   "size": 78699,
+   "steam_path": true
+  },
+  {
+   "src": "Overlay/Demo/pl033_evo_ct_stage_dam_u_out.tdemopkg",
+   "path": "Demo/pl033_evo_ct_stage_dam_u_out.tdemopkg",
+   "md5": "52998d391b5eba1b2d0392c9d0e40976",
+   "size": 78557,
+   "steam_path": true
+  },
+  {
+   "src": "Overlay/Demo/pl033_evo_ct_syunpo_out_just.tdemopkg",
+   "path": "Demo/pl033_evo_ct_syunpo_out_just.tdemopkg",
+   "md5": "23a899ad81a89e3fe8db1d40d1bcc0e1",
+   "size": 771402,
+   "steam_path": true
+  },
+  {
+   "src": "Overlay/Demo/pl033_evo_ct_win_y.tdemopkg",
+   "path": "Demo/pl033_evo_ct_win_y.tdemopkg",
+   "md5": "bd8c3dc21ce48a2c08a14440aa05ded7",
+   "size": 1330426,
+   "steam_path": true
+  },
+  {
+   "src": "Overlay/Demo/pl033_rev_ct_block.tdemopkg",
+   "path": "Demo/pl033_rev_ct_block.tdemopkg",
+   "md5": "e17a89dada854d500bf0b0efdb37c3cd",
+   "size": 2349713,
+   "steam_path": false,
+   "register": true
+  },
+  {
+   "src": "Overlay/Demo/pl033_rev_ct_sp_break01.tdemopkg",
+   "path": "Demo/pl033_rev_ct_sp_break01.tdemopkg",
+   "md5": "b6fbf47026c8790ec60a5a8e9c0d455f",
+   "size": 1986026,
+   "steam_path": false,
+   "register": true
+  },
+  {
+   "src": "Overlay/Demo/pl033_rev_ct_sp_break01_maxout.tdemopkg",
+   "path": "Demo/pl033_rev_ct_sp_break01_maxout.tdemopkg",
+   "md5": "91f68cd19302b39f820368140ffa5815",
+   "size": 503969,
+   "steam_path": false,
+   "register": true
+  },
+  {
+   "src": "Overlay/Demo/pl033_rev_ct_sp_break02.tdemopkg",
+   "path": "Demo/pl033_rev_ct_sp_break02.tdemopkg",
+   "md5": "6e5ce5867637ad44d4d027696b86094b",
+   "size": 800720,
+   "steam_path": false,
+   "register": true
+  },
+  {
+   "src": "Overlay/Demo/pl033_rev_ct_sp_break02_maxout.tdemopkg",
+   "path": "Demo/pl033_rev_ct_sp_break02_maxout.tdemopkg",
+   "md5": "9b7caa68a531ecd132026d2db42d8db5",
+   "size": 504910,
+   "steam_path": false,
+   "register": true
+  },
+  {
+   "src": "Overlay/Demo/pl033_rev_ct_stage_atk_r_out.tdemopkg",
+   "path": "Demo/pl033_rev_ct_stage_atk_r_out.tdemopkg",
+   "md5": "dbeb9bd834913aa11ae58b34e87a7518",
+   "size": 78348,
+   "steam_path": false,
+   "register": true
+  },
+  {
+   "src": "Overlay/Demo/pl033_rev_ct_stage_atk_u_out.tdemopkg",
+   "path": "Demo/pl033_rev_ct_stage_atk_u_out.tdemopkg",
+   "md5": "9523902b7266d42c31c950e85f804f46",
+   "size": 77963,
+   "steam_path": false,
+   "register": true
+  },
+  {
+   "src": "Overlay/Demo/pl033_rev_ct_stage_dam_r_out.tdemopkg",
+   "path": "Demo/pl033_rev_ct_stage_dam_r_out.tdemopkg",
+   "md5": "eaafc1975e5b4b0307061e1284ab1888",
+   "size": 78592,
+   "steam_path": false,
+   "register": true
+  },
+  {
+   "src": "Overlay/Demo/pl033_rev_ct_stage_dam_u_out.tdemopkg",
+   "path": "Demo/pl033_rev_ct_stage_dam_u_out.tdemopkg",
+   "md5": "68ce16642cfa13872a5a1d6bb44ff0ba",
+   "size": 78445,
+   "steam_path": false,
+   "register": true
+  },
+  {
+   "src": "Overlay/Demo/pl033_rev_ct_syunpo_out_just.tdemopkg",
+   "path": "Demo/pl033_rev_ct_syunpo_out_just.tdemopkg",
+   "md5": "5d33cae9c5072c651503bc3bf9d4efb3",
+   "size": 776827,
+   "steam_path": false,
+   "register": true
+  },
+  {
+   "src": "Overlay/Demo/pl033_rev_ct_win_x_y.tdemopkg",
+   "path": "Demo/pl033_rev_ct_win_x_y.tdemopkg",
+   "md5": "578cafbc87bde41274a4ec40d7ee04b7",
+   "size": 1538780,
+   "steam_path": false,
+   "register": true
+  },
+  {
+   "src": "Overlay/Demo/pl033_rev_ct_win_y.tdemopkg",
+   "path": "Demo/pl033_rev_ct_win_y.tdemopkg",
+   "md5": "a8d1099fe861a0103ebe0d7d160e79d7",
+   "size": 1597570,
+   "steam_path": false,
+   "register": true
+  },
+  {
+   "src": "Overlay/Sound/English(US)/pl033.bnk",
+   "path": "Sound/English(US)/pl033.bnk",
+   "md5": "d8be4d14abb580a8e1a77bbe227dd7ee",
+   "size": 16124613,
+   "steam_path": true
+  },
+  {
+   "src": "Overlay/Sound/Japanese(JP)/pl033.bnk",
+   "path": "Sound/Japanese(JP)/pl033.bnk",
+   "md5": "58be7cd0c2efb14eca728fcb79fcdec5",
+   "size": 15454934,
+   "steam_path": true
+  },
+  {
+   "src": "Overlay/Sound/bgm.bnk",
+   "path": "Sound/bgm.bnk",
+   "md5": "6ab7cea27b904440b4283e27282875aa",
+   "size": 6858769,
+   "steam_path": true,
+   "optional": true,
+   "base_md5": "7c6d4e96864279353fada48309b0fb74"
+  },
+  {
+   "src": "Overlay/ui/script/anim/ActionUniquePl033_0.bin",
+   "path": "ui/script/anim/ActionUniquePl033_0.bin",
+   "md5": "e34031dc3ce71ce0ead7342e17768ac8",
+   "size": 648,
+   "steam_path": true
+  },
+  {
+   "src": "Overlay/ui/script/anim/ActionUniquePl033_1.bin",
+   "path": "ui/script/anim/ActionUniquePl033_1.bin",
+   "md5": "15d9ba03b1c0fbfb531ba5ab40049577",
+   "size": 648,
+   "steam_path": true
+  },
+  {
+   "src": "Overlay/ui/script/scene/ActionUniquePl033_0.bin",
+   "path": "ui/script/scene/ActionUniquePl033_0.bin",
+   "md5": "cd914a85389778d6d5cd4108d4e9974d",
+   "size": 1036,
+   "steam_path": true
+  },
+  {
+   "src": "Overlay/ui/script/scene/ActionUniquePl033_1.bin",
+   "path": "ui/script/scene/ActionUniquePl033_1.bin",
+   "md5": "0b9db39f25c243302c8bec7cd331d511",
+   "size": 1036,
+   "steam_path": true
+  },
+  {
+   "src": "Overlay/ui/ui_ActionUniquePl033_0_mot.cat",
+   "path": "ui/ui_ActionUniquePl033_0_mot.cat",
+   "md5": "f2b1347786ec9077193a39931261a9ba",
+   "size": 26880,
+   "steam_path": true
+  },
+  {
+   "src": "Overlay/ui/ui_ActionUniquePl033_1_mot.cat",
+   "path": "ui/ui_ActionUniquePl033_1_mot.cat",
+   "md5": "2de92060c1095e7184a562155b9dde0b",
+   "size": 24320,
+   "steam_path": true
+  },
+  {
+   "src": "Plugin/pl033rw.dll",
+   "path": "ReBalanceOfSouls/pl033rw.dll",
+   "md5": "4e52a27cc757341167e6cce05ec33121",
+   "size": 375808,
+   "steam_path": false
+  },
+  {
+   "src": "Script/Action/pl033.tadjpkg",
+   "path": "Script/Action/pl033.tadjpkg",
+   "md5": "7efa89fd73a7dfc7e15cedfae7efe1df",
+   "size": 2266764,
+   "steam_path": true
+  },
+  {
+   "src": "Script/Action/pl033.tcmbpkg",
+   "path": "Script/Action/pl033.tcmbpkg",
+   "md5": "05b7a4b2348613afb92a55940b355fca",
+   "size": 174964,
+   "steam_path": true
+  },
+  {
+   "src": "Script/AiParam/AiActList_pl033.fsv",
+   "path": "Script/AiParam/AiActList_pl033.fsv",
+   "md5": "9899d1df9a95989ea58e9510b4467d9e",
+   "size": 23744,
+   "steam_path": true
+  },
+  {
+   "src": "Script/Costume/cos_pl033.fsv",
+   "path": "Script/Costume/cos_pl033.fsv",
+   "md5": "272863fd2cf3fa34babcf875aa6b0bf4",
+   "size": 3049,
+   "steam_path": true
+  },
+  {
+   "src": "Script/ObjectConfig/pl033_minion00_both.csv",
+   "path": "Script/ObjectConfig/pl033_minion00_both.csv",
+   "md5": "d087f05b60cebd3530763165b4783773",
+   "size": 192,
+   "steam_path": false,
+   "register": true
+  },
+  {
+   "src": "Script/ObjectConfig/pl033_minion00_cos01.csv",
+   "path": "Script/ObjectConfig/pl033_minion00_cos01.csv",
+   "md5": "e31c6850827317234a014130fbbb4148",
+   "size": 126,
+   "steam_path": false,
+   "register": true
+  },
+  {
+   "src": "Script/ObjectConfig/pl033_minion01_both.csv",
+   "path": "Script/ObjectConfig/pl033_minion01_both.csv",
+   "md5": "a269ec1e0034d3ab62335f74cba45882",
+   "size": 761,
+   "steam_path": false,
+   "register": true
+  },
+  {
+   "src": "Script/ObjectConfig/pl033_minion01_cos01.csv",
+   "path": "Script/ObjectConfig/pl033_minion01_cos01.csv",
+   "md5": "ead7ef0a4dacf3cec20a5a5d18edcbdd",
+   "size": 698,
+   "steam_path": false,
+   "register": true
+  },
+  {
+   "src": "Script/ObjectConfig/pl033_minion02_both.csv",
+   "path": "Script/ObjectConfig/pl033_minion02_both.csv",
+   "md5": "d087f05b60cebd3530763165b4783773",
+   "size": 192,
+   "steam_path": false,
+   "register": true
+  },
+  {
+   "src": "Script/ObjectConfig/pl033_minion02_cos01.csv",
+   "path": "Script/ObjectConfig/pl033_minion02_cos01.csv",
+   "md5": "e31c6850827317234a014130fbbb4148",
+   "size": 126,
+   "steam_path": false,
+   "register": true
+  },
+  {
+   "src": "Script/ObjectConfig/pl033_minion03_both.csv",
+   "path": "Script/ObjectConfig/pl033_minion03_both.csv",
+   "md5": "d087f05b60cebd3530763165b4783773",
+   "size": 192,
+   "steam_path": false,
+   "register": true
+  },
+  {
+   "src": "Script/ObjectConfig/pl033_minion03_cos01.csv",
+   "path": "Script/ObjectConfig/pl033_minion03_cos01.csv",
+   "md5": "e31c6850827317234a014130fbbb4148",
+   "size": 126,
+   "steam_path": false,
+   "register": true
+  },
+  {
+   "src": "Script/ObjectConfig/pl033_minion04_both.csv",
+   "path": "Script/ObjectConfig/pl033_minion04_both.csv",
+   "md5": "d087f05b60cebd3530763165b4783773",
+   "size": 192,
+   "steam_path": false,
+   "register": true
+  },
+  {
+   "src": "Script/ObjectConfig/pl033_minion04_cos01.csv",
+   "path": "Script/ObjectConfig/pl033_minion04_cos01.csv",
+   "md5": "e31c6850827317234a014130fbbb4148",
+   "size": 126,
+   "steam_path": false,
+   "register": true
+  }
+ ]
+}

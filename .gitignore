@@ -79,6 +79,10 @@ Json/quick_menu.json.tmp
 Json/komamura_rework.json
 Json/komamura_rework.json.tmp
 
+# The launcher's icon (launcher/app_icon.py, the Advanced page): the choice and the player's own picture.
+# Each player's own, never committed.
+Json/launcher_icon*
+
 # From the public patch's .gitignore (files a public install can hold)
 EXE_MODDING_GUIDE_for_devs.md
 BalanceLeadTools/GitHubToken.txt
@@ -88,13 +92,13 @@ Json/beta/
 
 # The files that ship in parts under BigFiles/ (launcher/bigfiles.py): the launcher writes them here after an
 # update. Never committed: GitHub refuses them.
-/GameVersions/ReBalance of Souls V2.0/Overlay/00HIGH/Model/MapAssetCat/bg002_02tex0.lds
-/GameVersions/ReBalance of Souls V2.0/Overlay/00HIGH/Model/MapAssetCat/bg005_06tex0.lds
-/GameVersions/ReBalance of Souls V2.0/Overlay/00HIGH/Model/MapAssetCat/bg005_06tex1.lds
-/GameVersions/ReBalance of Souls V2.0/Overlay/00HIGH/Model/MapAssetCat/bg005_06tex2.lds
-/GameVersions/ReBalance of Souls V2.0/Overlay/00HIGH/ui/swap/store_item_tex.cat
-/GameVersions/ReBalance of Souls V2.0/Overlay/00HIGH/ui/ui_Action_mdl.cat
-/GameVersions/ReBalance of Souls V2.0/Overlay/00HIGH/ui/ui_Title_mdl.cat
+/GameVersions/ReBalance of Souls V2.1/Overlay/00HIGH/Model/MapAssetCat/bg002_02tex0.lds
+/GameVersions/ReBalance of Souls V2.1/Overlay/00HIGH/Model/MapAssetCat/bg005_06tex0.lds
+/GameVersions/ReBalance of Souls V2.1/Overlay/00HIGH/Model/MapAssetCat/bg005_06tex1.lds
+/GameVersions/ReBalance of Souls V2.1/Overlay/00HIGH/Model/MapAssetCat/bg005_06tex2.lds
+/GameVersions/ReBalance of Souls V2.1/Overlay/00HIGH/ui/swap/store_item_tex.cat
+/GameVersions/ReBalance of Souls V2.1/Overlay/00HIGH/ui/ui_Action_mdl.cat
+/GameVersions/ReBalance of Souls V2.1/Overlay/00HIGH/ui/ui_Title_mdl.cat
 
 # Files taken OUT of the repository on purpose, parked here until they are deleted by hand (a tool never deletes
 # on this PC). Never committed: 2026-12-01, ressources/savedata.bin -- one player's save with his online account,

@@ -1,0 +1,110 @@
+{
+ "about": "Starrk rework (beta): the names the rework's version folder added to V1.7's Fnames/filename.bin (his Gun Form weapon model, Lilynette's costume model, his third spirit icon), added by launcher/starrk_rework.py at launch into the version's table, each after the name it follows there.",
+ "dirs": [
+  {
+   "path": [
+    "00HIGH\\Model\\chara\\"
+   ],
+   "add": [
+    {
+     "name": [
+      "sp003_cos00_01",
+      ".tmd2",
+      "sp003_cos00_01_mdl"
+     ],
+     "after": [
+      "sp003_cos00_00",
+      ".tmd2",
+      "sp003_cos00_00_mdl"
+     ]
+    },
+    {
+     "name": [
+      "sp003_cos00_01",
+      ".gnf",
+      "sp003_cos00_01_tex"
+     ],
+     "after": [
+      "sp003_cos00_00",
+      ".gnf",
+      "sp003_cos00_00_tex"
+     ]
+    },
+    {
+     "name": [
+      "pl033_wep02_01_00",
+      ".tmd2",
+      "pl033_wep02_01_00_mdl"
+     ],
+     "after": [
+      "pl033_wep02_00_00",
+      ".tmd2",
+      "pl033_wep02_00_00_mdl"
+     ]
+    },
+    {
+     "name": [
+      "pl033_wep02_01_00",
+      ".gnf",
+      "pl033_wep02_01_00_tex"
+     ],
+     "after": [
+      "pl033_wep02_00_00",
+      ".gnf",
+      "pl033_wep02_00_00_tex"
+     ]
+    }
+   ]
+  },
+  {
+   "path": [
+    "00HIGH\\Model\\chara\\\\"
+   ],
+   "add": [
+    {
+     "name": [
+      "sp003_cos00_01",
+      ".tmd2",
+      "sp003_cos00_01_mdl"
+     ],
+     "after": [
+      "sp003_cos00_00",
+      ".tmd2",
+      "sp003_cos00_00_mdl"
+     ]
+    },
+    {
+     "name": [
+      "sp003_cos00_01",
+      ".gnf",
+      "sp003_cos00_01_tex"
+     ],
+     "after": [
+      "sp003_cos00_00",
+      ".gnf",
+      "sp003_cos00_00_tex"
+     ]
+    }
+   ]
+  },
+  {
+   "path": [
+    "00HIGH/ui/swap/spirit_chara_icon\\"
+   ],
+   "add": [
+    {
+     "name": [
+      "pl033_pic2",
+      ".lds",
+      "pl033_pic2"
+     ],
+     "after": [
+      "pl033_pic1",
+      ".lds",
+      "pl033_pic1"
+     ]
+    }
+   ]
+  }
+ ]
+}

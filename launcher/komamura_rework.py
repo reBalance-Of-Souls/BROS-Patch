@@ -1,5 +1,24 @@
 """komamura_rework.py -- the launcher's Komamura rework switch (pass kr, KOMAMURA_REWORK_2026-11-14).
 
+RETIRED ON 2026-12-11. The rework is in the game for everyone now, as a character of his own: the reborn Komamura,
+"Sajin Komamura (Kokujo Tengen Myo-oh)", id 46 -- his pl046 files, rows and registry entries in
+GameVersions/ReBalance of Souls V2.1 and Files/Matchmaking/Plugins/pl046rw.dll (Files/Matchmaking/pl046rw_plugin.c:
+pl023rework.dll's stand and big-body code for id 46) -- beside Komamura (23) as the version ships him. Berg,
+2026-11-23 (asked whether the launcher's switch goes, the way Starrk's was removed, once the reborn exists): "Remove
+it"; the reborn went into the version on his word of 2026-12-11 15:55 CET ("let's first sync this to dev patch for
+further testing"), and the launcher's card with it. What is left of the switch:
+  * load_choice() and wanted() are False whatever Json/komamura_rework.json says, and save_choice() refuses: the
+    launcher never asks for preflight() or overlay_pairs() again;
+  * install_data(base_dir, game, False, version), at every launch of a patched version, takes away what a launch with
+    the switch ON left in the game folder: the rework's files at paths the Steam game does not have that still hold its
+    bytes (its four CPU files) -- except a path the version installs a file at itself (none of them today). Without a
+    version named, nothing is removed;
+  * launch_step() removes ReBalanceOfSouls\\komamura_rework.txt, and ReBalanceOfSouls\\pl023rework.dll where it is the
+    rework's build.
+Reworks/Komamura stays in the repo: the reborn's stand was made from it, and the clean-up reads its manifest.
+
+THE SWITCH AS IT WAS (2026-11-14 .. 2026-12-11):
+
 IN THE LAUNCHER. The Advanced settings page has a "Komamura rework" card with one switch, OFF unless switched on:
 
   OFF (the default): Komamura (pl023) as the version ships him -- nothing of this module reaches the game folder.
@@ -82,7 +101,8 @@ DIR = "ReBalanceOfSouls"
 NAME = "komamura_rework.txt"
 PLUGIN = os.path.join(DIR, "pl023rework.dll")
 CHOICE_NAME = "komamura_rework.json"          # Json/komamura_rework.json: {"KOMAMURA_REWORK": "ON"|"OFF"}
-DEFAULT_ON = False                            # Berg: off by default
+DEFAULT_ON = False                            # Berg: off by default (2026-11-14); retired 2026-12-11
+RETIRED = "2026-12-11"                        # the switch is retired: the module's docstring, first part
 KEY = b"komamura_rework"
 REWORK = ("Reworks", "Komamura")              # <repo>/Reworks/Komamura (the .gitattributes Reworks/** rules)
 MANIFEST = "manifest.json"                    # every rework file: game path, md5, size
@@ -141,44 +161,22 @@ def choice_path(base_dir):
 
 
 def load_choice(base_dir):
-    """True = ON. Missing, unreadable or unexpected reads as the default, OFF; only "ON" is ON."""
-    try:
-        with open(choice_path(base_dir), "r", encoding="utf-8") as f:
-            d = json.load(f)
-    except Exception:
-        return DEFAULT_ON
-    return isinstance(d, dict) and d.get("KOMAMURA_REWORK") == "ON"
+    """Retired (2026-12-11): always False. The rework is the reborn Komamura (46) in the version, for everyone; a
+    choice saved in Json/komamura_rework.json is not read any more. (It was: True = ON; missing, unreadable or
+    unexpected read as the default, OFF; only "ON" was ON.)"""
+    return False
 
 
 def save_choice(base_dir, on):
-    path = choice_path(base_dir)
-    tmp = path + ".tmp"
-    try:
-        os.makedirs(os.path.dirname(path), exist_ok=True)
-        with open(tmp, "w", encoding="utf-8") as f:
-            json.dump({"KOMAMURA_REWORK": "ON" if on else "OFF"}, f)
-            f.flush()
-            os.fsync(f.fileno())
-        os.replace(tmp, path)
-    except OSError as e:
-        try:
-            if os.path.exists(tmp):
-                os.remove(tmp)
-        except OSError:
-            pass
-        raise KomamuraReworkError("could not save the Komamura rework switch in %s (%s)" % (path, e))
-    if load_choice(base_dir) != bool(on):
-        raise KomamuraReworkError("the Komamura rework switch did not read back from %s" % path)
+    """Retired (2026-12-11): there is no switch to keep any more; refused, nothing written."""
+    raise KomamuraReworkError("the Komamura rework switch was retired on %s: the rework is the reborn Komamura "
+                              "(Kokujo Tengen Myo-oh), id 46, in the version for everyone" % RETIRED)
 
 
 def wanted(base_dir, game_version):
-    """The rework goes into this launch: the switch is ON and the version is a patched one (not the Steam game, not a
-    vanilla plus version -- GameVersions/<v>/vanilla_plus.json, launcher/vanilla_plus.py)."""
-    if game_version == VANILLA_VERSION:
-        return False
-    if os.path.isfile(os.path.join(base_dir, "GameVersions", game_version, "vanilla_plus.json")):
-        return False
-    return load_choice(base_dir)
+    """Retired (2026-12-11): never -- no launch puts the rework over Komamura (23) any more. (It was: the switch ON and
+    a patched version, not the Steam game, not a vanilla plus version -- GameVersions/<v>/vanilla_plus.json.)"""
+    return False
 
 
 def preflight(base_dir, game):
@@ -203,7 +201,8 @@ def preflight(base_dir, game):
 def describe(on):
     return ("Komamura rework ON (two forms: base = vanilla Reawakened, evo = vanilla base with the giant as a stand)"
             if on else
-            "Komamura rework OFF (Komamura as the version ships him)")
+            "Komamura rework retired (the reborn Komamura (Kokujo Tengen Myo-oh), 46, is the rework, in the version; "
+            "Komamura as the version ships him)")
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -424,6 +423,34 @@ def load_manifest(base_dir):
     return man
 
 
+def _version_chain(base_dir, game_version):
+    """[the version, its base, ... the root] by GameVersions/<v>/base.txt (launcher/starrk_rework.py's)."""
+    chain, v = [], game_version
+    while v and v not in chain and len(chain) < 16:
+        chain.append(v)
+        try:
+            with open(os.path.join(base_dir, "GameVersions", v, "base.txt"), "r", encoding="utf-8-sig") as f:
+                v = f.read().strip().split("\n")[0].strip()
+        except OSError:
+            v = ""
+    return chain
+
+
+def version_file(base_dir, game_version, game_path):
+    """The file the version's chain installs at game_path (an Overlay/ file wins over a root folder's), or None
+    (launcher/starrk_rework.py's)."""
+    chain = _version_chain(base_dir, game_version)
+    for v in chain:
+        p = os.path.join(base_dir, "GameVersions", v, "Overlay", *game_path.split("/"))
+        if os.path.isfile(p):
+            return p
+    for v in chain:
+        p = os.path.join(base_dir, "GameVersions", v, *game_path.split("/"))
+        if os.path.isfile(p):
+            return p
+    return None
+
+
 def overlay_pairs(base_dir):
     """[(absolute source, game path with /)] of the rework's files outside Script / Motion, for the launcher's
     _overlay_pairs while the switch is ON. Raises KomamuraReworkError if the rework's files are not right."""
@@ -445,10 +472,11 @@ def _write(path, data):
             raise OSError("%s did not read back as written" % path)
 
 
-def remove_own_new(base_dir, game, log=print):
+def remove_own_new(base_dir, game, log=print, keep=None):
     """The rework's Overlay files at paths the Steam game does not have (manifest: steam_path false), removed from the
     game folder when they hold the rework's own bytes: the launcher's overlay revert puts back the stock files it backed
-    up but leaves a file it created. A file there with other bytes is not ours: left. Never raises; returns the paths
+    up but leaves a file it created. A file there with other bytes is not ours: left. keep(game path) true leaves that
+    path alone (the retired switch's clean-up: a path the version installs a file at). Never raises; returns the paths
     removed."""
     try:
         with open(os.path.join(rework_root(base_dir), MANIFEST), "r", encoding="utf-8") as f:
@@ -458,6 +486,12 @@ def remove_own_new(base_dir, game, log=print):
     gone = []
     for e in files:
         if e.get("steam_path", True) or not e["src"].startswith("Overlay/"):
+            continue
+        try:
+            if keep and keep(e["path"]):
+                continue
+        except Exception as ex:
+            log("[komamura] %s left: could not tell whether the version installs it (%s)" % (e["path"], ex))
             continue
         p = os.path.join(game, *e["path"].split("/"))
         try:
@@ -547,17 +581,21 @@ def unregister_absent(base_dir, game, log=print):
         return 0
 
 
-def install_data(base_dir, game, on, log=print):
+def install_data(base_dir, game, on, game_version=None, log=print):
     """The launch-time data step of a patched version (after the version, the reworks and the game mode's files;
-    before mode_status). ON: copy the rework's Script / Motion files, edit pl023's shared rows, remap pl023's CPU
-    tables. OFF: the version's mirror has just put its own Script / Motion back and the overlay revert its stock files;
-    only the rework's files at paths the Steam game does not have are removed here. Returns the lines it logged."""
+    before mode_status). ON (only a direct call since the switch was retired): copy the rework's Script / Motion files,
+    edit pl023's shared rows, remap pl023's CPU tables. OFF (every launch): the version's mirror has just put its own
+    Script / Motion back and the overlay revert its stock files; only the rework's files a launch with the switch ON
+    left at paths the Steam game does not have are removed here -- but never a path the version (game_version)
+    installs a file at itself. Without game_version, nothing is removed. Returns the lines it logged."""
     lines = []
     def say(s):
         lines.append(s)
         log("[komamura] " + s)
     if not on:
-        gone = remove_own_new(base_dir, game, log)
+        gone = (remove_own_new(base_dir, game, log,
+                               keep=lambda gp: version_file(base_dir, game_version, gp) is not None)
+                if game_version else [])
         unreg = unregister_absent(base_dir, game, log)
         say(describe(False) + (" (%d file(s) of the rework removed)" % len(gone) if gone else "")
             + (" (%d registry row(s) of absent rework files dropped)" % unreg if unreg else ""))
@@ -685,7 +723,9 @@ def install_plugin(base_dir, game, on):
 
 def launch_step(base_dir, game):
     """After the plugins are in (setup_matchmaking): the plugin and the switch file follow the saved choice -- the
-    plugin first, so the switch never names a plugin that is not there."""
+    plugin first, so the switch never names a plugin that is not there. Since the switch was retired, always OFF: a
+    ReBalanceOfSouls\\komamura_rework.txt and a pl023rework.dll (the rework's build) a launch with the switch ON left
+    are removed."""
     on = load_choice(base_dir)
     lines = []
     if on:
@@ -711,9 +751,10 @@ def status(game, base_dir=REPO):
     print("game folder: %s" % game)
     state = ("present, ON" if on else "present, OFF") if os.path.exists(p) else "none (OFF)"
     print("  %s\\%s: %s" % (DIR, NAME, state))
-    print("  pl023rework.dll: %s" % ("installed" if os.path.isfile(os.path.join(game, PLUGIN)) else "not installed"))
+    have = os.path.isfile(os.path.join(game, PLUGIN))
+    print("  pl023rework.dll: %s" % ("installed (the next launch removes it)" if have else "not installed"))
     print("  the launcher's switch: %s" % describe(load_choice(base_dir)))
-    print("  the switch, the data and the plugin change together at the next launch")
+    print("  a launch takes away what a launch with the switch ON left (install_data, launch_step)")
     return 0
 
 

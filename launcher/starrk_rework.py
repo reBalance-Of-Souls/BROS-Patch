@@ -1,7 +1,7 @@
 """starrk_rework.py -- the launcher's Starrk rework switch (beta; KOMAMURA_REWORK's pattern, launcher/komamura_rework.py).
 
 RETIRED ON 2026-11-22. The rework is in the game for everyone now, as a character of his own: the reborn Coyote Starrk
-(Primera), id 54 -- his pl054 files, rows and registry entries in GameVersions/ReBalance of Souls V2.0 (as Ryuken's,
+(Primera), id 54 -- his pl054 files, rows and registry entries in GameVersions/ReBalance of Souls V2.1 (as Ryuken's,
 pl053) and Files/Matchmaking/Plugins/pl054rw.dll, pl033rw.dll's rules for id 54 (Files/Matchmaking/pl054rw_plugin.c,
 made from Reworks/Starrk/Plugin/pl033rw_plugin.c by mv_rw54_make.py) -- beside Starrk (33) as the version ships him.
 Berg, 2026-11-22 16:58 CET: "reworked starrk should work exactly like the launcher switch, but simply in game"; the
