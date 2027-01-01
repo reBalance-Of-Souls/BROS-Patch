@@ -1,0 +1,515 @@
+Event	ID	Name			Wwise Object Path	Notes
+	69677708	pl023_sp_atk01_vo_1			\300_Chara_Main\pl023\pl023_01_voice\01_act\1_evo\pl023_sp_atk01_vo_1	
+	69677711	pl023_sp_atk01_vo_2			\300_Chara_Main\pl023\pl023_01_voice\01_act\2_rev\pl023_sp_atk01_vo_2	
+	241095862	pl023_ct_evolve_1_vo			\300_Chara_Main\pl023\pl023_01_voice\01_act\0_normal\pl023_ct_evolve_1_vo	
+	255365260	pl023_atk_ex_vo_2			\300_Chara_Main\pl023\pl023_01_voice\01_act\2_rev\pl023_atk_ex_vo_2	
+	255365263	pl023_atk_ex_vo_1			\300_Chara_Main\pl023\pl023_01_voice\01_act\1_evo\pl023_atk_ex_vo_1	
+	264887243	pl023_win_rev			\300_Chara_Main\pl023\pl023_01_voice\02_sys\2_rev\pl023_win_rev	
+	309792663	pl023_ct_sp_break01_vo_1			\300_Chara_Main\pl023\pl023_01_voice\01_act\1_evo\pl023_ct_sp_break01_vo_1	
+	439984827	pl023_ktn_hi_last			\300_Chara_Main\pl023\pl023_00_se\ktn_normal\pl023_ktn_hi_last	
+	448773848	pl023_guard_hit_vo_1			\300_Chara_Main\pl023\pl023_01_voice\01_act\1_evo\pl023_guard_hit_vo_1	
+	460212978	pl023_atk_swing			\300_Chara_Main\pl023\pl023_00_se\pl023_atk_swing	
+	476542432	pl023_return_vo_2			\300_Chara_Main\pl023\pl023_01_voice\01_act\2_rev\pl023_return_vo_2	
+	518272696	pl023_win_evo			\300_Chara_Main\pl023\pl023_01_voice\02_sys\1_evo\pl023_win_evo	
+	544427371	pl023_atk_lo_vo			\300_Chara_Main\pl023\pl023_01_voice\01_act\0_normal\_Changed_Probability\pl023_atk_lo_vo	
+	595490264	pl023act00143_1			\300_Chara_Main\pl023\pl023_01_voice\01_act\1_evo\pl023act00143_1	
+	595637425	pl023act00142_1			\300_Chara_Main\pl023\pl023_01_voice\01_act\1_evo\pl023act00142_1	
+	595637426	pl023act00142_2			\300_Chara_Main\pl023\pl023_01_voice\01_act\2_rev\pl023act00142_2	
+	596034716	pl023act00140_2			\300_Chara_Main\pl023\pl023_01_voice\01_act\2_rev\pl023act00140_2	
+	596034719	pl023act00140_1			\300_Chara_Main\pl023\pl023_01_voice\01_act\1_evo\pl023act00140_1	
+	656169476	pl023_atk_gr01_vo			\300_Chara_Main\pl023\pl023_01_voice\01_act\0_normal\pl023_atk_gr01_vo	
+	668138381	pl023_win_nml			\300_Chara_Main\pl023\pl023_01_voice\02_sys\0_normal\pl023_win_nml	
+	679229658	pl023_evo_ct_revolut_Stop			\300_Chara_Main\pl023\pl023_02_demo\EVOLVE\pl023_evo_ct_revolut_Stop	
+	773144917	pl023_guardbreak_vo			\300_Chara_Main\pl023\pl023_01_voice\01_act\0_normal\pl023_guardbreak_vo	
+	777680289	pl023_ktn_lo_last			\300_Chara_Main\pl023\pl023_00_se\ktn_normal\pl023_ktn_lo_last	
+	834122789	pl023act00220_2			\300_Chara_Main\pl023\pl023_01_voice\01_act\2_rev\pl023act00220_2	
+	841488825	pl023_rev_ct_sp_break01			\300_Chara_Main\pl023\pl023_02_demo\KIKON_01\pl023_rev_ct_sp_break01	
+	903743950	pl023act00300_2			\300_Chara_Main\pl023\pl023_01_voice\01_act\2_rev\pl023act00300_2	
+	942355232	pl023sys00201			\300_Chara_Main\pl023\pl023_01_voice\02_sys\0_normal\pl023sys00201	
+	942355233	pl023sys00200			\300_Chara_Main\pl023\pl023_01_voice\02_sys\0_normal\pl023sys00200	
+	942355234	pl023sys00203			\300_Chara_Main\pl023\pl023_01_voice\02_sys\0_normal\pl023sys00203	
+	942355235	pl023sys00202			\300_Chara_Main\pl023\pl023_01_voice\02_sys\0_normal\pl023sys00202	
+	942355236	pl023sys00205			\300_Chara_Main\pl023\pl023_01_voice\02_sys\0_normal\pl023sys00205	
+	942355237	pl023sys00204			\300_Chara_Main\pl023\pl023_01_voice\02_sys\0_normal\pl023sys00204	
+	942355238	pl023sys00207			\300_Chara_Main\pl023\pl023_01_voice\02_sys\0_normal\pl023sys00207	
+	942355239	pl023sys00206			\300_Chara_Main\pl023\pl023_01_voice\02_sys\0_normal\pl023sys00206	
+	942355240	pl023sys00209			\300_Chara_Main\pl023\pl023_01_voice\02_sys\0_normal\pl023sys00209	
+	942355241	pl023sys00208			\300_Chara_Main\pl023\pl023_01_voice\02_sys\0_normal\pl023sys00208	
+	1006084196	pl023_ct_evolve			\300_Chara_Main\pl023\pl023_02_demo\EVOLVE\pl023_ct_evolve	
+	1039478814	pl023act00163_1			\300_Chara_Main\pl023\pl023_01_voice\01_act\1_evo\pl023act00163_1	
+	1039625972	pl023act00162_2			\300_Chara_Main\pl023\pl023_01_voice\01_act\2_rev\pl023act00162_2	
+	1039625975	pl023act00162_1			\300_Chara_Main\pl023\pl023_01_voice\01_act\1_evo\pl023act00162_1	
+	1095253455	pl023_boost_vo_2			\300_Chara_Main\pl023\pl023_01_voice\01_act\2_rev\pl023_boost_vo_2	
+	1143499396	pl023_dam_parry_lo_vo			\300_Chara_Main\pl023\pl023_01_voice\01_act\0_normal\_Changed_Probability\pl023_dam_parry_lo_vo	
+	1170430771	pl023_step_vo_1			\300_Chara_Main\pl023\pl023_01_voice\01_act\1_evo\pl023_step_vo_1	
+	1311983062	pl023_evo_atk_dageki			\300_Chara_Main\pl023\pl023_00_se\pl023_evo_atk_dageki	
+	1408751977	pl023_sp_atk01_swing			\300_Chara_Main\pl023\pl023_00_se\pl023_sp_atk01_swing	
+	1485381727	pl023act00200_2			\300_Chara_Main\pl023\pl023_01_voice\01_act\2_rev\pl023act00200_2	
+	1517452634	pl023_dam_break_hi_vo_2			\300_Chara_Main\pl023\pl023_01_voice\01_act\2_rev\pl023_dam_break_hi_vo_2	
+	1524619216	pl023_boost_vo			\300_Chara_Main\pl023\pl023_01_voice\01_act\0_normal\pl023_boost_vo	
+	1568697423	pl023_atk_lo_last_vo_2			\300_Chara_Main\pl023\pl023_01_voice\01_act\2_rev\pl023_atk_lo_last_vo_2	
+	1570957138	pl023_dam_parry_hi_vo			\300_Chara_Main\pl023\pl023_01_voice\01_act\0_normal\_Changed_Probability\pl023_dam_parry_hi_vo	
+	1634013418	pl023_ct_sp_break01_Stop			\300_Chara_Main\pl023\pl023_02_demo\KIKON_01\pl023_ct_sp_break01_Stop	
+	1669110819	pl023act00144_1			\300_Chara_Main\pl023\pl023_01_voice\01_act\1_evo\pl023act00144_1	
+	1669552101	pl023act00141_2			\300_Chara_Main\pl023\pl023_01_voice\01_act\2_rev\pl023act00141_2	
+	1669552102	pl023act00141_1			\300_Chara_Main\pl023\pl023_01_voice\01_act\1_evo\pl023act00141_1	
+	1685197227	pl023_ct_evolve_2_vo			\300_Chara_Main\pl023\pl023_01_voice\01_act\0_normal\pl023_ct_evolve_2_vo	
+	1700442025	pl023sys00203_2			\300_Chara_Main\pl023\pl023_01_voice\02_sys\2_rev\pl023sys00203_2	
+	1700442026	pl023sys00203_1			\300_Chara_Main\pl023\pl023_01_voice\02_sys\1_evo\pl023sys00203_1	
+	1700589056	pl023sys00202_2			\300_Chara_Main\pl023\pl023_01_voice\02_sys\2_rev\pl023sys00202_2	
+	1700589059	pl023sys00202_1			\300_Chara_Main\pl023\pl023_01_voice\02_sys\1_evo\pl023sys00202_1	
+	1701030341	pl023sys00207_2			\300_Chara_Main\pl023\pl023_01_voice\02_sys\2_rev\pl023sys00207_2	
+	1701030342	pl023sys00207_1			\300_Chara_Main\pl023\pl023_01_voice\02_sys\1_evo\pl023sys00207_1	
+	1701574797	pl023sys00208_1			\300_Chara_Main\pl023\pl023_01_voice\02_sys\1_evo\pl023sys00208_1	
+	1701574798	pl023sys00208_2			\300_Chara_Main\pl023\pl023_01_voice\02_sys\2_rev\pl023sys00208_2	
+	1713604570	pl023_ct_win_y_Stop			\300_Chara_Main\pl023\pl023_02_demo\WIN\pl023_ct_win_y_Stop	
+	1733454999	pl023_syunpo_in_vo_1			\300_Chara_Main\pl023\pl023_01_voice\01_act\1_evo\pl023_syunpo_in_vo_1	
+	1831839041	pl023_atk_add			\300_Chara_Main\pl023\pl023_00_se\pl023_atk_add	
+	1848700513	pl023_ct_start			\300_Chara_Main\pl023\pl023_02_demo\START\pl023_ct_start	
+	1984461663	pl023_ct_sp_break01			\300_Chara_Main\pl023\pl023_02_demo\KIKON_01\pl023_ct_sp_break01	
+	1996300407	pl023_atk_ex_vo			\300_Chara_Main\pl023\pl023_01_voice\01_act\0_normal\pl023_atk_ex_vo	
+	2080724312	pl023_atk_lo_vo_2			\300_Chara_Main\pl023\pl023_01_voice\01_act\2_rev\_Changed_Probability\pl023_atk_lo_vo_2	
+	2080724315	pl023_atk_lo_vo_1			\300_Chara_Main\pl023\pl023_01_voice\01_act\1_evo\_Changed_Probability\pl023_atk_lo_vo_1	
+	2138002500	pl023act00280_1			\300_Chara_Main\pl023\pl023_01_voice\01_act\1_evo\pl023act00280_1	
+	2138002503	pl023act00280_2			\300_Chara_Main\pl023\pl023_01_voice\01_act\2_rev\pl023act00280_2	
+	2138149694	pl023act00281_2			\300_Chara_Main\pl023\pl023_01_voice\01_act\2_rev\pl023act00281_2	
+	2138443784	pl023act00283_2			\300_Chara_Main\pl023\pl023_01_voice\01_act\2_rev\pl023act00283_2	
+	2138443787	pl023act00283_1			\300_Chara_Main\pl023\pl023_01_voice\01_act\1_evo\pl023act00283_1	
+	2138590944	pl023act00284_1			\300_Chara_Main\pl023\pl023_01_voice\01_act\1_evo\pl023act00284_1	
+	2138590947	pl023act00284_2			\300_Chara_Main\pl023\pl023_01_voice\01_act\2_rev\pl023act00284_2	
+	2139135396	pl023act00287_2			\300_Chara_Main\pl023\pl023_01_voice\01_act\2_rev\pl023act00287_2	
+	2139135399	pl023act00287_1			\300_Chara_Main\pl023\pl023_01_voice\01_act\1_evo\pl023act00287_1	
+	2143094097	pl023_sp_atk02_vo			\300_Chara_Main\pl023\pl023_01_voice\01_act\0_normal\pl023_sp_atk02_vo	
+	2157305973	pl023_dam_parry_blown_hi_vo			\300_Chara_Main\pl023\pl023_01_voice\01_act\0_normal\pl023_dam_parry_blown_hi_vo	
+	2180595372	pl023_chara_select_Stop			\300_Chara_Main\pl023\pl023_01_voice\02_sys\0_normal\pl023_chara_select_Stop	
+	2192103172	pl023_guard_hit_vo			\300_Chara_Main\pl023\pl023_01_voice\01_act\0_normal\pl023_guard_hit_vo	
+	2204458358	pl023_evo_ct_sp_break01			\300_Chara_Main\pl023\pl023_02_demo\KIKON_01\pl023_evo_ct_sp_break01	
+	2221398269	pl023_atk_hi_vo_1			\300_Chara_Main\pl023\pl023_01_voice\01_act\1_evo\_Changed_Probability\pl023_atk_hi_vo_1	
+	2221398270	pl023_atk_hi_vo_2			\300_Chara_Main\pl023\pl023_01_voice\01_act\2_rev\_Changed_Probability\pl023_atk_hi_vo_2	
+	2230725385	pl023_evo_com_foley			\300_Chara_Main\pl023\pl023_00_se\pl023_evo_com_foley	
+	2252404684	pl023_blk_boost_vo			\300_Chara_Main\pl023\pl023_01_voice\01_act\0_normal\pl023_blk_boost_vo	
+	2319068272	pl023_ktn_hi			\300_Chara_Main\pl023\pl023_00_se\ktn_normal\pl023_ktn_hi	
+	2386178570	pl023_ktn_lo			\300_Chara_Main\pl023\pl023_00_se\ktn_normal\pl023_ktn_lo	
+	2388777701	pl023_evo_ct_sp_break01_Stop			\300_Chara_Main\pl023\pl023_02_demo\KIKON_01\pl023_evo_ct_sp_break01_Stop	
+	2393959249	pl023_ct_start_2P_Stop			\300_Chara_Main\pl023\pl023_02_demo\START\pl023_ct_start_2P_Stop	
+	2493819492	pl023_ct_start_Stop			\300_Chara_Main\pl023\pl023_02_demo\START\pl023_ct_start_Stop	
+	2503621906	pl023_ktn_ex			\300_Chara_Main\pl023\pl023_00_se\ktn_normal\pl023_ktn_ex	
+	2505401235	pl023_blk_boost_vo_2			\300_Chara_Main\pl023\pl023_01_voice\01_act\2_rev\pl023_blk_boost_vo_2	
+	2514237263	pl023_dam_break_lo_vo			\300_Chara_Main\pl023\pl023_01_voice\01_act\0_normal\pl023_dam_break_lo_vo	
+	2528140052	pl023act00334			\300_Chara_Main\pl023\pl023_01_voice\01_act\0_normal\pl023act00334	
+	2595103456	pl023act00275			\300_Chara_Main\pl023\pl023_01_voice\01_act\0_normal\pl023act00275	
+	2595103457	pl023act00274			\300_Chara_Main\pl023\pl023_01_voice\01_act\0_normal\pl023act00274	
+	2595103459	pl023act00276			\300_Chara_Main\pl023\pl023_01_voice\01_act\0_normal\pl023act00276	
+	2611881048	pl023act00280			\300_Chara_Main\pl023\pl023_01_voice\01_act\0_normal\pl023act00280	
+	2611881049	pl023act00281			\300_Chara_Main\pl023\pl023_01_voice\01_act\0_normal\pl023act00281	
+	2628805795	pl023act00351			\300_Chara_Main\pl023\pl023_01_voice\01_act\0_normal\pl023act00351	
+	2629608751	pl023act00190_2			\300_Chara_Main\pl023\pl023_01_voice\01_act\2_rev\pl023act00190_2	
+	2668806832	pl023fev00102			\300_Chara_Main\pl023\pl023_01_voice\03_fev\pl023fev00102	
+	2668806833	pl023fev00103			\300_Chara_Main\pl023\pl023_01_voice\03_fev\pl023fev00103	
+	2668806834	pl023fev00100			\300_Chara_Main\pl023\pl023_01_voice\03_fev\pl023fev00100	
+	2668806835	pl023fev00101			\300_Chara_Main\pl023\pl023_01_voice\03_fev\pl023fev00101	
+	2668806838	pl023fev00104			\300_Chara_Main\pl023\pl023_01_voice\03_fev\pl023fev00104	
+	2676765278	pl023act00230_2			\300_Chara_Main\pl023\pl023_01_voice\01_act\2_rev\pl023act00230_2	
+	2688014799	pl023_syunpo_in_vo			\300_Chara_Main\pl023\pl023_01_voice\01_act\0_normal\pl023_syunpo_in_vo	
+	2741511011	pl023_evo_ct_win_y_Stop			\300_Chara_Main\pl023\pl023_02_demo\WIN\pl023_evo_ct_win_y_Stop	
+	2773812252	pl023sys00201_1			\300_Chara_Main\pl023\pl023_01_voice\02_sys\1_evo\pl023sys00201_1	
+	2773812255	pl023sys00201_2			\300_Chara_Main\pl023\pl023_01_voice\02_sys\2_rev\pl023sys00201_2	
+	2773959413	pl023sys00200_1			\300_Chara_Main\pl023\pl023_01_voice\02_sys\1_evo\pl023sys00200_1	
+	2773959414	pl023sys00200_2			\300_Chara_Main\pl023\pl023_01_voice\02_sys\2_rev\pl023sys00200_2	
+	2774503864	pl023sys00205_1			\300_Chara_Main\pl023\pl023_01_voice\02_sys\1_evo\pl023sys00205_1	
+	2774503867	pl023sys00205_2			\300_Chara_Main\pl023\pl023_01_voice\02_sys\2_rev\pl023sys00205_2	
+	2774650897	pl023sys00204_1			\300_Chara_Main\pl023\pl023_01_voice\02_sys\1_evo\pl023sys00204_1	
+	2774650898	pl023sys00204_2			\300_Chara_Main\pl023\pl023_01_voice\02_sys\2_rev\pl023sys00204_2	
+	2774945148	pl023sys00206_2			\300_Chara_Main\pl023\pl023_01_voice\02_sys\2_rev\pl023sys00206_2	
+	2774945151	pl023sys00206_1			\300_Chara_Main\pl023\pl023_01_voice\02_sys\1_evo\pl023sys00206_1	
+	2775092180	pl023sys00209_1			\300_Chara_Main\pl023\pl023_01_voice\02_sys\1_evo\pl023sys00209_1	
+	2775092183	pl023sys00209_2			\300_Chara_Main\pl023\pl023_01_voice\02_sys\2_rev\pl023sys00209_2	
+	2779099129	pl023_ktn_ex_last			\300_Chara_Main\pl023\pl023_00_se\ktn_normal\pl023_ktn_ex_last	
+	2781250691	pl023_ct_evolve_Stop			\300_Chara_Main\pl023\pl023_02_demo\EVOLVE\pl023_ct_evolve_Stop	
+	2808238489	pl023_atk_hi_vo			\300_Chara_Main\pl023\pl023_01_voice\01_act\0_normal\_Changed_Probability\pl023_atk_hi_vo	
+	2830431376	pl023act00154			\300_Chara_Main\pl023\pl023_01_voice\01_act\0_normal\pl023act00154	
+	2830431380	pl023act00150			\300_Chara_Main\pl023\pl023_01_voice\01_act\0_normal\pl023act00150	
+	2830431381	pl023act00151			\300_Chara_Main\pl023\pl023_01_voice\01_act\0_normal\pl023act00151	
+	2830431382	pl023act00152			\300_Chara_Main\pl023\pl023_01_voice\01_act\0_normal\pl023act00152	
+	2830431383	pl023act00153			\300_Chara_Main\pl023\pl023_01_voice\01_act\0_normal\pl023act00153	
+	2847208963	pl023act00144			\300_Chara_Main\pl023\pl023_01_voice\01_act\0_normal\pl023act00144	
+	2847208964	pl023act00143			\300_Chara_Main\pl023\pl023_01_voice\01_act\0_normal\pl023act00143	
+	2847208965	pl023act00142			\300_Chara_Main\pl023\pl023_01_voice\01_act\0_normal\pl023act00142	
+	2847208966	pl023act00141			\300_Chara_Main\pl023\pl023_01_voice\01_act\0_normal\pl023act00141	
+	2847208967	pl023act00140			\300_Chara_Main\pl023\pl023_01_voice\01_act\0_normal\pl023act00140	
+	2880764265	pl023act00164			\300_Chara_Main\pl023\pl023_01_voice\01_act\0_normal\pl023act00164	
+	2880764268	pl023act00161			\300_Chara_Main\pl023\pl023_01_voice\01_act\0_normal\pl023act00161	
+	2880764269	pl023act00160			\300_Chara_Main\pl023\pl023_01_voice\01_act\0_normal\pl023act00160	
+	2880764270	pl023act00163			\300_Chara_Main\pl023\pl023_01_voice\01_act\0_normal\pl023act00163	
+	2880764271	pl023act00162			\300_Chara_Main\pl023\pl023_01_voice\01_act\0_normal\pl023act00162	
+	2941591581	pl023_dam_break_hi_vo			\300_Chara_Main\pl023\pl023_01_voice\01_act\0_normal\pl023_dam_break_hi_vo	
+	3018401510	pl023_atk_boost_vo_2			\300_Chara_Main\pl023\pl023_01_voice\01_act\2_rev\pl023_atk_boost_vo_2	
+	3035793280	pl023_rev_atk_ex01			\300_Chara_Main\pl023\pl023_00_se\pl023_rev_atk_ex01	
+	3063280065	pl023_ct_sp_break01_end			\300_Chara_Main\pl023\pl023_02_demo\KIKON_01\pl023_ct_sp_break01_end	
+	3069294913	pl023act00151_1			\300_Chara_Main\pl023\pl023_01_voice\01_act\1_evo\pl023act00151_1	
+	3069294914	pl023act00151_2			\300_Chara_Main\pl023\pl023_01_voice\01_act\2_rev\pl023act00151_2	
+	3078948047	pl023_ct_sp_break01_vo			\300_Chara_Main\pl023\pl023_01_voice\01_act\0_normal\pl023_ct_sp_break01_vo	
+	3096713109	pl023_atk_gr02_vo			\300_Chara_Main\pl023\pl023_01_voice\01_act\0_normal\pl023_atk_gr02_vo	
+	3185420876	pl023_rev_ct_sp_break01_Stop			\300_Chara_Main\pl023\pl023_02_demo\KIKON_01\pl023_rev_ct_sp_break01_Stop	
+	3190703266	pl023sys00108			\300_Chara_Main\pl023\pl023_01_voice\02_sys\0_normal\pl023sys00108	
+	3190703267	pl023sys00109			\300_Chara_Main\pl023\pl023_01_voice\02_sys\0_normal\pl023sys00109	
+	3190703272	pl023sys00102			\300_Chara_Main\pl023\pl023_01_voice\02_sys\0_normal\pl023sys00102	
+	3190703273	pl023sys00103			\300_Chara_Main\pl023\pl023_01_voice\02_sys\0_normal\pl023sys00103	
+	3190703274	pl023sys00100			\300_Chara_Main\pl023\pl023_01_voice\02_sys\0_normal\pl023sys00100	
+	3190703275	pl023sys00101			\300_Chara_Main\pl023\pl023_01_voice\02_sys\0_normal\pl023sys00101	
+	3190703276	pl023sys00106			\300_Chara_Main\pl023\pl023_01_voice\02_sys\0_normal\pl023sys00106	
+	3190703277	pl023sys00107			\300_Chara_Main\pl023\pl023_01_voice\02_sys\0_normal\pl023sys00107	
+	3190703278	pl023sys00104			\300_Chara_Main\pl023\pl023_01_voice\02_sys\0_normal\pl023sys00104	
+	3190703279	pl023sys00105			\300_Chara_Main\pl023\pl023_01_voice\02_sys\0_normal\pl023sys00105	
+	3199558187	pl023_ct_guardbreak_vo			\300_Chara_Main\pl023\pl023_01_voice\01_act\0_normal\pl023_ct_guardbreak_vo	
+	3212064337	pl023act00282_2			\300_Chara_Main\pl023\pl023_01_voice\01_act\2_rev\pl023act00282_2	
+	3212505625	pl023act00285_1			\300_Chara_Main\pl023\pl023_01_voice\01_act\1_evo\pl023act00285_1	
+	3212505626	pl023act00285_2			\300_Chara_Main\pl023\pl023_01_voice\01_act\2_rev\pl023act00285_2	
+	3212652685	pl023act00286_2			\300_Chara_Main\pl023\pl023_01_voice\01_act\2_rev\pl023act00286_2	
+	3212652686	pl023act00286_1			\300_Chara_Main\pl023\pl023_01_voice\01_act\1_evo\pl023act00286_1	
+	3307235952	pl023act00210_2			\300_Chara_Main\pl023\pl023_01_voice\01_act\2_rev\pl023act00210_2	
+	3347546216	pl023_rev_ct_win_y_Stop			\300_Chara_Main\pl023\pl023_02_demo\WIN\pl023_rev_ct_win_y_Stop	
+	3385968367	pl023_ct_win_y			\300_Chara_Main\pl023\pl023_02_demo\WIN\pl023_ct_win_y	
+	3390046245	pl023_rev_ct_win_y			\300_Chara_Main\pl023\pl023_02_demo\WIN\pl023_rev_ct_win_y	
+	3416015343	pl023_evo_ct_revolut			\300_Chara_Main\pl023\pl023_02_demo\EVOLVE\pl023_evo_ct_revolut	
+	3501668850	pl023_ct_start_2P			\300_Chara_Main\pl023\pl023_02_demo\START\pl023_ct_start_2P	
+	3526680890	pl023_ct_guard_com_vo			\300_Chara_Main\pl023\pl023_01_voice\01_act\0_normal\pl023_ct_guard_com_vo	
+	3592754241	pl023_atk_gr02_vo_1			\300_Chara_Main\pl023\pl023_01_voice\01_act\1_evo\pl023_atk_gr02_vo_1	
+	3592754242	pl023_atk_gr02_vo_2			\300_Chara_Main\pl023\pl023_01_voice\01_act\2_rev\pl023_atk_gr02_vo_2	
+	3633092896	pl023_sp_atk01_end			\300_Chara_Main\pl023\pl023_00_se\pl023_sp_atk01_end	
+	3670872189	pl023_atk_ex01_2			\300_Chara_Main\pl023\pl023_00_se\pl023_atk_ex01_2	
+	3729178896	pl023_sp_atk01_vo			\300_Chara_Main\pl023\pl023_01_voice\01_act\0_normal\pl023_sp_atk01_vo	
+	3789640452	pl023_evo_ct_win_y			\300_Chara_Main\pl023\pl023_02_demo\WIN\pl023_evo_ct_win_y	
+	3803337829	pl023_sp_atk02_vo_1			\300_Chara_Main\pl023\pl023_01_voice\01_act\1_evo\pl023_sp_atk02_vo_1	
+	3803337830	pl023_sp_atk02_vo_2			\300_Chara_Main\pl023\pl023_01_voice\01_act\2_rev\pl023_sp_atk02_vo_2	
+	3818001479	pl023_dam_parry_blown_lo_vo			\300_Chara_Main\pl023\pl023_01_voice\01_act\0_normal\pl023_dam_parry_blown_lo_vo	
+	3833349113	pl023_fev_nml_to_evo			\300_Chara_Main\pl023\pl023_01_voice\03_fev\pl023_fev_nml_to_evo	
+	3900383514	pl023_atk_hi_last_vo			\300_Chara_Main\pl023\pl023_01_voice\01_act\0_normal\pl023_atk_hi_last_vo	
+	3909590965	pl023_ct_syunpo_out_just_vo			\300_Chara_Main\pl023\pl023_01_voice\01_act\0_normal\pl023_ct_syunpo_out_just_vo	
+	3917125521	pl023_atk_hi_last_vo_2			\300_Chara_Main\pl023\pl023_01_voice\01_act\2_rev\pl023_atk_hi_last_vo_2	
+	3917125522	pl023_atk_hi_last_vo_1			\300_Chara_Main\pl023\pl023_01_voice\01_act\1_evo\pl023_atk_hi_last_vo_1	
+	3917736578	pl023_guardbreak_vo_2			\300_Chara_Main\pl023\pl023_01_voice\01_act\2_rev\pl023_guardbreak_vo_2	
+	4032807504	pl023_atk_lo_last_vo			\300_Chara_Main\pl023\pl023_01_voice\01_act\0_normal\pl023_atk_lo_last_vo	
+	4077515729	pl023_atk_boost_vo			\300_Chara_Main\pl023\pl023_01_voice\01_act\0_normal\pl023_atk_boost_vo	
+	4093251500	pl023_evo_swing			\300_Chara_Main\pl023\pl023_00_se\pl023_evo_swing	
+	4099839811	pl023_return_vo			\300_Chara_Main\pl023\pl023_01_voice\01_act\0_normal\pl023_return_vo	
+	4142223884	pl023act00154_1			\300_Chara_Main\pl023\pl023_01_voice\01_act\1_evo\pl023act00154_1	
+	4142812328	pl023act00150_1			\300_Chara_Main\pl023\pl023_01_voice\01_act\1_evo\pl023act00150_1	
+	4142812331	pl023act00150_2			\300_Chara_Main\pl023\pl023_01_voice\01_act\2_rev\pl023act00150_2	
+	4143209717	pl023act00152_2			\300_Chara_Main\pl023\pl023_01_voice\01_act\2_rev\pl023act00152_2	
+	4143209718	pl023act00152_1			\300_Chara_Main\pl023\pl023_01_voice\01_act\1_evo\pl023act00152_1	
+	4143356783	pl023act00153_1			\300_Chara_Main\pl023\pl023_01_voice\01_act\1_evo\pl023act00153_1	
+	4156635865	pl023_chara_select			\300_Chara_Main\pl023\pl023_01_voice\02_sys\0_normal\pl023_chara_select	
+	4171643283	pl023_step_vo			\300_Chara_Main\pl023\pl023_01_voice\01_act\0_normal\pl023_step_vo	
+	4235260923	pl023_sp_atk01_start			\300_Chara_Main\pl023\pl023_00_se\pl023_sp_atk01_start	
+	4259839821	pl023act00164_1			\300_Chara_Main\pl023\pl023_01_voice\01_act\1_evo\pl023act00164_1	
+	4260384368	pl023act00161_1			\300_Chara_Main\pl023\pl023_01_voice\01_act\1_evo\pl023act00161_1	
+	4260384371	pl023act00161_2			\300_Chara_Main\pl023\pl023_01_voice\01_act\2_rev\pl023act00161_2	
+	4260531433	pl023act00160_1			\300_Chara_Main\pl023\pl023_01_voice\01_act\1_evo\pl023act00160_1	
+	4260531434	pl023act00160_2			\300_Chara_Main\pl023\pl023_01_voice\01_act\2_rev\pl023act00160_2	
+
+Game Parameter	ID	Name			Wwise Object Path	Notes
+	732110857	KikonHitEcho			\Default Work Unit\KikonHitEcho	
+	3530979832	PositionSwitch			\Default Work Unit\PositionSwitch	
+
+In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
+	4342272	pl023act00154_1	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00154_1_17170DA5.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\1_evo\pl023_sp_atk01_vo_1\pl023act00154_1		13105
+	5470552	pl023sys00204_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023sys00204_2_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\02_sys\2_rev\pl023_win_rev\pl023sys00204_2		34080
+	6015116	pl023act00221	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00221_DA231DA3.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_guard_hit_vo\pl023act00221		5677
+	12123160	pl023act00302	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00302_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\_demo\pl023_ct_guard_com_vo\pl023act00302		7922
+	14329433	pl023fev00100	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023fev00100_666A1115.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\03_fev\pl023_fev_nml_to_evo\pl023fev00100		18493
+	19326909	pl023act00220_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00220_2_C2E0B970.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\2_rev\pl023act00220_2		9945
+	19873297	pl023act00352	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00352_DFE088F3.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_dam_parry_blown_hi_vo\pl023act00352		17792
+	21289351	pl023act00130_1	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00130_1_DF17EB37.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\1_evo\pl023_atk_hi_last_vo_1\pl023act00130_1		9499
+	24094140	act_ktn_m_swing2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\SFX\10_main_comse\common\act_ktn_m_swing2 武器振り音中２_783A2B09.wem		\Actor-Mixer Hierarchy\10_main_comse\comse\common\swing\act_ktn_m_swing\act_ktn_m_swing2		5174
+	26304973	pl023act00152	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00152_75D0C201.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_sp_atk01_vo\pl023act00152		11864
+	31543377	pl023act00162_1	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00162_1_9DE891E9.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\1_evo\pl023_sp_atk02_vo_1\pl023act00162_1		10791
+	32477394	pl023act00162	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00162_8C34043F.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_sp_atk02_vo\pl023act00162		12419
+	33218081	pl023act00261	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00261_784E15F5.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_atk_boost_vo\pl023act00261		8330
+	34209541	pl023sys00101	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023sys00101_44D39C0D.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\02_sys\0_normal\pl023_chara_select\pl023sys00101		11822
+	35626098	pl023_atk_ex01_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\SFX\pl023\_se\pl023_atk_ex01_2 狛村固有技巨大刀_67594799.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_00_se\pl023_atk_ex01_2\pl023_atk_ex01_2		17497
+	37689933	pl023act00101_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00101_2_DBB7C37E.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\2_rev\pl023_atk_lo_vo_2\pl023act00101_2		10168
+	47183132	pl023sys00207_1	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023sys00207_1_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\02_sys\1_evo\pl023_win_evo\pl023sys00207_1		54777
+	53079410	pl023act00180	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00180_B790374C.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_atk_gr01_vo\pl023act00180		5373
+	55794514	act_ktn2_last	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\SFX\10_main_comse\common\act_ktn2_last 軽め刀最終段_F70F6087.wem		\Actor-Mixer Hierarchy\10_main_comse\comse\common\act_ktn2_last		11993
+	56325210	pl023_evo_ct_win_y	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\SFX\pl023\_demo\pl023_evo_ct_win_y 狛村覚醒勝利_DE854460.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_02_demo\WIN\pl023_evo_ct_win_y	PS4 7.1conv 	799244
+	60899883	pl023act00144_1	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00144_1_28CFCEC1.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\1_evo\pl023_atk_ex_vo_1\pl023act00144_1		13909
+	61851106	pl023sys00207	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023sys00207_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\02_sys\0_normal\pl023_win_nml\pl023sys00207		33146
+	65187478	pl023act00120_1	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00120_1_84229B17.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\1_evo\pl023_atk_hi_vo_1\pl023act00120_1		7745
+	65718637	pl023_atk_swing1	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\SFX\pl023\_se\pl023_atk_swing1 狛村振り音１_EBE96308.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_00_se\pl023_atk_swing\pl023_atk_swing1		5213
+	71226836	pl023act00282_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00282_2_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\2_rev\_demo\_FX\pl023act00282_2		43096
+	74940907	pl023act00160	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00160_93EDFDA6.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_sp_atk02_vo\pl023act00160		7766
+	78065941	pl023sys00206_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023sys00206_2_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\02_sys\2_rev\pl023_win_rev\pl023sys00206_2		38733
+	79111573	pl023sys00205	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023sys00205_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\02_sys\0_normal\pl023_win_nml\pl023sys00205		32726
+	81713461	pl023act00154	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00154_F8FE0EA6.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_sp_atk01_vo\pl023act00154		15026
+	85273306	pl023act00122	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00122_7BB321B4.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_atk_hi_vo\pl023act00122		8082
+	92295909	pl023act00342	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00342_0B9F236C.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_dam_parry_blown_lo_vo\pl023act00342		7521
+	96941387	pl023act00190	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00190_A37D1D0D.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_step_vo\pl023act00190		2720
+	98445640	pl023act00104	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00104_402ED10E.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_atk_lo_vo\pl023act00104		2209
+	106779911	pl023act00161_1	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00161_1_2929F867.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\1_evo\pl023_sp_atk02_vo_1\pl023act00161_1		11690
+	107599281	act_ktn2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\SFX\10_main_comse\act_ktn2 刀_振り2_4955F4DB.wem		\Actor-Mixer Hierarchy\10_main_comse\comse\common\act_ktn2\act_ktn2	act_ktn2 刀_振り2	8912
+	113944227	pl023sys00202_1	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023sys00202_1_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\02_sys\1_evo\pl023_win_evo\pl023sys00202_1		42287
+	115804821	pl023act00272	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00272_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\_demo\_FX\pl023_ct_evolve_2_vo\pl023act00272		37468
+	124835786	pl023act00311	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00311_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\_demo\_FX\pl023_ct_guardbreak_vo\pl023act00311		15098
+	126210130	pl023act00122_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00122_2_6AC35797.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\2_rev\pl023_atk_hi_vo_2\pl023act00122_2		12775
+	134444419	pl023act00110_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00110_2_FFA554F7.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\2_rev\pl023_atk_lo_last_vo_2\pl023act00110_2		11279
+	137296848	pl023_evo_com_foley1	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\SFX\pl023\_se\pl023_evo_com_foley1 狛村覚醒動作音１_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_00_se\pl023_evo_com_foley\pl023_evo_com_foley1\pl023_evo_com_foley1		18336
+	139898602	pl023act00260_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00260_2_56A81E36.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\2_rev\pl023_atk_boost_vo_2\pl023act00260_2		9912
+	141393972	pl023act00300_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00300_2_04DF2A66.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\2_rev\pl023act00300_2		22987
+	142114482	pl023_evo_atk_dageki	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\SFX\pl023\_se\pl023_evo_atk_dageki 狛村覚醒打撃_714A06E5.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_00_se\pl023_evo_atk_dageki		17549
+	145106287	pl023act00241	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00241_8D690643.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_boost_vo\pl023act00241		16133
+	149453937	pl023act00322	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00322_1129A8BF.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_dam_parry_lo_vo\pl023act00322		4585
+	157745619	pl023act00221_1	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00221_1_533E8768.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\1_evo\pl023_guard_hit_vo_1\pl023act00221_1		11516
+	159940561	pl023act00107	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00107_C6C888B3.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_atk_lo_vo\pl023act00107		3822
+	161463914	pl023act00334	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00334_61011612.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\_demo\_FX\pl023act00334		10576
+	164477140	pl023sys00208_1	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023sys00208_1_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\02_sys\1_evo\pl023_win_evo\pl023sys00208_1		44318
+	164971794	act_rei_m_swing3	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\SFX\10_main_comse\common\act_rei_m_swing3 霊圧技振り音中３_A867C27B.wem		\Actor-Mixer Hierarchy\10_main_comse\comse\common\swing\act_rei_m_swing\act_rei_m_swing3		18025
+	165829534	pl023_sp_atk01_start	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\SFX\pl023\_se\pl023_sp_atk01_start 狛村霊圧技１開始_5E4C3E18.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_00_se\pl023_sp_atk01_start		13019
+	168504148	pl023act00320	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00320_E8428CFF.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_dam_parry_lo_vo\pl023act00320		5540
+	168790101	pl023_evo_ct_sp_break01	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\SFX\pl023\_demo\pl023_evo_ct_sp_break01 狛村覚醒毀魂技１_84668386.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_02_demo\KIKON_01\pl023_evo_ct_sp_break01	PS4 7.1conv 	1058635
+	173781759	pl023act00250	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00250_E0179C5B.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_blk_boost_vo\pl023act00250		10798
+	174812678	pl023act00283_1	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00283_1_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\1_evo\_demo\_FX\pl023act00283_1		19677
+	175233421	pl023act00381	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00381_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\_demo\_FX\pl023_dam_break_hi_vo\pl023act00381		14134
+	175979883	pl023sys00201_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023sys00201_2_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\02_sys\2_rev\pl023_win_rev\pl023sys00201_2		19298
+	178771450	pl023sys00205_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023sys00205_2_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\02_sys\2_rev\pl023_win_rev\pl023sys00205_2		40815
+	180289189	pl023act00153	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00153_950C260F.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_sp_atk01_vo\pl023act00153		14017
+	181277636	pl023act00171_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00171_2_6A3E8400.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\2_rev\pl023_atk_gr02_vo_2\pl023act00171_2		24566
+	181655397	pl023act00100_1	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00100_1_D5C97FAD.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\1_evo\pl023_atk_lo_vo_1\pl023act00100_1		9748
+	189579443	pl023sys00107	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023sys00107_B585D36B.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\02_sys\0_normal\pl023_chara_select\pl023sys00107		35007
+	189791956	pl023act00380_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00380_2_64B1C84B.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\2_rev\_demo\_FX\pl023_dam_break_hi_vo_2\pl023act00380_2		8077
+	191242344	pl023act00114	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00114_5580AD46.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_atk_lo_last_vo\pl023act00114		9176
+	203955463	pl023act00210	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00210_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\_demo\_FX\pl023_ct_syunpo_out_just_vo\pl023act00210		17222
+	205166400	pl023act00371	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00371_C733AE3D.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_dam_break_lo_vo\pl023act00371		14236
+	208726527	pl023act00361_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00361_2_A476A71B.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\2_rev\pl023_return_vo_2\pl023act00361_2		14788
+	214154637	pl023act00201_1	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00201_1_94FCCE52.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\1_evo\pl023_syunpo_in_vo_1\pl023act00201_1		15350
+	216811187	pl023act00106	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00106_521F9D46.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_atk_lo_vo\pl023act00106		4346
+	220078847	pl023act00103	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00103_88D42F6E.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_atk_lo_vo\pl023act00103		7781
+	220714509	pl023_sp_atk01_swing	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\SFX\pl023\_se\pl023_sp_atk01_swing 狛村霊圧技１振り_90BBC65A.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_00_se\pl023_sp_atk01_swing		16425
+	226402424	pl023act00274	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00274_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\_demo\_FX\pl023act00274		65676
+	227163900	pl023sys00109	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023sys00109_27E608B1.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\02_sys\0_normal\pl023_chara_select\pl023sys00109		36767
+	227536189	pl023act00131	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00131_A19BD121.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_atk_hi_last_vo\pl023act00131		5565
+	230420196	pl023_atk_add2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\SFX\pl023\_se\pl023_atk_add2 狛村攻撃エフェクト２_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_00_se\pl023_atk_add\pl023_atk_add2		6975
+	233562544	pl023act00170_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00170_2_48624B10.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\2_rev\pl023_atk_gr02_vo_2\pl023act00170_2		12756
+	241661775	pl023act00201	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00201_9AD02AF8.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_syunpo_in_vo\pl023act00201		7025
+	243248307	pl023sys00208	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023sys00208_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\02_sys\0_normal\pl023_win_nml\pl023sys00208		35374
+	244984024	pl023act00153_1	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00153_1_9DA6B73C.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\1_evo\pl023_sp_atk01_vo_1\pl023act00153_1		9271
+	246979013	pl023act00240_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00240_2_B03853A2.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\2_rev\pl023_boost_vo_2\pl023act00240_2		23945
+	247522454	pl023act00212	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00212_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\_demo\_FX\pl023_ct_syunpo_out_just_vo\pl023act00212		18194
+	253728691	pl023act00134_1	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00134_1_8F1E1F68.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\1_evo\pl023_atk_hi_last_vo_1\pl023act00134_1		11178
+	257928949	pl023sys00209_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023sys00209_2_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\02_sys\2_rev\pl023_win_rev\pl023sys00209_2		40142
+	264021048	pl023act00142_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00142_2_BC69DB47.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\2_rev\pl023_atk_ex_vo_2\pl023act00142_2		17910
+	271101766	pl023act00280	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00280_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\_demo\_FX\pl023act00280		10405
+	271457018	pl023act00330	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00330_F4E0598B.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_dam_parry_hi_vo\pl023act00330		5465
+	274745279	act_rei_m_swing1	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\SFX\10_main_comse\common\act_rei_m_swing1 霊圧技振り音中１_026716A6.wem		\Actor-Mixer Hierarchy\10_main_comse\comse\common\swing\act_rei_m_swing\act_rei_m_swing1		17792
+	277808836	pl023act00251	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00251_1A0E9398.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_blk_boost_vo\pl023act00251		13575
+	278192300	pl023act00281_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00281_2_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\2_rev\_demo\_FX\pl023act00281_2		21864
+	279919256	pl023act00282_1	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00282_1_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\1_evo\_demo\_FX\pl023_ct_sp_break01_vo_1\pl023act00282_1		14214
+	280501633	pl023act00103_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00103_2_D242B5E3.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\2_rev\pl023_atk_lo_vo_2\pl023act00103_2		18118
+	282630679	ct_start_cmr	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\SFX\10_main_comse\demo_com\ct_start_cmr 【共通】登場 カメラ_4955F4DB.wem		\Actor-Mixer Hierarchy\10_main_comse\comse\demo_com\ct_start_cmr	ct_start_cmr 【共通】登場 カメラ	90908
+	285976074	pl023act00287_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00287_2_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\2_rev\_demo\_FX\pl023act00287_2		27392
+	287259656	pl023sys00208_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023sys00208_2_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\02_sys\2_rev\pl023_win_rev\pl023sys00208_2		48061
+	287550690	pl023act00104_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00104_2_29B27B6D.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\2_rev\pl023_atk_lo_vo_2\pl023act00104_2		19613
+	290904711	pl023act00131_1	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00131_1_E5BFEA6F.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\1_evo\pl023_atk_hi_last_vo_1\pl023act00131_1		9671
+	291398434	pl023sys00100	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023sys00100_7EBE1720.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\02_sys\0_normal\pl023_chara_select\pl023sys00100		17222
+	293886650	pl023act00241_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00241_2_1FDAFBFE.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\2_rev\pl023_boost_vo_2\pl023act00241_2		21315
+	296199321	pl023act00109	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00109_06814242.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_atk_lo_vo\pl023act00109		5560
+	296528661	pl023act00143_1	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00143_1_1432734A.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\1_evo\pl023_atk_ex_vo_1\pl023act00143_1		10312
+	297793056	pl023act00152_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00152_2_0434D313.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\2_rev\pl023_sp_atk01_vo_2\pl023act00152_2		22931
+	302501160	act_ktn_m_swing1	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\SFX\10_main_comse\common\act_ktn_m_swing1 武器振り音中１_1AE59676.wem		\Actor-Mixer Hierarchy\10_main_comse\comse\common\swing\act_ktn_m_swing\act_ktn_m_swing1		4450
+	304660597	pl023act00150_1	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00150_1_567819B8.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\1_evo\pl023_sp_atk01_vo_1\pl023act00150_1		11251
+	307833256	pl023act00340	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00340_014D4254.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_dam_parry_blown_lo_vo\pl023act00340		6783
+	317102082	pl023sys00105	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023sys00105_5807EE7A.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\02_sys\0_normal\pl023_chara_select\pl023sys00105		21506
+	319345218	pl023act00341	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00341_9835B1E5.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_dam_parry_blown_lo_vo\pl023act00341		6840
+	320513622	pl023sys00106	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023sys00106_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\02_sys\0_normal\pl023_chara_select\pl023sys00106		32807
+	321232856	pl023act00102_1	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00102_1_477208C7.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\1_evo\pl023_atk_lo_vo_1\pl023act00102_1		14262
+	322922748	pl023act00112	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00112_6C1F3075.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_atk_lo_last_vo\pl023act00112		4698
+	323038717	pl023act00108	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00108_6A03E980.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_atk_lo_vo\pl023act00108		3275
+	324883055	pl023act00102_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00102_2_5DF2FF6C.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\2_rev\pl023_atk_lo_vo_2\pl023act00102_2		18026
+	326276094	pl023act00287_1	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00287_1_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\1_evo\_demo\_FX\pl023act00287_1		31730
+	330793035	pl023_ct_sp_break01	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\SFX\pl023\_demo\pl023_ct_sp_break01 狛村毀魂技_5B95A860.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_02_demo\KIKON_01\pl023_ct_sp_break01	PS4 7.1conv 	918920
+	334083709	pl023act00100_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00100_2_405E5F41.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\2_rev\pl023_atk_lo_vo_2\pl023act00100_2		5732
+	334129245	pl023act00164	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00164_D7AF8FAE.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_sp_atk02_vo\pl023act00164		16042
+	340298811	pl023act00200	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00200_7E037014.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_syunpo_in_vo\pl023act00200		4705
+	345110569	pl023act00283_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00283_2_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\2_rev\_demo\_FX\pl023act00283_2		21635
+	350008873	pl023_rev_ct_win_y	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\SFX\pl023\_demo\pl023_rev_ct_win_y 狛村裏覚醒勝利_B0CA108A.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_02_demo\WIN\pl023_rev_ct_win_y	PS4 7.1conv 	609531
+	355993499	pl023act00130	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00130_50F867FD.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_atk_hi_last_vo\pl023act00130		8723
+	361605748	pl023sys00200_1	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023sys00200_1_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\02_sys\1_evo\pl023_win_evo\pl023sys00200_1		31001
+	361890968	pl023sys00207_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023sys00207_2_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\02_sys\2_rev\pl023_win_rev\pl023sys00207_2		35898
+	366463864	pl023act00381_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00381_2_FFA5AE3E.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\2_rev\_demo\_FX\pl023_dam_break_hi_vo_2\pl023act00381_2		27655
+	376496025	pl023act00170_1	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00170_1_D7175D8C.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\1_evo\pl023_atk_gr02_vo_1\pl023act00170_1		8195
+	378946541	pl023act00232	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00232_4D6E074E.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\_demo\_FX\pl023_guardbreak_vo\pl023act00232		7465
+	387987839	pl023act00250_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00250_2_C1528E0A.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\2_rev\pl023_blk_boost_vo_2\pl023act00250_2		25978
+	391409856	pl023act00121	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00121_76FFDA30.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_atk_hi_vo\pl023act00121		6491
+	391720164	pl023act00285_1	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00285_1_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\1_evo\_demo\_FX\pl023act00285_1		21324
+	396733329	pl023sys00203_1	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023sys00203_1_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\02_sys\1_evo\pl023_win_evo\pl023sys00203_1		33107
+	399439680	pl023act00286_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00286_2_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\2_rev\_demo\_FX\pl023act00286_2		29681
+	399632431	pl023act00273	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00273_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\_demo\_FX\pl023_ct_evolve_2_vo\pl023act00273		38450
+	404211351	pl023act00120	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00120_68FB3F4A.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_atk_hi_vo\pl023act00120		4516
+	406755770	pl023act00161_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00161_2_67CFC9C9.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\2_rev\pl023_sp_atk02_vo_2\pl023act00161_2		33684
+	416237931	pl023_rev_atk_ex01	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\SFX\pl023\_se\pl023_rev_atk_ex01 狛村裏覚醒固有技_E24C0120.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_00_se\pl023_rev_atk_ex01		12675
+	419395845	pl023act00325	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00325_8C21B233.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_dam_parry_lo_vo\pl023act00325		4159
+	425095403	pl023sys00108	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023sys00108_C82BA9FC.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\02_sys\0_normal\pl023_chara_select\pl023sys00108		34468
+	429165899	pl023act00230	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00230_93962F61.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\_demo\_FX\pl023_guardbreak_vo\pl023act00230		8141
+	430583481	pl023act00182	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00182_D13DF306.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_atk_gr01_vo\pl023act00182		8038
+	437154384	pl023sys00102	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023sys00102_AD076F96.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\02_sys\0_normal\pl023_chara_select\pl023sys00102		16351
+	442590264	pl023_ct_sp_break01_end	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\SFX\pl023\_se\pl023_ct_sp_break01_end 狛村毀魂技武器消え音_3B6CA8C9.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_02_demo\KIKON_01\pl023_ct_sp_break01_end		59446
+	471130873	pl023act00200_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00200_2_C8986DD1.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\2_rev\pl023act00200_2		10822
+	473138173	pl023act00286_1	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00286_1_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\1_evo\_demo\_FX\pl023act00286_1		22058
+	476260250	pl023fev00102	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023fev00102_CECA1B13.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\03_fev\pl023_fev_nml_to_evo\pl023fev00102		42115
+	478148966	pl023act00105	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00105_4CA25B28.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_atk_lo_vo\pl023act00105		3262
+	479382976	pl023act00202_1	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00202_1_0E98253B.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\1_evo\pl023_syunpo_in_vo_1\pl023act00202_1		31314
+	479899645	pl023act00220_1	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00220_1_B1A66EBE.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\1_evo\pl023_guard_hit_vo_1\pl023act00220_1		8426
+	484931042	pl023act00202	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00202_384B299C.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_syunpo_in_vo\pl023act00202		10425
+	498250780	pl023sys00204	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023sys00204_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\02_sys\0_normal\pl023_win_nml\pl023sys00204		40684
+	503622148	act_ktn_m_swing3	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\SFX\10_main_comse\common\act_ktn_m_swing3 武器振り音中３_208868D6.wem		\Actor-Mixer Hierarchy\10_main_comse\comse\common\swing\act_ktn_m_swing\act_ktn_m_swing3		4312
+	507820752	pl023_ct_evolve	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\SFX\pl023\_demo\pl023_ct_evolve 狛村覚醒_EE6E3E1A.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_02_demo\EVOLVE\pl023_ct_evolve	PS4 7.1conv 	1505801
+	509387518	act_ktn1_big	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\SFX\10_main_comse\act_ktn1_big 大刀_大振り１_EAF06C80.wem		\Actor-Mixer Hierarchy\10_main_comse\comse\common\act_ktn2\act_ktn1_big\act_ktn1_big		8127
+	509387873	pl023act00142_1	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00142_1_C294D87E.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\1_evo\pl023_atk_ex_vo_1\pl023act00142_1		12359
+	514497503	pl023act00270	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00270_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\_demo\_FX\pl023_ct_evolve_1_vo\pl023act00270		41963
+	515727968	pl023act00191	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00191_0E0AE7E0.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_step_vo\pl023act00191		2339
+	518184128	pl023act00222	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00222_6FB09A1E.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_guard_hit_vo\pl023act00222		12643
+	522677407	pl023sys00200	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023sys00200_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\02_sys\0_normal\pl023_win_nml\pl023sys00200		17644
+	539641699	pl023act00276	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00276_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\_demo\_FX\pl023act00276		26158
+	543102262	act_com_last_swing	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\SFX\10_main_comse\common\act_com_last_swing 汎用最終段付加音_69AD0A3F.wem		\Actor-Mixer Hierarchy\10_main_comse\comse\common\swing\act_com_last_swing		22034
+	543547318	pl023sys00201	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023sys00201_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\02_sys\0_normal\pl023_win_nml\pl023sys00201		31196
+	544537103	pl023act00222_1	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00222_1_EC7C0BE4.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\1_evo\pl023_guard_hit_vo_1\pl023act00222_1		20507
+	546408771	pl023act00171	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00171_E51773FD.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_atk_gr02_vo\pl023act00171		5988
+	547911723	pl023act00141_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00141_2_F10F684C.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\2_rev\pl023_atk_ex_vo_2\pl023act00141_2		6399
+	550305210	pl023_atk_add1	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\SFX\pl023\_se\pl023_atk_add1 狛村攻撃エフェクト１_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_00_se\pl023_atk_add\pl023_atk_add1		6998
+	562302568	pl023act00370	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00370_5E8B75DF.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_dam_break_lo_vo\pl023act00370		12008
+	562445481	pl023act00200_1	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00200_1_AC9ED25D.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\1_evo\pl023_syunpo_in_vo_1\pl023act00200_1		5740
+	565653222	pl023act00171_1	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00171_1_A910C91F.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\1_evo\pl023_atk_gr02_vo_1\pl023act00171_1		15673
+	567799515	pl023act00271	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00271_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\_demo\_FX\pl023_ct_evolve_1_vo\pl023act00271		52188
+	568066066	pl023act00160_1	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00160_1_BA436082.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\1_evo\pl023_sp_atk02_vo_1\pl023act00160_1		7653
+	569887920	pl023act00134	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00134_C6566471.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_atk_hi_last_vo\pl023act00134		6748
+	570392891	pl023act00164_1	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00164_1_CAC57955.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\1_evo\pl023_sp_atk02_vo_1\pl023act00164_1		28897
+	575344675	pl023act00170	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00170_33361187.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_atk_gr02_vo\pl023act00170		5104
+	575374531	pl023act00312	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00312_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\_demo\_FX\pl023_ct_guardbreak_vo\pl023act00312		20463
+	587044720	pl023act00151_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00151_2_5F0D8520.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\2_rev\pl023_sp_atk01_vo_2\pl023act00151_2		14870
+	591666624	pl023sys00200_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023sys00200_2_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\02_sys\2_rev\pl023_win_rev\pl023sys00200_2		22129
+	593217593	pl023sys00206_1	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023sys00206_1_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\02_sys\1_evo\pl023_win_evo\pl023sys00206_1		44534
+	596870986	pl023fev00103	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023fev00103_A108B308.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\03_fev\pl023_fev_nml_to_evo\pl023fev00103		32287
+	601773256	pl023act00112_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00112_2_3D69420C.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\2_rev\pl023_atk_lo_last_vo_2\pl023act00112_2		17747
+	605620108	pl023sys00104	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023sys00104_B474D875.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\02_sys\0_normal\pl023_chara_select\pl023sys00104		25313
+	605658536	pl023act00361	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00361_A397C529.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_return_vo\pl023act00361		5537
+	606694598	pl023act00152_1	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00152_1_0668022A.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\1_evo\pl023_sp_atk01_vo_1\pl023act00152_1		11043
+	607052008	pl023act00382	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00382_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\_demo\_FX\pl023_dam_break_hi_vo\pl023act00382		30941
+	614133661	pl023act00190_1	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00190_1_A3F8E9B4.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\1_evo\pl023_step_vo_1\pl023act00190_1		2999
+	615979212	pl023act00324	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00324_FD810E0A.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_dam_parry_lo_vo\pl023act00324		7197
+	623274053	pl023act00133	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00133_3FECC56C.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_atk_hi_last_vo\pl023act00133		8369
+	631211465	pl023act00283	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00283_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\_demo\_FX\pl023_ct_sp_break01_vo\pl023act00283		12543
+	635826380	pl023act00120_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00120_2_41C7E333.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\2_rev\pl023_atk_hi_vo_2\pl023act00120_2		10959
+	638525732	pl023act00360	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00360_F24307E1.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_return_vo\pl023act00360		7186
+	638970365	pl023_atk_swing3	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\SFX\pl023\_se\pl023_atk_swing3 狛村振り音３_CF6AE3F0.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_00_se\pl023_atk_swing\pl023_atk_swing3		4847
+	641457769	pl023sys00204_1	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023sys00204_1_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\02_sys\1_evo\pl023_win_evo\pl023sys00204_1		42756
+	644935321	pl023act00350	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00350_DE98321A.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_dam_parry_blown_hi_vo\pl023act00350		13761
+	649866629	pl023act00111_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00111_2_6B14C061.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\2_rev\pl023_atk_lo_last_vo_2\pl023act00111_2		10363
+	650201469	pl023sys00201_1	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023sys00201_1_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\02_sys\1_evo\pl023_win_evo\pl023sys00201_1		19093
+	651373905	pl023_evo_com_foley1_LFE	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\SFX\pl023\_se\pl023_evo_com_foley1_LFE 狛村覚醒動作音１_LFE_E65A9359.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_00_se\pl023_evo_com_foley\pl023_evo_com_foley1\pl023_evo_com_foley1_LFE	pl023_evo_com_foley1_LFE 狛村覚醒動作音１_LFE	6898
+	652094737	pl023act00360_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00360_2_F173ECA3.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\2_rev\pl023_return_vo_2\pl023act00360_2		25833
+	657644919	pl023act00321	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00321_2223F2B6.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_dam_parry_lo_vo\pl023act00321		3294
+	663346787	pl023act00162_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00162_2_F8598631.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\2_rev\pl023_sp_atk02_vo_2\pl023act00162_2		12529
+	672806873	pl023act00150_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00150_2_C002FD6D.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\2_rev\pl023_sp_atk01_vo_2\pl023act00150_2		33901
+	674991443	pl023_evo_com_foley2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\SFX\pl023\_se\pl023_evo_com_foley2 狛村覚醒動作音２_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_00_se\pl023_evo_com_foley\pl023_evo_com_foley2\pl023_evo_com_foley2		17746
+	681343522	pl023_ct_start_2P	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\SFX\pl023\_demo\pl023_ct_start 狛村登場_43601AD1.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_02_demo\START\pl023_ct_start_2P	PS4 7.1conv 	750752
+	684966275	pl023act00163_1	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00163_1_B36EAF83.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\1_evo\pl023_sp_atk02_vo_1\pl023act00163_1		16565
+	685714524	act_foley_sword1_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\SFX\10_main_comse\2_bsr_ワンショット系 刀ぶつかり合い 中2_38F6FD2C.wem		\Actor-Mixer Hierarchy\10_main_comse\comse\common\act_ktn2\act_ktn1_big\act_foley_sword1_2	act_foley_sword1_2 2_bsr_ワンショット系 刀ぶつかり合い 中2	6116
+	686962069	pl023sys00209_1	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023sys00209_1_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\02_sys\1_evo\pl023_win_evo\pl023sys00209_1		69500
+	690753394	pl023act00362	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00362_740C34CF.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_return_vo\pl023act00362		5933
+	690919877	pl023act00262	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00262_ECDD9701.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_atk_boost_vo\pl023act00262		11261
+	691162652	pl023act00151	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00151_B65A2BC1.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_sp_atk01_vo\pl023act00151		7071
+	695339360	pl023_ct_start	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\SFX\pl023\_demo\pl023_ct_start 狛村登場_CB987DE9.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_02_demo\START\pl023_ct_start	PS4 7.1conv 	1132940
+	702471565	pl023act00141	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00141_2F9AACC4.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_atk_ex_vo\pl023act00141		12115
+	706306653	pl023_atk_add3	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\SFX\pl023\_se\pl023_atk_add3 狛村攻撃エフェクト３_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_00_se\pl023_atk_add\pl023_atk_add3		6642
+	707040671	pl023act00380	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00380_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\_demo\_FX\pl023_dam_break_hi_vo\pl023act00380		15255
+	711907634	pl023act00150	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00150_00D871D7.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_sp_atk01_vo\pl023act00150		8452
+	712684976	pl023act00335	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00335_B50D9F54.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_dam_parry_hi_vo\pl023act00335		11212
+	718717105	pl023act00161	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00161_F03A7CE7.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_sp_atk02_vo\pl023act00161		10598
+	720318587	pl023act00140	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00140_42DF3B1A.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_atk_ex_vo\pl023act00140		6897
+	733170283	pl023_evo_com_foley3	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\SFX\pl023\_se\pl023_evo_com_foley3 狛村覚醒動作音３_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_00_se\pl023_evo_com_foley\pl023_evo_com_foley3\pl023_evo_com_foley3		19011
+	735987919	pl023sys00205_1	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023sys00205_1_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\02_sys\1_evo\pl023_win_evo\pl023sys00205_1		43957
+	740928654	pl023act00132	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00132_6036EFD3.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_atk_hi_last_vo\pl023act00132		4936
+	753376785	pl023act00230_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00230_2_F1A9ABEB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\2_rev\_demo\_FX\pl023_guardbreak_vo_2\pl023act00230_2		7427
+	762966694	pl023act00351	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00351_D97A9F3E.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\_demo\_FX\pl023act00351		8424
+	762989948	pl023act00331	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00331_B606C608.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_dam_parry_hi_vo\pl023act00331		3763
+	763397843	pl023sys00202	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023sys00202_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\02_sys\0_normal\pl023_win_nml\pl023sys00202		26915
+	765748453	pl023act00163	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00163_B5BA9730.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_sp_atk02_vo\pl023act00163		11019
+	771996311	pl023act00231	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00231_A8174F18.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\_demo\_FX\pl023_guardbreak_vo\pl023act00231		5774
+	774386117	pl023act00160_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00160_2_581F260F.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\2_rev\pl023_sp_atk02_vo_2\pl023act00160_2		19657
+	777471839	pl023act00151_1	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00151_1_DA1F93A7.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\1_evo\pl023_sp_atk01_vo_1\pl023act00151_1		7294
+	779897945	pl023act00123	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00123_6C4D81E1.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_atk_hi_vo\pl023act00123		10326
+	780381006	pl023_evo_swing3	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\SFX\pl023\_se\pl023_evo_swing3 狛村覚醒武器振り３_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_00_se\pl023_evo_swing\pl023_evo_swing3		12999
+	783072114	pl023act00284_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00284_2_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\2_rev\_demo\_FX\pl023act00284_2		18288
+	785281021	pl023act00260	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00260_A472852F.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_atk_boost_vo\pl023act00260		6913
+	789136685	pl023act00101_1	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00101_1_5E317044.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\1_evo\pl023_atk_lo_vo_1\pl023act00101_1		13741
+	798602401	pl023_rev_ct_sp_break01	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\SFX\pl023\_demo\pl023_rev_ct_sp_break01 狛村裏覚醒毀魂技_30091BAC.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_02_demo\KIKON_01\pl023_rev_ct_sp_break01	PS4 7.1conv 	1101159
+	801222557	pl023_atk_ex01_2_3	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\SFX\pl023\_se\pl023_atk_ex01_2_3 狛村固有技巨大刀３_B43A44D9.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_00_se\pl023_atk_ex01_2\pl023_atk_ex01_2_3		17410
+	804588496	pl023act00301	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00301_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\_demo\pl023_ct_guard_com_vo\pl023act00301		14678
+	807902064	pl023act00132_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00132_2_7C18AE8A.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\2_rev\pl023_atk_hi_last_vo_2\pl023act00132_2		25153
+	808993681	pl023fev00104	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023fev00104_EC2FC26D.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\03_fev\pl023_fev_nml_to_evo\pl023fev00104		30575
+	809438364	pl023act00144	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00144_A6778DC0.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_atk_ex_vo\pl023act00144		12075
+	819021295	pl023act00133_1	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00133_1_999AD221.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\1_evo\pl023_atk_hi_last_vo_1\pl023act00133_1		11745
+	820390496	pl023_atk_ex01_2_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\SFX\pl023\_se\pl023_atk_ex01_2_2 狛村固有技巨大刀２_06C5CD40.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_00_se\pl023_atk_ex01_2\pl023_atk_ex01_2_2		16926
+	824698336	pl023act00140_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00140_2_B62D7A44.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\2_rev\pl023_atk_ex_vo_2\pl023act00140_2		13426
+	826087231	pl023act00141_1	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00141_1_FB9F7BD6.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\1_evo\pl023_atk_ex_vo_1\pl023act00141_1		3394
+	826930037	pl023_evo_swing1	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\SFX\pl023\_se\pl023_evo_swing1 狛村覚醒武器振り１_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_00_se\pl023_evo_swing\pl023_evo_swing1		12862
+	833167160	pl023_evo_swing2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\SFX\pl023\_se\pl023_evo_swing2 狛村覚醒武器振り２_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_00_se\pl023_evo_swing\pl023_evo_swing2		11516
+	838213907	pl023act00121_1	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00121_1_74B2B778.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\1_evo\pl023_atk_hi_vo_1\pl023act00121_1		10336
+	843639450	pl023act00105_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00105_2_0B4B7681.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\2_rev\pl023_atk_lo_vo_2\pl023act00105_2		12893
+	857582213	pl023_evo_ct_revolut	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\SFX\pl023\_demo\pl023_evo_ct_revolut 狛村裏覚醒_CB987DE9.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_02_demo\EVOLVE\pl023_evo_ct_revolut	PS4 7.1conv 	787074
+	863542480	pl023sys00202_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023sys00202_2_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\02_sys\2_rev\pl023_win_rev\pl023sys00202_2		21330
+	868691745	pl023act00281_1	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00281_1_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\1_evo\_demo\_FX\pl023_ct_sp_break01_vo_1\pl023act00281_1		16153
+	870445068	pl023act00242	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00242_3B6FC247.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_boost_vo\pl023act00242		17347
+	871044262	pl023act00280_1	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00280_1_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\1_evo\_demo\_FX\pl023act00280_1		11702
+	871544347	pl023act00332	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00332_30ABFD64.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_dam_parry_hi_vo\pl023act00332		12637
+	878616045	pl023act00192	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00192_5C20382E.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_step_vo\pl023act00192		3779
+	884794286	pl023act00131_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00131_2_1E332A26.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\2_rev\pl023_atk_hi_last_vo_2\pl023act00131_2		21249
+	885665531	pl023act00252	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00252_368115E8.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_blk_boost_vo\pl023act00252		16883
+	893327417	pl023act00121_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00121_2_C3A3E09F.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\2_rev\pl023_atk_hi_vo_2\pl023act00121_2		11923
+	894173109	pl023sys00203_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023sys00203_2_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\02_sys\2_rev\pl023_win_rev\pl023sys00203_2		27924
+	907524508	pl023act00372	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00372_FAC32572.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_dam_break_lo_vo\pl023act00372		19533
+	908843922	pl023_evo_com_foley3_LFE	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\SFX\pl023\_se\pl023_evo_com_foley3_LFE 狛村覚醒動作音３_LFE_E65A9359.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_00_se\pl023_evo_com_foley\pl023_evo_com_foley3\pl023_evo_com_foley3_LFE	pl023_evo_com_foley3_LFE 狛村覚醒動作音３_LFE	7582
+	909656618	pl023act00130_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00130_2_D0C7F1D5.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\2_rev\pl023_atk_hi_last_vo_2\pl023act00130_2		16943
+	910023946	pl023act00172	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00172_BD2FF86E.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_atk_gr02_vo\pl023act00172		8951
+	921027018	pl023act00251_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00251_2_30BED979.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\2_rev\pl023_blk_boost_vo_2\pl023act00251_2		19363
+	921309356	pl023act00142	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00142_DEE5D662.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_atk_ex_vo\pl023act00142		9388
+	923390343	pl023act00140_1	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00140_1_81B6920E.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\1_evo\pl023_atk_ex_vo_1\pl023act00140_1		6243
+	932129445	pl023act00282	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00282_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\_demo\_FX\pl023_ct_sp_break01_vo\pl023act00282		12696
+	934249807	pl023act00181	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00181_299523DD.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_atk_gr01_vo\pl023act00181		6638
+	940222332	pl023act00143	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00143_D7F61386.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_atk_ex_vo\pl023act00143		9391
+	940888526	pl023act00261_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00261_2_1B86122E.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\2_rev\pl023_atk_boost_vo_2\pl023act00261_2		9799
+	944568435	pl023_atk_swing2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\SFX\pl023\_se\pl023_atk_swing2 狛村振り音２_B4A55ADD.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_00_se\pl023_atk_swing\pl023_atk_swing2		4321
+	946152586	pl023act00210_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00210_2_4053097B.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\2_rev\pl023act00210_2		26819
+	947376527	pl023_sp_atk01_end	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\SFX\pl023\_se\pl023_sp_atk01_end 狛村霊圧技１終了_0EA1E1BC.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_00_se\pl023_sp_atk01_end		12841
+	955224314	pl023act00110	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00110_9675682F.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_atk_lo_last_vo\pl023act00110		5579
+	955419732	act_rei_m_swing2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\SFX\10_main_comse\common\act_rei_m_swing2 霊圧技振り音中２_65F54FE3.wem		\Actor-Mixer Hierarchy\10_main_comse\comse\common\swing\act_rei_m_swing\act_rei_m_swing2		18681
+	958265517	pl023act00191_1	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00191_1_AF0AE131.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\1_evo\pl023_step_vo_1\pl023act00191_1		4895
+	962203882	pl023sys00206	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023sys00206_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\02_sys\0_normal\pl023_win_nml\pl023sys00206		40183
+	964437677	pl023act00284_1	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00284_1_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\1_evo\_demo\_FX\pl023act00284_1		28647
+	972936754	pl023act00211	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00211_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\_demo\_FX\pl023_ct_syunpo_out_just_vo\pl023act00211		16970
+	973831707	pl023act00124	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00124_D7E959CE.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_atk_hi_vo\pl023act00124		10952
+	973840342	pl023_ct_win_y	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\SFX\pl023\_demo\pl023_ct_win_y 狛村勝利_69433FC2.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_02_demo\WIN\pl023_ct_win_y	PS4 7.1conv 	793376
+	980251096	pl023act00100	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00100_40524847.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_atk_lo_vo\pl023act00100		2731
+	983909854	pl023sys00103	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023sys00103_FFA31B25.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\02_sys\0_normal\pl023sys00103		17952
+	986073540	pl023act00102	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00102_A25F0814.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_atk_lo_vo\pl023act00102		3309
+	990437576	pl023act00275	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00275_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\_demo\_FX\pl023act00275		11624
+	990841289	pl023act00280_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00280_2_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\2_rev\_demo\_FX\pl023act00280_2		11028
+	995674654	pl023sys00203	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023sys00203_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\02_sys\0_normal\pl023_win_nml\pl023sys00203		33653
+	997438553	pl023act00281	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00281_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\_demo\_FX\pl023act00281		29087
+	1003129504	pl023act00113	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00113_367269C7.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_atk_lo_last_vo\pl023act00113		8435
+	1010716204	pl023act00240	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00240_B05ED34C.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_boost_vo\pl023act00240		11631
+	1013338336	pl023act00333	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00333_91E4579C.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_dam_parry_hi_vo\pl023act00333		12731
+	1015128605	pl023act00323	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00323_5C690B1B.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_dam_parry_lo_vo\pl023act00323		3107
+	1018462163	pl023act00285_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00285_2_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\2_rev\_demo\_FX\pl023act00285_2		26547
+	1019267470	act_ktn1	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\SFX\10_main_comse\act_ktn1 刀_振り１_45F2819F.wem		\Actor-Mixer Hierarchy\10_main_comse\comse\common\act_ktn2\act_ktn1_big\act_ktn1	act_ktn1 刀_振り１	8411
+	1021758077	pl023act00190_2	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00190_2_7F1311B9.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\2_rev\pl023act00190_2		9233
+	1023701381	pl023sys00209	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023sys00209_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\02_sys\0_normal\pl023_win_nml\pl023sys00209		53947
+	1036671626	pl023act00310	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00310_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\_demo\_FX\pl023_ct_guardbreak_vo\pl023act00310		12212
+	1040772246	pl023act00101	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00101_0EA58C0A.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_atk_lo_vo\pl023act00101		2274
+	1041515127	pl023act00111	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00111_274F59C8.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_atk_lo_last_vo\pl023act00111		4320
+	1045702578	pl023act00220	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00220_B785C4A9.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\pl023_guard_hit_vo\pl023act00220		7044
+	1054105415	pl023fev00101	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023fev00101_EDF34462.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\03_fev\pl023_fev_nml_to_evo\pl023fev00101		46804
+	1061710169	pl023act00300	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00300_4955F4DB.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\0_normal\_demo\pl023_ct_guard_com_vo\pl023act00300		10901
+	1067328518	pl023_evo_com_foley2_LFE	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\SFX\pl023\_se\pl023_evo_com_foley2_LFE 狛村覚醒動作音２_LFE_E65A9359.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_00_se\pl023_evo_com_foley\pl023_evo_com_foley2\pl023_evo_com_foley2_LFE	pl023_evo_com_foley2_LFE 狛村覚醒動作音２_LFE	6260
+	1069566704	pl023act00132_1	C:\Users\k_sugiyama\ProjectData\BSR\bin\.cache\Windows\Voices\Japanese(JP)\300_Chara_Main\pl023\pl023act00132_1_3D8B43E6.wem		\Actor-Mixer Hierarchy\300_Chara_Main\pl023\pl023\pl023_01_voice\01_act\1_evo\pl023_atk_hi_last_vo_1\pl023act00132_1		11904
+
