@@ -4,6 +4,9 @@
 # closing dialogue of its last row is read (dcbossrush 0.17.51); with the fight as its only pin it stayed ACTIVE
 # at 1 / 1 pins and gave no reward. The fight is row 1, unchanged.
 # cpu and ally_cpu count from 0 (4 = CPU Lv.5). 2027-01-02: none above 4, no event fights a CPU above Lv.5
+# 2027-01-02 (session ai, on Berg's word: his Level X back on this event, toned down): row 1 is Level X (cpu=9),
+# the one fight dcbossrush.dll leaves above that cap (a row that names Level X itself); starrk_lx.ini's boss_row
+# is what tones him down.
 realm hueco
-node 1 0 fight chara=33 cos=cos_02 stage=25 konpaku=11 atk=111 form=1 cpu=4 nodrop=1 bgm=bgm_pl033_evo name=Coyote Starrk
+node 1 0 fight chara=33 cos=cos_02 stage=25 konpaku=11 atk=111 form=1 cpu=9 nodrop=1 bgm=bgm_pl033_evo name=Coyote Starrk
 node 2 0 story story=0
