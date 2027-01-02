@@ -343,28 +343,14 @@ Retsu Unohana:
 
 Sosuke Aizen:
 	Initial Stage:
-		Time required to transform into Cocoon form reverted to vanilla. [NERF]
-			-> 120 seconds instead of 70.
-		Signature: landing the small hit now brings Cocoon form 10 seconds closer, and a successful counter 20 seconds. [BUFF]
-			-> not on block. Shown on the Fighting Spirit gauge.
-		Flash Step follow-up: landing it now brings Cocoon form 3 seconds closer. [BUFF]
-		White Reverse: using it now brings Cocoon form 15 seconds closer, and up to 5 more while it's active. [BUFF]
-			-> spending a bar during it cuts it short.
-		Light 3 -> Signature: now comes out faster and combos on hit if you tap Signature. [BUFF]
-			-> holding Signature still gives the normal stance. Doesn't work in Cocoon.
+		Time required to transform into Cocoon form increased from 70 to 85 seconds. [NERF]
 		Kikons on him can no longer be skipped while he has 5 flames. [QUALITY OF LIFE]
 			-> he can still deny them with Kyoka Suigetsu.
 		SP1 (Escudo): removed the timestop when it breaks his own guard. [NERF]
 	Initial Stage & Cocoon:
-		Dash Light: hitbox is now centered instead of leaning to his right. [BUFF]
-		Dash Light: now tracks the opponent for 11 frames instead of 7. [BUFF]
 		SP2: startup increased from 3 to 6 frames. [NERF]
 			-> same as in Awakening.
 		Added step run cancel to his front step (frames 30-38). [BUFF]
-	Initial Stage, Cocoon & Awakening:
-		Dash Light: startup reduced from 18 to 13 frames. [BUFF]
-		Dash Light: range reverted to vanilla. [BUFF]
-			-> it was 25% shorter in V2.0.
 	Reawakening:
 		Light -> Heavy: no longer heals him. [FIX]
 

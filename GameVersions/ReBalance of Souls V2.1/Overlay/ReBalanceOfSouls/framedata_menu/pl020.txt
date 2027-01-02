@@ -44,7 +44,7 @@ Dash > Light > Heavy | Dash > Light > Heavy | hi02 | 595+1105 | 19 | 7 | 39 | -2
 Dash > Light > Light > Light | Dash > Light > Light > Light | lo03 | 500 | 14 | 2 | 29 | -2 | 0 | 1.2 (0.6) | 0.05 (0.02) | 
 Assault | Forward + Heavy | hi03 | 600 | 34 | 2 | 21 | -2 | KD | 1.5 (0.75) | 0.05 (0.02) | 
 Powerful Spiritual Pressure (charged) | Hold Signature | ex01c | 400 | 190 | 5 | 36 | -8 | KD | 1.5 (0.75) | 0.625 (0.25) | 
-Dash Attack | Dash > Light | da01 | 650 | 13 | 5 | 20 | -2 | +6 | 1.2 (0.6) | 0.05 (0.02) | 
+Dash Attack | Dash > Light | da01 | 650 | 18 | 5 | 20 | -2 | +6 | 1.2 (0.6) | 0.05 (0.02) | 
 Breaker | Breaker | gr01 | 750 | 5 | 1 | 70 | Throw | +15 | 5 | 0.25 | 
 Kikon Strike | Kikon | kikon | 1200 | 34 | 4 | 47 | -30 | KD | - | 0.1 (0.04) | 
 Kikon Strike (combo) | Dash > Light > Heavy > Kikon | sp_overatk01_u1 | 600 | 16 | 4 | 47 | -30 | KD | - | 0.1 (0.04) | TIME STOP 8-25
@@ -57,7 +57,7 @@ Light > Heavy | Light > Heavy | evo_hi02 | 884x3 | 18 | 22 | 33 | -6 | KD | 0.9 
 Assault | Forward + Heavy | evo_hi03 | 780 | 28 | 4 | 25 | -2 | KD | 1.5 (0.75) | 0.038 (0.015) | 
 Powerful Spiritual Pressure (charged) | Hold Signature | evo_ex01c | 325x3 | 40 | 15 | 26 | +12 | +30 | 4.5 (2.25) | 1.406 (0.562) | 
 Powerful Spiritual Pressure (fully charged) | Hold Signature | evo_ex01_1c | 520 | 190 | 5 | 36 | -8 | KD | 1.5 (0.75) | 0.469 (0.188) | 
-Dash Attack | Dash > Light | evo_da01 | 845 | 13 | 5 | 20 | -2 | +6 | 1.2 (0.6) | 0.038 (0.015) | 
+Dash Attack | Dash > Light | evo_da01 | 845 | 18 | 5 | 20 | -2 | +6 | 1.2 (0.6) | 0.038 (0.015) | 
 Breaker | Breaker | evo_gr01 | 975 | 5 | 1 | 70 | Throw | +15 | 5 | 0.188 | 
 Kikon Strike | Kikon | evo_kikon | 1560 | 34 | 4 | 47 | -30 | KD | - | 0.075 (0.03) | 
 Kikon Strike (combo) | Light > Heavy > Kikon | evo_sp_overatk01_u1 | 780 | 16 | 4 | 47 | -30 | KD | - | 0.075 (0.03) | TIME STOP 8-25
