@@ -114,8 +114,7 @@ Ichigo Kurosaki (Final Getsugatensho):
 Ichigo Kurosaki (Thousand-Year Blood War):
 	Common:
 		Signature -> Light: reverted to vanilla. [BUFF]
-			-> 28 frames of startup instead of 30, with a longer input window.
-		Signature (3rd part): blockstun increased by 1 frame. [BUFF]
+			-> 28 frames of startup instead of 30, 1 more frame of blockstun and a longer input window.
 		SP2: fixed his invincibility running out mid-hit. [FIX / BUFF]
 		Added step run cancel to his side steps (frames 28-30). [BUFF]
 
@@ -346,7 +345,7 @@ Sosuke Aizen:
 		Time required to transform into Cocoon form increased from 70 to 85 seconds. [NERF]
 		Kikons on him can no longer be skipped while he has 5 flames. [QUALITY OF LIFE]
 			-> he can still deny them with Kyoka Suigetsu.
-		SP1 (Escudo): removed the timestop when it breaks his own guard. [NERF]
+		SP1 (Escudo): removed the timestop when it breaks his own guard. [BUFF]
 	Initial Stage & Cocoon:
 		SP2: startup increased from 3 to 6 frames. [NERF]
 			-> same as in Awakening.
@@ -468,11 +467,10 @@ Shinji Hirako:
 	Common:
 		Light 1: pushback on block increased by ~67%. [NERF]
 			-> he can still grab after two blocked Light 1s, but not after three.
-		Signature (3rd part): can no longer go into SP2. [NERF]
-			-> it only combos with Yellow Reverse, a Flash Step follow-up or on Strike Back.
+		Sig Tilt (forward + Signature): its follow-up hits can no longer be cancelled into SP2. [NERF]
+			-> they only combo with Yellow Reverse, a Flash Step follow-up or on Strike Back.
 	Awakening:
 		Kikon: reverted to vanilla. It uses the Cero again, takes 3 Konpaku and no longer gives Sakanade. [REVERTED]
-		Kikon (Kikon Channel): takes 4 Konpaku again, same as vanilla. [BUFF]
 	Sakanade:
 		Dash Light: Fighting Spirit gain reduced by 20%. Light 3: reduced by 15%. [NERF]
 
