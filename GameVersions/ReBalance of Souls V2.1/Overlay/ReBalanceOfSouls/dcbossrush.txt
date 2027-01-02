@@ -10,6 +10,9 @@
 #   breaks     story en_breaknum (0 = default)
 # Order is fight order: story order, Monster Aizen last. Delete a line to drop a fight.
 # The CPU level ramps from ai_start to ai_end across the list (0-indexed: Lv4 = 3, Lv9 = 8).
+# 2027-01-02: Lv5 is the highest in every fight whose CPU level the player cannot set (Boss Rush, Adventure with its
+# Events and allies, Time Attack). The plugin holds every foe there, so this ramp is Lv4 for the first three bosses
+# and Lv5 from the fourth on; its log still names the ramp's own ends.
 ai_start 3
 ai_end 8
 player_konpaku_mult 2
@@ -65,9 +68,11 @@ boss 21  -      48 0 20 150 3   # Monster Aizen (pl021 nd_04_000_0340_01, bg003_
 #
 # ex_level <1-3> <fights> <ai_start> <ai_end> <clear_exp> <clear_sp>
 #   the CPU level ramps ai_start -> ai_end over the run (0-indexed: Lv4 = 3, Lv9 = 8)
+#   2027-01-02: Lv5 at most, held by the plugin: LEVEL 1 is Lv4 in its first fight and Lv5 after it, LEVEL 2 and
+#   LEVEL 3 are Lv5 (they were 4 7 and 5 8)
 ex_level 1 5 3 6  60000  250000
-ex_level 2 7 4 7  90000  500000
-ex_level 3 9 5 8 150000 1000000
+ex_level 2 7 4 4  90000  500000
+ex_level 3 9 4 4 150000 1000000
 # ex_tier <rank 0-4> <enemy konpaku> <atk%>   (0 Enemy, 1 Seat Officer, 2 Lieutenant, 3 Captain, 4 BOSS)
 ex_tier 0 3 100
 ex_tier 1 4 105
@@ -81,8 +86,7 @@ ex_level_konpaku 1
 #   on top of the above, per Level: more Konpaku and attack on every foe (map fights, offers and the
 #   encounters' fights), foe Reishi (100 = the game's own), the fights before the boss one rank higher,
 #   and a share of the map's fights pair fights (a second foe of the rank below, at once). LEVEL 3 is
-#   harder through these, not the CPU: the wave CPU levels above Lv.5 are dcreborn's Lv.6-X, whose
-#   always-attack tuning is why they barely guard (Lv3 stays at Lv.6 -> Lv.9, as before).
+#   harder through these, not the CPU (Lv.5 from its first fight, as LEVEL 2; 2027-01-02).
 ex_level_extra 1 0 0 100 0 0
 ex_level_extra 2 0 0 100 0 0
 ex_level_extra 3 2 10 115 1 25
@@ -138,7 +142,7 @@ ex_choices 3
 #                       Locations are the common find, above Encounters and Fights
 #   ex_map_spots_max <n> 0.18.21: Locations between two rows, at most (was a fixed 2)
 #   ex_far <konpaku> <atk%> <cpu>  how much harder a far fight is (it also always drops a Soul
-#                       Crystal and an item)
+#                       Crystal and an item). cpu 0 since 2027-01-02 (was 1): a far fight is not above Lv5 either
 # ex_map_overlay 1: the run's map, the ways in and the NPC scenes are drawn over the game from
 # dcbossrush_map/ beside the DLL (mk_map_art.py); 0 = the opponent cards only
 ex_map_overlay 1
@@ -147,7 +151,7 @@ ex_map_npc 50
 ex_map_npc_min 1
 ex_map_spots 75
 ex_map_spots_max 6
-ex_far 1 15 1
+ex_far 1 15 0
 # LEVEL 2 opens when LEVEL 1 is cleared, LEVEL 3 when LEVEL 2 is (kept offline in
 # dcbossrush_records.txt beside the plugin). 1 opens every LEVEL from the start.
 ex_unlock_all 0
@@ -170,7 +174,8 @@ ex_crystal_chance 35
 # 0.18.22 (Ora, 2026-11-19: "still probably too high a drop rate"): 25 -> 10
 ex_ally_chance 10
 ex_ally_konpaku 3
-ex_ally_cpu 7
+# 2027-01-02: 5 (was 7), as the encounters' and the Events' allies
+ex_ally_cpu 5
 # RUN SEEDS (0.18.18): a run's map (route, foes, drops) comes from its seed, Level and way in alone, so
 # the same three give every player the same route. The seed shows bottom left of Adventure's screens;
 # the run menu's Enter Seed (at the way in) sets one. ex_seed <8 hex characters> starts EVERY new run
@@ -445,13 +450,13 @@ ex_pool 4 91  - 0 karakura   # Barragan Luisenbarn
 # Health, Konpaku and the gauges carry from fight to fight, as in Missions. No Spirit
 # Talismans, no Soul Crystals, no saving.
 #
-# sa_ai <0-9>            the CPU level (0-indexed: Lv9 = 8)
+# sa_ai <0-9>            the CPU level (0-indexed: Lv5 = 4; 2027-01-02: was 8, Lv9)
 # sa_clear_exp / sa_clear_sp   what a clear pays (a loss pays nothing)
 # sa_course <name>       starts a course; its sa_foe lines follow, in fight order
 # sa_foe <chara id> <costume|-> <form> <konpaku> <world | stage index> [base]   # name
 #   base: the foe stays in its base form -- no Fighting Spirit, so no Awakening
 # sa_face <chara id> <roster pl id>   the course screen draws this foe with that face
-sa_ai 8
+sa_ai 4
 sa_clear_exp 20000
 sa_clear_sp 50000
 

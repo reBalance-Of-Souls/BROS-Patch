@@ -1,4 +1,9 @@
 # An ADVENTURE event's route: the Starrk rework's "1 vs. #1" (change 731; the dev build's copy, Starrk 33).
 # realm, then one node per pin: node <row> <column> fight|story key=value ... [name=<rest>]
+# 2027-01-02 (session ai): row 2 is its closing story pin. An event clears, and unlocks its reward, when the
+# closing dialogue of its last row is read (dcbossrush 0.17.51); with the fight as its only pin it stayed ACTIVE
+# at 1 / 1 pins and gave no reward. The fight is row 1, unchanged.
+# cpu and ally_cpu count from 0 (4 = CPU Lv.5). 2027-01-02: none above 4, no event fights a CPU above Lv.5
 realm hueco
-node 1 0 fight chara=33 cos=cos_02 stage=25 konpaku=11 atk=111 form=1 cpu=10 nodrop=1 bgm=bgm_pl033_evo name=Coyote Starrk
+node 1 0 fight chara=33 cos=cos_02 stage=25 konpaku=11 atk=111 form=1 cpu=4 nodrop=1 bgm=bgm_pl033_evo name=Coyote Starrk
+node 2 0 story story=0

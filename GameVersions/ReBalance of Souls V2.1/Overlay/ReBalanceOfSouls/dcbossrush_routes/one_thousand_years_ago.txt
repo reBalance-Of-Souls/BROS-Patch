@@ -1,9 +1,10 @@
 # An ADVENTURE event's route -- written by DataChakka's Events Builder.
 # realm, then one node per pin: node <row> <column> fight|story key=value ... [name=<rest>]
+# cpu and ally_cpu count from 0 (4 = CPU Lv.5). 2027-01-02: none above 4, no event fights a CPU above Lv.5
 realm living
 node 1 0 story story=0
-node 2 0 fight chara=50 stage=50 konpaku=9 atk=100 form=0 cpu=8 name=Ichibe Hyosube
+node 2 0 fight chara=50 stage=50 konpaku=9 atk=100 form=0 cpu=4 name=Ichibe Hyosube
 node 3 0 story story=1
 node 4 0 story realm=soul story=2
-node 5 0 fight realm=soul chara=16 stage=43 konpaku=6 atk=100 form=0 cpu=8 bgm=bgm_rev_0400 effects=no_awaken name=Shigekuni Genryusai Yamamoto
+node 5 0 fight realm=soul chara=16 stage=43 konpaku=6 atk=100 form=0 cpu=4 bgm=bgm_rev_0400 effects=no_awaken name=Shigekuni Genryusai Yamamoto
 node 6 0 story story=3

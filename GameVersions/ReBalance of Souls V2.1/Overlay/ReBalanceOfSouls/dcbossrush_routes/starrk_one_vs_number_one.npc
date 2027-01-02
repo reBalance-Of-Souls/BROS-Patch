@@ -1,2 +1,11 @@
 # An ADVENTURE event's story nodes: the Starrk rework's "1 vs. #1" (change 731). The format is
-# dcbossrush_npc.txt's. This event has none: its one pin is the fight (starrk_one_vs_number_one.txt).
+# dcbossrush_npc.txt's. 2027-01-02 (session ai): story 0 is its closing scene, the route's last pin after the fight
+# (starrk_one_vs_number_one.txt, row 2): reading it clears the Event and unlocks its reward.
+
+npc 33 hueco Alone No More
+bg hueco_mundo_desert
+desc The Primera Espada lowers his guns.
+say - |  | The last Cero fades over the dunes. The power Coyote Starrk unlocked leaves him, and Hueco Mundo goes quiet.
+say pl033 | Coyote Starrk | ...Huh. You actually beat me. On your own, too.
+say lilynette_gingerbuck | Lilynette Gingerbuck | Starrk! Don't you dare fall asleep now!
+say pl033 | Coyote Starrk | Relax, Lilynette. Someone that strong... Guess I'm not the only one who fights alone.

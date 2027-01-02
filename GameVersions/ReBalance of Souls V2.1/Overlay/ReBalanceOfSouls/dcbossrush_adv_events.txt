@@ -91,7 +91,7 @@ route fourth_division_day_off
 
 event 1 vs. #1
 active 1
-length 1
+length 2
 reward Costume: Starrk (Beyond Resurrección)
 unlock costume pl033 2
 realm hueco
